@@ -11,9 +11,14 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import net.minecraft.obf.axu;
+import net.minecraft.obf.avn;
+import net.minecraft.obf.avr;
+import net.minecraft.obf.bfl;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
@@ -61,6 +66,8 @@ final class DropdownGui extends axu {
    private float[] openBox;
    private float listScroll;
    private String listHover;
+   private String search = "";
+   private boolean searchFocused;
    private Object tipFor;
    private long tipSince;
 
@@ -185,10 +192,30 @@ final class DropdownGui extends axu {
    private void layout() {
       List var1 = tabs();
       float var2 = var1.size() * 134 - 6 + 16;
-      float var3 = this.l / var2;
-      this.uiScale = Math.max(0.4F, Math.min(this.l / var2, var3 * config().scalePercent() / 100.0F));
+      this.uiScale = Math.max(0.4F, Math.min(1.6F, this.l * 0.65F / var2 * config().scalePercent() / 100.0F));
       this.uiW = Math.round(this.l / this.uiScale);
       this.uiH = Math.round(this.m / this.uiScale);
+   }
+
+   private int searchX() {
+      return (this.uiW - 260) / 2;
+   }
+
+   private int searchY() {
+      return Math.max(8, Math.round(this.uiH * 0.05F));
+   }
+
+   private void drawSearch(avn font) {
+      int x = this.searchX();
+      int y = this.searchY();
+      a(x, y, x + 260, y + 18, Theme.guiWindow() & 0x00FFFFFF | 0x99000000);
+      a(x, y + 17, x + 260, y + 18, Theme.guiStops()[0] & 0x00FFFFFF | 0xAA000000);
+      String label = this.search.isEmpty() ? (this.searchFocused ? "Search modules..." : "Press ENTER to search...") : this.search;
+      font.a(label + (this.searchFocused && System.currentTimeMillis() / 500L % 2L == 0L ? "_" : ""), x + 7, y + 5, this.search.isEmpty() ? Theme.TEXT_DIM : Theme.TEXT);
+   }
+
+   private boolean matches(Tab.Module module) {
+      return this.search.isEmpty() || module.name.toLowerCase(Locale.ROOT).contains(this.search.toLowerCase(Locale.ROOT));
    }
 
    private int ui(int var1) {
@@ -202,13 +229,15 @@ final class DropdownGui extends axu {
 
    private int columnX(String var1, int var2) {
       Integer var3 = colX.get(var1);
-      int var4 = var3 != null ? var3 : 8 + var2 * 134;
+      int total = tabs().size() * 134 - 6;
+      int start = Math.max(8, Math.min(Math.round(this.uiW * 0.16F), this.uiW - total - 8));
+      int var4 = var3 != null ? var3 : start + var2 * 134;
       return Math.max(0, Math.min(Math.max(0, this.uiW - 128), var4));
    }
 
    private int columnY(String var1) {
       Integer var2 = colY.get(var1);
-      int var3 = var2 != null ? var2 : 8;
+      int var3 = var2 != null ? var2 : Math.round(this.uiH * 0.22F);
       return Math.max(0, Math.min(Math.max(0, this.uiH - 16 - 4), var3));
    }
 
@@ -226,10 +255,11 @@ final class DropdownGui extends axu {
       DropdownGui.Col var9 = this.openMode == null && ColorPicker.active() == null ? colAt(this.lastCols, var6, var7) : null;
       bfl.E();
       bfl.a(this.uiScale, this.uiScale, 1.0F);
+      this.drawSearch(var8);
       this.cols.clear();
       this.rows.clear();
       Setting.hoverHint = null;
-      List var10 = tabs();
+      List<Tab> var10 = tabs();
 
       for (Tab var12 : drawOrder(var10)) {
          boolean var13 = var9 != null && var9.title.equals(var12.title);
@@ -272,10 +302,9 @@ final class DropdownGui extends axu {
       int var8 = this.uiH - 8;
       int var9 = var4 + 16;
       boolean var10 = collapsed.contains(var2.title);
-      Draw.round(var3, var4, 128.0F, 16.0F, 4.0F, Theme.guiWindow() & 16777215 | -335544320);
-      Gradient.rect(var3, var4, var3 + 128, var4 + 16, Theme.guiStops(), 46);
-      Draw.roundOutline(var3, var4, 128.0F, 16.0F, 4.0F, 1.0F, 822083583, null);
-      var1.a(var2.title, var3 + 6, var4 + 4, Theme.TEXT);
+      a(var3, var4, var3 + 128, var4 + 16, Theme.guiStops()[0] | 0xFF000000);
+      String title = "\u00a7l" + var2.title;
+      var1.a(title, var3 + (128 - var1.a(title)) / 2, var4 + 4, Theme.TEXT);
       var1.a(
          var10 ? S.d("DSc=", 325835297) : S.d("r3M=", 1799401745),
          var3 + 128 - 11,
@@ -291,7 +320,9 @@ final class DropdownGui extends axu {
          int[] var13 = Theme.guiStops();
 
          for (Tab.Module var15 : var2.modules) {
-            var12 = this.drawModule(var1, var7, var15, var3, var12, var9, var8, var5, var6, var13);
+            if (this.matches(var15)) {
+               var12 = this.drawModule(var1, var7, var15, var3, var12, var9, var8, var5, var6, var13);
+            }
          }
 
          GL11.glDisable(3089);
@@ -339,15 +370,9 @@ final class DropdownGui extends axu {
       boolean var13 = opened.contains(openKey(var2, var3));
       if (visible(var5, 14, var6, var7)) {
          boolean var14 = Setting.inside(var8, var9, var4, var5, 128, 14);
-         Draw.round(var4, var5, 128.0F, 14.0F, 0.0F, -435154923);
-         if (var12) {
-            int var15 = var10[0] | 0xFF000000;
-            Draw.roundHorizontal(var4, var5, 128.0F, 14.0F, 0.0F, var15 & 16777215 | 704643072, var15 & 16777215 | 0);
-            Theme.fill(var4, var5, var4 + 2, var5 + 14);
-         }
-
+         a(var4, var5, var4 + 128, var5 + 14, -435154923);
          if (var14) {
-            Draw.round(var4, var5, 128.0F, 14.0F, 0.0F, 419430399);
+            a(var4, var5, var4 + 128, var5 + 14, 419430399);
          }
 
          boolean var18 = var11 && !var3.config && ClickGui.isFavorite(var3.name);
@@ -584,7 +609,7 @@ final class DropdownGui extends axu {
          }
 
          if (var7 != null && (Setting.hoverHint != null || System.currentTimeMillis() - this.tipSince >= 350L)) {
-            ArrayList var16 = new ArrayList();
+            ArrayList<String> var16 = new ArrayList<>();
             ArrayList var17 = new ArrayList();
             if (var4 != null) {
                var16.add(var4);
@@ -768,7 +793,7 @@ final class DropdownGui extends axu {
       }
    }
 
-   protected void a(int var1, int var2, int var3) throws IOException {
+   protected void a(int var1, int var2, int var3) {
       for (Tab var5 : ClickGui.allTabs()) {
          for (Setting var7 : var5.allSettings()) {
             if (var7 instanceof Setting.Bind && ((Setting.Bind)var7).mousePressed(var3)) {
@@ -778,11 +803,17 @@ final class DropdownGui extends axu {
       }
 
       if (var3 >= 2 && Snowy.instance.getBinds().clickGui().getInt() == var3 - 100) {
-         this.j.a(null);
+         this.j.a((axu)null);
       } else {
          this.layout();
          int var10 = this.ui(var1);
          int var11 = this.ui(var2);
+         if (var3 == 0 && Setting.inside(var10, var11, this.searchX(), this.searchY(), 260, 18)) {
+            this.searchFocused = true;
+            return;
+         }
+
+         this.searchFocused = false;
          if (ColorPicker.active() != null) {
             if (ColorPicker.active().inside(var10, var11)) {
                ColorPicker.active().mouseClicked(var10, var11, var3);
@@ -921,7 +952,7 @@ final class DropdownGui extends axu {
       }
    }
 
-   public void k() throws IOException {
+   public void k() {
       super.k();
       int var1 = Mouse.getEventDWheel();
       if (var1 != 0) {
@@ -946,7 +977,19 @@ final class DropdownGui extends axu {
       }
    }
 
-   protected void a(char var1, int var2) throws IOException {
+   protected void a(char var1, int var2) {
+      if (this.searchFocused) {
+         if (var2 == 1 || var2 == 28) {
+            this.searchFocused = false;
+         } else if (var2 == 14 && !this.search.isEmpty()) {
+            this.search = this.search.substring(0, this.search.length() - 1);
+         } else if (!Character.isISOControl(var1) && this.search.length() < 40) {
+            this.search += var1;
+         }
+
+         return;
+      }
+
       if (ColorPicker.active() != null) {
          if (ColorPicker.active().keyTyped(var1, var2)) {
             return;
@@ -964,6 +1007,11 @@ final class DropdownGui extends axu {
                return;
             }
          }
+      }
+
+      if (var2 == 28) {
+         this.searchFocused = true;
+         return;
       }
 
       if (this.openMode != null && var2 == 1) {

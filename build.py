@@ -45,6 +45,7 @@ def main():
                 if p.is_file() and p.suffix != ".java" and p.relative_to(SOURCE).as_posix() != "META-INF/MANIFEST.MF":
                     jar.write(p, p.relative_to(SOURCE).as_posix())
     print(OUTPUT)
+    print("Note: game variants are packaged from src/loader/flavors. Run build_ui.py after editing DropdownGui.java.")
 
 
 if __name__ == "__main__":

@@ -7,3 +7,4 @@ recovered-archive.7z
 tools/*.jar
 tools/*.class
 *.log
+__pycache__/
