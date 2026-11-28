@@ -12,6 +12,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 from urllib.request import urlopen
 import zipfile
 
@@ -121,9 +122,16 @@ def patch_jar(variant: str, compiled: Path) -> None:
         with zipfile.ZipFile(temp) as check:
             if check.testzip() is not None:
                 raise RuntimeError(f"Corrupt rebuilt JAR: {temp}")
-            if b"Search modules..." not in check.read("com/snowy/gui/DropdownGui.class"):
+            if b"Press ENTER to search..." not in check.read("com/snowy/gui/DropdownGui.class"):
                 raise RuntimeError(f"Search UI missing in {temp}")
-        os.replace(temp, target)
+        for attempt in range(8):
+            try:
+                os.replace(temp, target)
+                break
+            except PermissionError:
+                if attempt == 7:
+                    raise
+                time.sleep(0.25 * (attempt + 1))
     finally:
         if temp.exists():
             temp.unlink()

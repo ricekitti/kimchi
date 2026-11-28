@@ -11,7 +11,7 @@ Recovered from `Snowy (2).exe` (SHA-256 `cae6c3761d0e1f17d9157d5ca5290f9aebc74e7
 - `build_ui.py`: recompiles the updated `DropdownGui.java`, development `Licensing.java`, and disabled license `Presence.java` for all four mappings, patches their bundled JARs, then runs `build.py`. It uses a local Minecraft 1.8.9 client, MCP/SRG development JARs, and Minecraft libraries. It downloads pinned ASM and official Ornithe Calamus mapping tools, with SHA-256 checks.
 - `rebrand.py` and `branding-map.json`: apply the Rice display text and `/rice` command to the recovered variant bytecode. `build_ui.py` runs this step automatically.
 - `src/native/rice_launcher.c`: native Windows console launcher. It carries the JAR as raw bytes in the EXE, verifies its SHA-256 hash, caches it locally, and starts Java.
-- `build_exe.py`: compiles the native launcher with MinGW-w64 GCC and builds `dist/Rice-direct.exe` without 7-Zip.
+- `build_exe.py`: compiles the native launcher with MinGW-w64 GCC and builds `dist/Rice-openadjust.exe` without 7-Zip.
 
 ## Build and smoke check
 
@@ -19,7 +19,7 @@ Recovered from `Snowy (2).exe` (SHA-256 `cae6c3761d0e1f17d9157d5ca5290f9aebc74e7
 python build.py
 java -jar dist/snowy.jar --help
 python build_exe.py
-dist/Rice-direct.exe --help
+dist/Rice-openadjust.exe --help
 ```
 
 After changing the dropdown UI or development licensing code, run `python build_ui.py`. Pass `--game-jar`, `--mcp-jar`, `--srg-jar`, or `--libraries` if those dependencies are elsewhere. The script searches the local essential-loom cache for MCP and SRG JARs by default.
@@ -38,11 +38,11 @@ The rebuilt loader uses the four variant JARs and original native bridge DLL. Th
 
 The `DropdownGui.java` files contain a screenshot-guided layout and search update. All four bundled variant JARs include the recompiled dropdown classes. `build.py` packages those updated JARs; `build_ui.py` repeats the class compilation after source edits. The complete variant codebase and native bridge remain outside the verified source build boundary.
 
-The dropdown uses seven columns: Combat, Player, Movement, Render, Exploits, Client, and Configuration. Enabled modules have an accent edge. Headers are flat, long columns scroll independently, and client controls are grouped under Client. Modules sort alphabetically within their panels, and duplicate names appear once. The search field has a focus state and highlights matching rows while fading the others. Configuration shows profiles and active binds. The dropdown uses bundled Poppins Regular and SemiBold fonts.
+The dropdown follows the proportions and behavior of [OpenAdjust's Click GUI](https://github.com/yxzeroo/openadjust/blob/main/src/main/java/com/adjustclient/ui/clickgui/ClickGuiScreen.java): six compact tabs in Combat, Exploits, Movement, Player, Render, Configuration order; Tahoma text; gradient headers; translucent dark rows; draggable headers; and per-tab scrolling. Enabled modules have an accent edge. Search filters rows, and Configuration includes profiles, active binds, scale, and the client controls that previously sat under Exploits. Modules sort alphabetically within their panels, and duplicate names appear once.
 
 The dropdown fits all columns to the available viewport according to its GUI scale setting, dims the game backdrop, and hides the HUD while open. Long labels show a tooltip on hover.
 
-This EXE is a development build. The loader and bundled variants accept injection without a license key; license activation and the license presence heartbeat are disabled. The command window shows connection progress and waits for a key before closing. The dropdown's bundled Poppins font is under the SIL Open Font License; its license file is in each variant's assets.
+This EXE is a development build. The loader and bundled variants accept injection without a license key; license activation and the license presence heartbeat are disabled. The command window shows connection progress and waits for a key before closing. The dropdown uses the Windows Tahoma font; existing bundled fonts and their licenses remain in the variant assets for other game UI.
 
 The client title, HUD text, chat labels, injector messages, and in-game command use Rice. The original `com.snowy` package names, bundled JAR entry names, resource paths, and three progress log markers remain as internal compatibility identifiers for the agent. The native bridge is tried first and JVM Attach is the fallback.
 
