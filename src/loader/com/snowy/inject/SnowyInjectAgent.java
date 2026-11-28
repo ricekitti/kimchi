@@ -6,6 +6,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.lang.instrument.Instrumentation;
 import java.lang.reflect.Method;
+import java.lang.reflect.Field;
 import java.net.URL;
 import java.nio.file.Path;
 import java.util.jar.JarFile;
@@ -48,6 +49,12 @@ public final class SnowyInjectAgent {
             String flavor = detectFlavor(inst);
             InjectLog.out("[Kimchi] detected client name set: " + flavor);
             InjectLog.progress(6, "Reading the game");
+            InjectLog.progress(7, "Waiting for the title screen");
+            if (!waitForReady(gameLoader, flavor)) {
+               InjectLog.failed("Minecraft did not reach the title screen within two minutes. Start the game first, then inject again.");
+               started = false;
+               return;
+            }
             File jar = unpackFlavor(flavor);
             addToLoader(gameLoader, jar, inst);
             InjectLog.progress(9, "Loading Kimchi");
@@ -77,6 +84,37 @@ public final class SnowyInjectAgent {
          InjectLog.err("[Kimchi] could not inject again: " + t, t.getCause() == null ? t : t.getCause());
          return false;
       }
+   }
+
+   /** Avoid retransformation while Minecraft and other clients are still bootstrapping. */
+   private static boolean waitForReady(ClassLoader loader, String flavor) throws InterruptedException {
+      String minecraftName = "notch".equals(flavor) ? "ave" : "net.minecraft.client.Minecraft";
+      String getter = "notch".equals(flavor) ? "A" : "ornithe".equals(flavor) ? "m_20213497" : "mcp".equals(flavor) ? "getMinecraft" : "func_71410_x";
+      String screenField = "notch".equals(flavor) ? "m" : "ornithe".equals(flavor) ? "f_70816363" : "mcp".equals(flavor) ? "currentScreen" : "field_71462_r";
+      String worldField = "notch".equals(flavor) ? "f" : "ornithe".equals(flavor) ? "f_28396371" : "mcp".equals(flavor) ? "theWorld" : "field_71441_e";
+      long deadline = System.currentTimeMillis() + 120000L;
+      while (System.currentTimeMillis() < deadline) {
+         try {
+            Class<?> minecraft = Class.forName(minecraftName, false, loader);
+            Method method = minecraft.getDeclaredMethod(getter);
+            method.setAccessible(true);
+            Object game = method.invoke(null);
+            if (game != null && (readField(minecraft, game, screenField) != null || readField(minecraft, game, worldField) != null)) {
+               InjectLog.out("[Kimchi] game ready; installing hooks.");
+               return true;
+            }
+         } catch (ReflectiveOperationException | LinkageError ignored) {
+            // The game can still be loading or its mapped fields may not be available yet.
+         }
+         Thread.sleep(250L);
+      }
+      return false;
+   }
+
+   private static Object readField(Class<?> owner, Object instance, String name) throws ReflectiveOperationException {
+      Field field = owner.getDeclaredField(name);
+      field.setAccessible(true);
+      return field.get(instance);
    }
 
    private static String detectFlavor(Instrumentation inst) {
