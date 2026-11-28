@@ -176,7 +176,7 @@ final class DropdownGui extends axu {
       long now = System.nanoTime();
       frameDelta = lastFrameNanos == 0 ? 0.016F : Math.min(0.05F, (now - lastFrameNanos) / 1.0E9F);
       lastFrameNanos = now;
-      int left = Math.max(6, Math.min((this.screenW - GROUP_WIDTH) / 2, Math.round(this.screenW * 0.158F)));
+      int left = Math.max(6, (this.screenW - GROUP_WIDTH) / 2);
       int[] slots = {0, 3, 2, 4, 1, 5};
       for (int i = 0; i < this.panels.size(); i++) {
          Panel panel = this.panels.get(i);
@@ -213,7 +213,7 @@ final class DropdownGui extends axu {
    }
 
    private void drawSearch(int mx, int my) {
-      int sx = (screenW - 170) / 2 + 3;
+      int sx = (screenW - 170) / 2;
       rectangle(sx, 13, 10, 10, 0xA7404A65);
       rectangle(sx + 11, 13, 159, 10, searchFocus ? 0xBB343C77 : 0x7740485C);
       iconLabel("k", sx + 1, 14, 0xFF9DA6C2, 0.68F);
@@ -286,7 +286,7 @@ final class DropdownGui extends axu {
          boldLabel(title, x + Math.max(1, (WIDTH - boldWidth(title, size)) / 2), top + 3, 0xFFFFFFFF, size);
       }
       hits.add(new Hit(x, top, WIDTH, HEADER, panel, null, "header"));
-      if (title.equals("Configuration")) hits.add(new Hit(x + WIDTH - 17, top, 9, HEADER, panel, null, "tools"));
+      if (title.equals("Configuration")) hits.add(new Hit(x + WIDTH - 17, top, 8, HEADER, panel, null, "tools"));
       if (title.equals("Configuration")) hits.add(new Hit(x + WIDTH - 9, top, 9, HEADER, panel, null, "add"));
       panel.height = HEADER;
       if (closed.contains(title)) return;
