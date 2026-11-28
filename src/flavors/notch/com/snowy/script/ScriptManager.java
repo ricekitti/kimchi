@@ -62,7 +62,7 @@ public final class ScriptManager {
    }
 
    public File folder() {
-      return new File(ave.A().v, S.d("fkBiz89dHbyT3FDM", -1190118784) + File.separator + S.d("qOo00V4Cf2mziZejSVU=", -903981372));
+      return new File(ave.A().v, S.d("flliz89THbo=", -1190118784) + File.separator + S.d("qOo00V4Cf2mziZejSVU=", -903981372));
    }
 
    public List<Script> scripts() {
@@ -323,7 +323,7 @@ public final class ScriptManager {
             + S.d("LACupBD9XIk=", -1690217269)
             + describe(var3, var1, var1.headerLines)
       );
-      LogManager.getLogger(S.d("lxvqM2AumQ0i9xV6hd8tzlVWjoSXQARG29I=", -797578016))
+      LogManager.getLogger(S.d("lwLqM2AgmQsivxVghZwtz1VcjoaXXQ==", -797578016))
          .error(S.d("OA4yexEY6yQYskwpeEA=", 1063138364) + var1.name + S.d("Rx6wDf+QE0FM1CSTMHGj80Y1jNjFXQ==", -2134452714) + var2, var3);
    }
 
@@ -511,6 +511,6 @@ public final class ScriptManager {
          Conditions.message(S.d("UhL5XmmrGBSUc9L8KrE=", -1916479705), ScriptDefaults.util.color(var0));
       }
 
-      LogManager.getLogger(S.d("TM+TKsZ5zzDUCmzB4CLx8BDdMmBxegeqf+g=", 1466622723)).info(ScriptDefaults.util.strip(ScriptDefaults.util.color(var0)));
+      LogManager.getLogger(S.d("TNaTKsZ3zzbUQmzb4GHx8RDXMmJxZw==", 1466622723)).info(ScriptDefaults.util.strip(ScriptDefaults.util.color(var0)));
    }
 }

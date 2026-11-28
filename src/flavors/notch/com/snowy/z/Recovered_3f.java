@@ -13,7 +13,7 @@ import com.snowy.module.Mod;
 import com.snowy.util.Bots;
 
 public final class Recovered_3f extends Mod implements HudMovable {
-   public static final String SNOWY = S.d("AtOESYKKJHneAJCr", -298512615);
+   public static final String SNOWY = S.d("AsqESYKEJH8=", -298512615);
    public static final String CLASSIC = S.d("hdpUZ8/NQKSap8xApyk=", -1910757214);
    public static final String MINIMAL = S.d("jnoZrR2WgxxW4W9Hn9E=", 1696385236);
    public static final String HEARTS = S.d("J3qTv/b3vs/Y+Lc3SEyZl3UP6LsgJA==", -901845508);
@@ -53,10 +53,10 @@ public final class Recovered_3f extends Mod implements HudMovable {
       this.style = this.mode(
          S.d("zGMQ0k2yRBE=", 1302057),
          S.d("yC8F/XLa39Z+lA==", 299684709),
-         S.d("vnWA8ajgyFdGbeGb", -1241189164),
-         new String[]{S.d("yooocItR1Qe4OFD/", -1301213190), S.d("GYpHzNiqDnOwouWazfQ=", -1788726258), S.d("omy5XdNte/3jFljWwuM=", 766878285)},
+         S.d("vmyA8ajuyFE=", -1241189164),
+         new String[]{S.d("ypMocItf1QE=", -1301213190), S.d("GYpHzNiqDnOwouWazfQ=", -1788726258), S.d("omy5XdNte/3jFljWwuM=", 766878285)},
          S.d(
-            "s3gxmJ/Ueo4g1+zNqAKDxVUYUxvlvg37KVS2RgMx31i5ldyn2hVhNW8z4nlwrfPBIu363/OxbimxnPtKllQ3HkWnOsbfTgUYHUdDKmTsTt4k7juM3XiSUOyhoHiw9HIMYVqa19xH8IqItdeeh8EkbBW3oi/Gr7svecT/0zcISBkeoEQ+owzJt8iHiGUt0O7rX8+pB2M4x0lzLkugoRfneVgNVAa+m+VulF8zEQ==",
+            "s3gxmJ/Ueo4g1+zNqAKDxVUYUxvlvg3iKVS2SAM33wq53Nzp2l1hJG974mhw5fPQIuj63/P7bj+xm/telhg3GEW4OtTfHQUIHQZDO2TpToIkqjvh3TSScuy+oGqw7nIcYQmalNwc8IqIpNfSh9AkaRW4ombGpbtuedL/2TdaSBAe70Qko03J78jkiCwt8+7rX8ypD2M5xxJzYkv0oVjnN1gAVEm+geUv",
             -1536089779
          )
       );
@@ -91,7 +91,7 @@ public final class Recovered_3f extends Mod implements HudMovable {
          S.d("iW4=", 34465988),
          S.d("WIY4BbH1qy/8JEis/tlGxIJk3GVnOcAAx8OXwE7H5IKVSH/9xY6u7smFRhC9xRTBpR5DNeOSXdhstxr06u5MFU32MxSfqQ==", -522019799)
       );
-      this.shownWhen(this.opacity, this.whenMode(this.style, S.d("kYqIPhbbtuph+ZN5", 510359248), S.d("k2BDCN81JmjN4DABAmc=", 1121483691)));
+      this.shownWhen(this.opacity, this.whenMode(this.style, S.d("kZOIPhbVtuw=", 510359248), S.d("k2BDCN81JmjN4DABAmc=", 1121483691)));
       this.head = this.bool(
          S.d("/EUKceQms+I=", -1494792371), S.d("tc221/yT7jo=", -1353712783), true, S.d("YvmX1oE5wqdtdvUP5Jkv3E3FvPS6W5cuQPmTpAs3h9iOpA==", -372828317)
       );

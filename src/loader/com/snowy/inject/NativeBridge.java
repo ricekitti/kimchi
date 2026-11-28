@@ -40,7 +40,7 @@ final class NativeBridge {
       Files.copy(jar.toPath(), snapshot);
       log.accept("JVM attachment is disabled; loading through the native bridge...");
       inject(Long.parseLong(pid), library.toString(), snapshot.toString(), nonce, status);
-      log.accept(status ? "Kimchi is ready." : "JVM accepted the agent. Check the game log for startup status.");
+      log.accept(status ? "Rice is ready." : "JVM accepted the agent. Check the game log for startup status.");
    }
 
    private static native void inject(long var0, String var2, String var3, String var4, boolean var5) throws IOException;

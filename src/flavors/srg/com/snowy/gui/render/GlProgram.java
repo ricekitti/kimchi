@@ -8,7 +8,7 @@ import org.apache.logging.log4j.Logger;
 import org.lwjgl.opengl.GL20;
 
 public final class GlProgram {
-   private static final Logger LOGGER = LogManager.getLogger(S.d("5zze62iN4RmDcYNy", 1128091622));
+   private static final Logger LOGGER = LogManager.getLogger(S.d("5yXe62iD4R8=", 1128091622));
    private int program;
    private boolean ok;
    private final Map<String, Integer> uniforms = new HashMap<>();
@@ -19,7 +19,7 @@ public final class GlProgram {
       } catch (Throwable var5) {
          LOGGER.warn(
             S.d(
-               "qzvw996I/vdVXwyMgyaK2Dycus6SYA1490HR6r/NB75/Mb2+dg47wu+pqx3/8GyMhtm/xoR26YA6jwAwEWMqdRfrx2qZ1OG+tg1B+Q7Ez8Ywy3Jhn+prMXmhNGTOic2ygpG6at6cqefRziGcHXg5EQ==",
+               "qyLw996G/vFVFwyWg26KyjyQusqSdg099xTRsb+XB+J/bL3/dk87ze+kqxH/+GzJhsm/iYQi6Y062gA7EXoqeBe8xy6ZieH/tgdB9A7Bz8QwxXIvn+9rcHmgNG7Oys2tgt66Pt60qYvRuCHh",
                1862752642
             ),
             new Object[]{var1, var5}
@@ -40,7 +40,7 @@ public final class GlProgram {
          boolean var6 = GL20.glGetProgrami(this.program, 35714) != 0;
          if (!var6) {
             LOGGER.warn(
-               S.d("u7TxkK+ZZcGtUvSICUq4qa5JXlbQQehb4FqAJGm35rsOpEKkFrI5BaNBo7ke4UvDedUOf1878ScvkKiztuHaMzCUxnk=", -1501537271),
+               S.d("u63xkK+XZcetGvSSCQK4u65FXlLQV+ge4A+Af2nt5ucO+ULvFvs5B6NDo/ce7EuCedoOcl838S8vz6j3tqDabg==", -1501537271),
                new Object[]{var1, GL20.glGetProgramInfoLog(this.program, 2048)}
             );
             GL20.glDeleteProgram(this.program);
@@ -69,7 +69,7 @@ public final class GlProgram {
       GL20.glCompileShader(var3);
       if (GL20.glGetShaderi(var3, 35713) == 0) {
          LOGGER.warn(
-            S.d("FEuC4/ftk9hnIQzCu0DjC9hrtCk0gdqANuMggJiMX6lriGPMBz4ZRwJDTIniG0DvNKSfvRRGptzT3R5+b6uPF1ZsSU7YAizd4dpFpMUNVcg=", 2140917869),
+            S.d("FFKC4/fjk95naQzYuwjjGdhntC00l9rFNrYg25jWX/Vr1WOQB2MZHAJdTMbiFUDwNKCfoRRKppDT3h4/b6SPGlZgSUbYXSyZ4ZtF+Q==", 2140917869),
             new Object[]{
                var0, var1 == 35633 ? S.d("fE5Ma/FUipsm4Pac", 630494005) : S.d("R4sN+n4PYg+xhepQpY1nkA==", 1244594434), GL20.glGetShaderInfoLog(var3, 2048)
             }

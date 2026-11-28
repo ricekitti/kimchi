@@ -77,7 +77,7 @@ public final class ChatCommands {
             var7.func_150256_b().func_150238_a(EnumChatFormatting.RED);
             var4.field_71439_g.func_145747_a(var7);
          } catch (Throwable var9) {
-            Conditions.message(S.d("N/NPdxRVa9eFgKH8", -1425108299), S.d("oKlJqeJY82O3i/MLU18o4fu34jK3H+tB14KJem00mm1wA+6XcH1TnQ==", -100456188) + var9);
+            Conditions.message(S.d("N+pPdxRba9E=", -1425108299), S.d("oKlJqeJY82O3i/MLU18o4fu34jK3H+tB14KJem00mm1wA+6XcH1TnQ==", -100456188) + var9);
          }
 
          return true;

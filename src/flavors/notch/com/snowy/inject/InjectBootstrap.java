@@ -42,7 +42,7 @@ public final class InjectBootstrap {
 
          if (!Licensing.ok()) {
             InjectLog.err(
-               S.d("6b6PnIH2FbgXUa9FOlLT2+hdVSfWqZeJeBldHlI33j+R1ZBGq0yY5ejfYGVpOymyY2xZz1S8T5168azw7SCtOr4Iwda5RBQs/bWZll+7Pp7qw9JA", 956345245)
+               S.d("6b6PhYH2FbYXV69wOhvT6OgSVT3W5peReFBdEVI73jKRw5BNq1uYoOiWYGVpeCn9Y3ZZyFShT5t6/6y+7S6tdL4Lwd25TRQ9/bOZhl/wPto=", 956345245)
                   + Licensing.status()
             );
             InjectLog.failed(S.d("ITzaG8zk5cWjpsMBI1CErGuHX2iDxDCBGHBmTdFZ", 760635095) + Licensing.status());
@@ -50,14 +50,14 @@ public final class InjectBootstrap {
             InjectLog.progress(13, S.d("ps4BHIffD7qWhuKBjJmJVgTyb+1UT62DZhum90trGWQ=", -544658686));
             Names var7 = Names.detect();
             Names.useRuntime(var7);
-            InjectLog.out(S.d("6jCMe3onDiIA8kSdGI4TQVtUQYc0o37f6x21Iu3z2Lgdryd5RHLaAYq80A6IlMsERI7ap4tqVEXWeIgv", -164831675) + var7.describe());
+            InjectLog.out(S.d("6jCMYnonDiwA9ESoGMcTdVsaQYQ0qH7W6wy1KO3p2LYd+ic+RCfaQIq/0AqI2csSRMvaoIs1VBE=", -164831675) + var7.describe());
             GameTransformer var3 = new GameTransformer(var7, HookTable.hooks(var7));
             var0.addTransformer(var3, true);
             List var4 = loadedTargets(var0, var3);
             if (var4.isEmpty()) {
                InjectLog.err(
                   S.d(
-                     "PWyLEyUPCgPui+PY7WFKnmK3n+XhLZGe5oiwfgzgGtTlWiR+KcrWSf/1DfYNnxtLs6dAKJALrRyRzgSgFYrzbySBvg0aWoc7U8of7/S6KOY5JVzHNjnFmOah6C1F+9ZCzgBEEvVZg9xLV2YwEKFrSZWkJiN1EXV7PZePA/mv7pC7oYa4cIKjh6H5RBgaQSM9upWly237a6MY2vij2UiLpPK/qK4Pzz2JhDPa9wCF9v9bIzp+Mx21IKwF7uXeYBAHMfGNTa7fZpSptUwUJ/wGiwGCHHBy5z9B3+wnMA==",
+                     "PWyLCiUPCg3ujePt7ShKrWL4n6vhKpHR5o+wegyvGsvlGyR4KczWXv/mDbMNiBsHs6VAN5AZrQqRzgTlFZjzPSSFvl8aU4d0U8cf5PS+KOY5YFzaNnzFleb/6HlFtNYKzhFEWvVbg51LXWY0EOxrQZXlJjd1UHVsPdiPGfng7oa75Ib6cIGjxqHtRFkaViNzup+l0G3za74Ynfii2QaLufK+qPoP0z3dhCHa8QCQ9vhbJzolM021QKxK7t/eZxAaMfeNQ66RZpqp+0wXJ/cGggGTHHZy9z8K",
                      2072285130
                   )
                );
@@ -70,7 +70,7 @@ public final class InjectBootstrap {
             } else {
                retransform(var0, var4);
                InjectLog.out(
-                  S.d("Sq0m7V9+OhK3aqHFLzt2rreokQN8yC1Odjs2GmWOYzg=", 112752771)
+                  S.d("Sq0m9F9+Ohy3bKHwL3J2m7fnkQR8zC1EdjQ2Xw==", 112752771)
                      + var3.appliedCount()
                      + S.d("2DuOZrxTpPiUm0Rzb3AKEQMXTDPtcMGajHiu9Po2iKUFNCzg", -1386772189)
                      + var4.size()
@@ -98,7 +98,7 @@ public final class InjectBootstrap {
          var0.retransformClasses(var1.toArray(new Class[0]));
       } catch (Throwable var7) {
          InjectLog.err(
-            S.d("V3X/51XGuClI/aYN49xBrdM7Hx7dsr20D3gudsSy8+cotaqzsDVQkTgJpVMThrYIxIpZUXa9fuvTtlKiGa0tMpwYzuwfgA==", -1014798117)
+            S.d("V3X//lXGuCdI+6Y445VBktN6HwjdsL2oDzsubMT38+EooqqmsClQgzgBpU8TkrYKxNhZWnb8fuTTu1KuGaUtd5xU", -1014798117)
                + var7
                + S.d("jpmTcW8JYS9kfdxgSb6eWvMo37kkUCSkGc8qhZIRdXT32xMpkpuRsB+V0n8siw==", -1630369703)
          );
@@ -108,7 +108,7 @@ public final class InjectBootstrap {
                var0.retransformClasses(var4);
             } catch (Throwable var6) {
                InjectLog.err(
-                  S.d("21cbPRZjJ7FN48ySun0KklzOobmv10aQC10MqHfu0QDG/BZxk9kKGDPZnH2+Pe7ynHiYEc/DuoYEL3C/rH8=", -882355251)
+                  S.d("21cbJBZjJ79N5cynujQKrFyBoa+v1EaBCxEMoneh0RrGsxZ3k5wKHjPOnGi+Ie7gnHCYDc/XuoQEfQ==", -882355251)
                      + var4.getName()
                      + S.d("Q5zF5A==", 1873119120)
                      + var6,
@@ -127,7 +127,7 @@ public final class InjectBootstrap {
          retransform(instrumentation, var0);
          InjectLog.out(
             S.d(
-                  "epRo3oOnOxyYLnrg10E0HTMkXsu2QTVPdRZcTGqTuFe3tuFypEoPNH6Qza2Q+Lm2hPV73xq0olSDmli2lgUy2nOPCcK3fU5GPy1GRMLNzq+6qkBhDFEV45Sp4WHe6ZyxNaVqVB9ENPI=",
+                  "epRox4OnOxKYKHrV1wg0NTNqXte2QTVMdR1cRWqCuFG3puEtpA4Pen7YzbyQsLm0hLR71Rqwoh6DjFixlhkyjXOOCZW3cE4JPypGTsKJzqO6+UAoDEAVopSo4WveqpyzNetqHQ==",
                   1656184448
                )
                + var0.size()
@@ -145,7 +145,7 @@ public final class InjectBootstrap {
          List var2 = loadedTargets(var0, hooks);
          retransform(var0, var2);
          InjectLog.out(
-            S.d("Q7KaOKddeb9mB/EztEdYMpIaPX2w5OIuGkXlb/l1ETXiCVNDIYLvFAIW+ijOjcOeim9qoZRRB8fKL5OR7ZHemQ==", -1097292989)
+            S.d("Q7KaIaddebFmAfEGtA5YBpJUPX6w7+InGlTlafllEXDiDFMEIYLvGgIZ+nvOw8PMiiBqppRVB83KIJPU", -1097292989)
                + var2.size()
                + S.d("USB86aC3UXtIQeLdfiVBMZBRbVRG4w==", -1326800143)
          );
@@ -179,7 +179,7 @@ public final class InjectBootstrap {
       if (var0 == null) {
          InjectLog.err(
             S.d(
-               "4Qr78UIRc4mkFVdSYVNxyiUTIA4mwHTHxVnCNycJGnIpvDqqsPOQf85efAePk49j6YQ1bHn4Hi59QvoFELc/1tF3HVtLY7l+y8LX3Yt5DPowgy0f6u1YXk+y3R123iJC93fOgwbPapU=",
+               "4Qr76EIRc4ekE1dnYRpx2iVaIC0mzHTKxU7CNScdGmcp+jq3sL2QZc5EfBWPiY9h6Y81L3nzHmF9WPpKELE/k9FkHVpLe7khy5vXhYs4DPcwjC0e6vdYEU+13Ul2zCJE92LO3w==",
                -1170995933
             )
          );
@@ -202,19 +202,19 @@ public final class InjectBootstrap {
                @Override
                public void run() {
                   try {
-                     InjectLog.progress(22, S.d("jaBRVUfUKUTxw63USP3SxbAYrDjyQ6Kg+pWcYfUs", -705016544));
+                     InjectLog.progress(22, S.d("jaBRVUfUKUTxw63USP3SxbAYrCHyQ6Ku+pM=", -705016544));
                      SnowyLunar.start(var0);
                      ModuleHud.injectWelcomePending = true;
                      InjectLog.out(
                         S.d(
-                           "SQbLLBhbcgZ5nwUKv2Bt8QM38TNyCAzY9/PAkTWe1JzuTAx/QdRNWi80sELNSu+qsADFNuOq3KNPTZHMChev6FjAcsVjb46+Tcomn5bqupl0aUi2dD2gEn4FNdlCSXNqqsUU22drAtKwiY5hbleSqDvfUmq7iplkE9BxqFE7Pts=",
+                           "SQbLNRhbcgh5mQU/vylt3wNj8SFyDgzN9+TAgTXV1NjuLQwvQf5NRC9xsFjNAu+7sEjFEOPm3IlPQpHOCjOv1ljOcrBjUY73Tckmnpa+uph0PUisdGmgCn5ANctCTnN6qskU1mclAtmw244ubgqS+juZUmK7hpkn",
                            1976957566
                         )
                      );
                      InjectLog.done(S.d("V3BgprzUjR81RXD4mpZ6lg==", 349169318));
                   } catch (Throwable var5) {
-                     InjectLog.err(S.d("WAnCEBEHhSrVeNPtwR/rvhGDYEUOckE09akax94AS3eGB4Wc2av1a0eYcLEXpKjKEqj8VA==", 2031409471) + var5, var5);
-                     InjectLog.failed(S.d("KbQyKOxLdSRsxaijBMkhd5t2BOkcFuqfkbLZDt2WC3ydBk9CtdlJr1xx/pFs3y8o", 2132130142) + var5);
+                     InjectLog.err(S.d("WAnCCREHhSTVftPYwVbrhRHCYEoOf0E49aEagt4QSziGU4WA2f/1eUeecKQX7Kie", 2031409471) + var5, var5);
+                     InjectLog.failed(S.d("Ka0yKOxFdSJsjaisBIgheJt7BOUcHurakaLZQd3CC2CdUk9Qtd9Julw5/sU=", 2132130142) + var5);
                   } finally {
                      StartProgress.watch(null);
                   }

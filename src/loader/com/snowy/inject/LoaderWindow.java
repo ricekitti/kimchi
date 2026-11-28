@@ -5,7 +5,6 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.GradientPaint;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
@@ -36,18 +35,18 @@ import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 
-/** Kimchi development injector. Rendering stays independent of Windows look and feel. */
+/** Rice development injector. Rendering stays independent of Windows look and feel. */
 final class LoaderWindow {
    private static final int W = 480, H = 340;
-   private static final Color TEXT = new Color(241, 235, 227);
-   private static final Color SUB = new Color(187, 176, 167);
-   private static final Color MUTED = new Color(142, 128, 121);
-   private static final Color CHILI = new Color(255, 91, 62);
-   private static final Color GREEN = new Color(81, 207, 151);
-   private static final Color BAD = new Color(238, 91, 94);
-   private static final Color LINE = new Color(255, 239, 227, 26);
-   private static final Font FACE = font("/space-grotesk.ttf");
-   private static final Font MARK = font("/noto-sans-kr-subset.ttf");
+   private static final Color TEXT = new Color(244, 248, 239);
+   private static final Color SUB = new Color(177, 190, 174);
+   private static final Color MUTED = new Color(120, 139, 121);
+   private static final Color CHILI = new Color(207, 233, 157);
+   private static final Color GREEN = CHILI;
+   private static final Color BAD = new Color(233, 132, 119);
+   private static final Color LINE = new Color(207, 233, 157, 34);
+   private static final Font FACE = font("/manrope-regular.ttf");
+   private static final Font BOLD_FACE = font("/manrope-bold.ttf");
 
    private static Font font(String resource) {
       try (InputStream in = LoaderWindow.class.getResourceAsStream(resource)) {
@@ -61,7 +60,7 @@ final class LoaderWindow {
    static void shot(File output) throws Exception { SwingUtilities.invokeAndWait(() -> create(output)); }
 
    private static void create(File output) {
-      JFrame frame = new JFrame("Kimchi Dev Injector");
+      JFrame frame = new JFrame("Rice Injector");
       frame.setUndecorated(true);
       frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
       frame.setBackground(new Color(0, 0, 0, 0));
@@ -94,9 +93,9 @@ final class LoaderWindow {
       BufferedImage image = new BufferedImage(32, 32, BufferedImage.TYPE_INT_ARGB);
       Graphics2D g = image.createGraphics();
       g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-      g.setColor(new Color(24, 13, 12)); g.fillRoundRect(0, 0, 32, 32, 9, 9);
-      g.setColor(CHILI); g.setFont(MARK.deriveFont(Font.BOLD, 21f));
-      g.drawString("김", 6, 25);
+      g.setColor(CHILI); g.fillRoundRect(0, 0, 32, 32, 9, 9);
+      g.setColor(new Color(15, 21, 17)); g.setFont(BOLD_FACE.deriveFont(22f));
+      g.drawString("R", 8, 24);
       g.dispose();
       return image;
    }
@@ -120,10 +119,10 @@ final class LoaderWindow {
          if (screenshot) {
             games.add("14820");
             selected = "14820";
-            String state = System.getProperty("kimchi.injshot.state", "main");
+            String state = System.getProperty("rice.injshot.state", System.getProperty("kimchi.injshot.state", "main"));
             if ("injecting".equals(state) || "injected".equals(state) || "failed".equals(state)) screen = state;
             if ("injecting".equals(screen)) { step = "Loading modules"; progress = 0.34f; }
-            if ("failed".equals(screen)) message = "The game closed before Kimchi could attach.";
+            if ("failed".equals(screen)) message = "The game closed before Rice could connect.";
          } else {
             search();
          }
@@ -192,13 +191,13 @@ final class LoaderWindow {
 
       private void showGames() {
          JPopupMenu menu = new JPopupMenu();
-         menu.setBackground(new Color(28, 19, 17));
-         menu.setBorder(BorderFactory.createLineBorder(new Color(80, 59, 52)));
+         menu.setBackground(new Color(26, 34, 28));
+         menu.setBorder(BorderFactory.createLineBorder(new Color(61, 77, 64)));
          for (String pid : games) {
             JMenuItem item = new JMenuItem("javaw.exe  ·  " + pid);
             item.setFont(FACE.deriveFont(14f));
             item.setForeground(TEXT);
-            item.setBackground(new Color(28, 19, 17));
+            item.setBackground(new Color(26, 34, 28));
             item.setOpaque(true);
             item.setPreferredSize(new Dimension(308, 35));
             item.addActionListener(e -> { selected = pid; repaint(); });
@@ -245,7 +244,9 @@ final class LoaderWindow {
                SnowyLoader.run(new String[]{"--pid", pid, "--nonce", nonce}, line -> {
                   if (line != null) synchronized (log) { log.add(line); }
                });
-               return watch.follow((fraction, what) -> publish(new Object[]{fraction, what}));
+               String result = watch.follow((fraction, what) -> publish(new Object[]{fraction, what}));
+               if (result == null) throw new IllegalStateException("Rice did not confirm the connection. Check the game and try again.");
+               return result;
             }
             @Override protected void process(List<Object[]> chunks) {
                Object[] last = chunks.get(chunks.size() - 1);
@@ -270,17 +271,17 @@ final class LoaderWindow {
          JTextArea area = new JTextArea();
          area.setEditable(false);
          area.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
-         area.setBackground(new Color(22, 15, 14));
+         area.setBackground(new Color(15, 21, 17));
          area.setForeground(TEXT);
          area.setCaretColor(CHILI);
-         synchronized (log) { area.setText(String.join("\n", log).replace("[Snowy]", "[Kimchi]")); }
+         synchronized (log) { area.setText(String.join("\n", log).replace("[Snowy]", "[Rice]")); }
          JScrollPane pane = new JScrollPane(area);
          pane.setPreferredSize(new Dimension(620, 320));
-         JOptionPane.showMessageDialog(frame, pane, "Kimchi injection log", JOptionPane.PLAIN_MESSAGE);
+         JOptionPane.showMessageDialog(frame, pane, "Rice connection log", JOptionPane.PLAIN_MESSAGE);
       }
 
       private void text(Graphics2D g, String value, int x, int baseline, float size, int weight, Color color) {
-         g.setFont(FACE.deriveFont(weight, size));
+         g.setFont((weight == Font.BOLD ? BOLD_FACE : FACE).deriveFont(size));
          g.setColor(color);
          g.drawString(value, x, baseline);
       }
@@ -293,16 +294,17 @@ final class LoaderWindow {
       private void button(Graphics2D g, int x, int y, int width, String label, boolean primary, String target) {
          boolean active = target.equals(hover);
          if (primary) {
-            g.setPaint(new GradientPaint(x, y, active ? new Color(255, 117, 86) : new Color(255, 101, 72),
-                  x + width, y + 46, active ? new Color(255, 88, 59) : new Color(246, 77, 51)));
+            g.setColor(active ? new Color(226, 247, 185) : CHILI);
          } else {
-            g.setColor(active ? new Color(255, 239, 227, 26) : new Color(255, 239, 227, 13));
+            g.setColor(active ? new Color(42, 55, 44) : new Color(28, 38, 31));
          }
          g.fillRoundRect(x, y, width, 46, 11, 11);
-         g.setColor(primary ? new Color(255, 255, 255, 65) : new Color(255, 239, 227, 35));
-         g.drawRoundRect(x, y, width - 1, 45, 11, 11);
-         g.setFont(FACE.deriveFont(Font.BOLD, 14f));
-         g.setColor(primary ? new Color(36, 14, 10) : TEXT);
+         if (!primary) {
+            g.setColor(new Color(75, 96, 78));
+            g.drawRoundRect(x, y, width - 1, 45, 11, 11);
+         }
+         g.setFont(BOLD_FACE.deriveFont(14f));
+         g.setColor(primary ? new Color(15, 21, 17) : TEXT);
          int wordWidth = g.getFontMetrics().stringWidth(label);
          g.drawString(label, x + (width - wordWidth) / 2, y + 29);
       }
@@ -334,36 +336,24 @@ final class LoaderWindow {
 
       private void background(Graphics2D g) {
          g.setClip(new RoundRectangle2D.Float(0, 0, W, H, 18, 18));
-         g.setColor(new Color(12, 8, 8)); g.fillRect(0, 0, W, H);
-         g.setPaint(new RadialGradientPaint(new Point2D.Float(30, 44), 330,
-               new float[]{0f, 0.55f, 1f},
-               new Color[]{new Color(113, 30, 20, 100), new Color(62, 20, 17, 36), new Color(0, 0, 0, 0)}));
+         g.setColor(new Color(15, 21, 17)); g.fillRect(0, 0, W, H);
+         g.setPaint(new RadialGradientPaint(new Point2D.Float(450, 30), 340,
+               new float[]{0f, 1f}, new Color[]{new Color(82, 111, 74, 55), new Color(0, 0, 0, 0)}));
          g.fillRect(0, 0, W, H);
-         g.setPaint(new RadialGradientPaint(new Point2D.Float(450, 315), 270,
-               new float[]{0f, 1f}, new Color[]{new Color(128, 37, 23, 92), new Color(0, 0, 0, 0)}));
-         g.fillRect(0, 0, W, H);
-         g.setPaint(new GradientPaint(0, 0, new Color(255, 255, 255, 7), 0, H, new Color(0, 0, 0, 45)));
-         g.fillRect(0, 0, W, H);
-         g.setColor(new Color(8, 6, 6, 155)); g.fillRect(0, 0, W, 46);
          g.setColor(LINE); g.drawLine(0, 46, W, 46);
          g.setClip(null);
-         g.setColor(new Color(255, 238, 224, 37)); g.drawRoundRect(0, 0, W - 1, H - 1, 18, 18);
-         g.setColor(new Color(255, 238, 224, 11)); g.drawRoundRect(1, 1, W - 3, H - 3, 17, 17);
+         g.setColor(new Color(74, 91, 75)); g.drawRoundRect(0, 0, W - 1, H - 1, 18, 18);
       }
 
       private void titlebar(Graphics2D g) {
-         g.setPaint(new GradientPaint(15, 9, new Color(255, 112, 75), 43, 39, new Color(216, 50, 36)));
+         g.setColor(CHILI);
          g.fillRoundRect(16, 10, 27, 27, 8, 8);
-         g.setColor(new Color(255, 255, 255, 70)); g.drawRoundRect(16, 10, 26, 26, 8, 8);
-         g.setFont(MARK.deriveFont(Font.BOLD, 17f));
-         g.setColor(new Color(41, 12, 10)); g.drawString("김", 21, 30);
-         text(g, "Kimchi", 52, 29, 15f, Font.BOLD, TEXT);
-         g.setColor(new Color(255, 239, 227, 13)); g.fillRoundRect(118, 13, 88, 21, 10, 10);
-         g.setColor(new Color(255, 239, 227, 24)); g.drawRoundRect(118, 13, 87, 20, 10, 10);
-         g.setColor(CHILI); g.fillOval(128, 21, 5, 5);
-         text(g, "DEV BUILD", 140, 27, 10f, Font.BOLD, SUB);
-         if ("min".equals(hover)) { g.setColor(new Color(255, 255, 255, 17)); g.fillRoundRect(415, 7, 31, 32, 8, 8); }
-         if ("close".equals(hover)) { g.setColor(new Color(238, 91, 94, 43)); g.fillRoundRect(447, 7, 31, 32, 8, 8); }
+         text(g, "R", 23, 30, 17f, Font.BOLD, new Color(15, 21, 17));
+         text(g, "Rice", 52, 30, 17f, Font.BOLD, TEXT);
+         g.setColor(new Color(207, 233, 157, 20)); g.fillRoundRect(109, 13, 98, 21, 10, 10);
+         text(g, "DEV · 1.8.9", 120, 27, 10f, Font.BOLD, CHILI);
+         if ("min".equals(hover)) { g.setColor(new Color(42, 55, 44)); g.fillRoundRect(415, 7, 31, 32, 8, 8); }
+         if ("close".equals(hover)) { g.setColor(new Color(90, 44, 40)); g.fillRoundRect(447, 7, 31, 32, 8, 8); }
          stroke(g, MUTED);
          g.drawLine(426, 23, 436, 23);
          g.drawLine(458, 18, 467, 27); g.drawLine(467, 18, 458, 27);
@@ -380,18 +370,18 @@ final class LoaderWindow {
          text(g, "Pick your game", 32, 131, 23f, Font.BOLD, TEXT);
          text(g, message, 32, 156, 13f, Font.PLAIN, SUB);
          boolean active = "process".equals(hover);
-         g.setColor(active ? new Color(255, 239, 227, 24) : new Color(255, 239, 227, 13));
+         g.setColor(active ? new Color(34, 46, 37) : new Color(26, 34, 28));
          g.fillRoundRect(32, 183, 310, 60, 11, 11);
-         g.setColor(active ? new Color(255, 116, 86, 104) : new Color(255, 239, 227, 39));
+         g.setColor(active ? new Color(113, 147, 111) : new Color(61, 77, 64));
          g.drawRoundRect(32, 183, 309, 59, 11, 11);
          text(g, "TARGET PROCESS", 48, 203, 10f, Font.BOLD, MUTED);
          text(g, selected == null ? "No game detected" : "javaw.exe  ·  " + selected,
                48, 228, 15f, Font.PLAIN, selected == null ? SUB : TEXT);
          stroke(g, MUTED); g.drawLine(316, 211, 322, 217); g.drawLine(322, 217, 328, 211);
-         button(g, 350, 191, 98, selected == null ? "Refresh" : "Inject", true, "primary");
-         footer(g, "Local development build", GREEN);
+         button(g, 350, 191, 98, selected == null ? "Refresh" : "Connect", true, "primary");
+         footer(g, "Ready for Minecraft 1.8.9", GREEN);
          if ("refresh".equals(hover)) {
-            g.setColor(new Color(255, 239, 227, 19)); g.fillRoundRect(366, 284, 82, 32, 8, 8);
+            g.setColor(new Color(34, 46, 37)); g.fillRoundRect(366, 284, 82, 32, 8, 8);
          }
          stroke(g, SUB);
          g.drawArc(370, 292, 13, 13, 35, 285);
@@ -401,12 +391,12 @@ final class LoaderWindow {
       }
 
       private void drawInjecting(Graphics2D g) {
-         text(g, "ATTACHING TO GAME", 32, 95, 11f, Font.BOLD, CHILI);
-         text(g, "Injecting Kimchi", 32, 131, 23f, Font.BOLD, TEXT);
+         text(g, "CONNECTING TO GAME", 32, 95, 11f, Font.BOLD, CHILI);
+         text(g, "Starting Rice", 32, 131, 23f, Font.BOLD, TEXT);
          text(g, "javaw.exe  ·  " + selected, 32, 156, 13f, Font.PLAIN, SUB);
-         g.setColor(new Color(255, 239, 227, 27)); g.fillRoundRect(32, 192, 416, 7, 7, 7);
+         g.setColor(new Color(38, 51, 40)); g.fillRoundRect(32, 192, 416, 7, 7, 7);
          int filled = Math.max(7, Math.min(416, Math.round(416 * progress)));
-         g.setPaint(new GradientPaint(32, 192, new Color(255, 121, 83), 448, 199, CHILI));
+         g.setColor(CHILI);
          g.fillRoundRect(32, 192, filled, 7, 7, 7);
          text(g, step, 32, 228, 13f, Font.PLAIN, SUB);
          String percent = Math.round(progress * 100) + "%";
@@ -418,8 +408,8 @@ final class LoaderWindow {
       private void drawResult(Graphics2D g, boolean success) {
          Color accent = success ? GREEN : BAD;
          text(g, success ? "INJECTION COMPLETE" : "ATTACHMENT FAILED", 32, 95, 11f, Font.BOLD, accent);
-         text(g, success ? "You're all set" : "Couldn't inject", 32, 131, 23f, Font.BOLD, TEXT);
-         String detail = success ? "Press Right Shift in game to open Kimchi." : message;
+         text(g, success ? "Rice is ready" : "Couldn't connect", 32, 131, 23f, Font.BOLD, TEXT);
+         String detail = success ? "Open Rice with your saved bind or /rice in game." : message;
          g.setFont(FACE.deriveFont(13f));
          if (g.getFontMetrics().stringWidth(detail) > 416) {
             int end = detail.length();
@@ -427,9 +417,9 @@ final class LoaderWindow {
             detail = detail.substring(0, end) + "…";
          }
          text(g, detail, 32, 158, 13f, Font.PLAIN, SUB);
-         button(g, 32, 204, 270, success ? "Close launcher" : "Try again", true, "primary");
+         button(g, 32, 204, 270, success ? "Done" : "Try again", true, "primary");
          button(g, 310, 204, 138, success ? "Back to games" : "View log", false, "secondary");
-         footer(g, success ? "Ready in Minecraft 1.8.9" : "Open the log for technical details", accent);
+         footer(g, success ? "Connected to Minecraft 1.8.9" : "View the log for details", accent);
       }
 
       @Override protected void paintComponent(Graphics raw) {

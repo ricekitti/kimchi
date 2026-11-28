@@ -118,7 +118,7 @@ public final class ChatScreen extends axu {
    private void drawSide(int var1, int var2) {
       int var3 = this.px + 8;
       int var4 = this.py + 8;
-      this.q.a(S.d("8PNvzkLOTf+uxZCDy/4auCuOce1EyA==", 1675031513), var3 + 2, var4 + 2, Theme.accent());
+      this.q.a(S.d("8OpvzkLATfmujZCpy7YamiuS", 1675031513), var3 + 2, var4 + 2, Theme.accent());
       String var5 = this.chat.signedIn() ? S.d("KxHmVyyo", -1108399326) + this.chat.myName() : S.d("ZEWcuprtdJVhxpsUUDV1hHXeflBnM7HSCMw=", -1065279785);
       this.q.a(var5, var3 + 2, var4 + 13, HudStyle.textDim());
       int var6 = var4 + 28;
@@ -298,7 +298,7 @@ public final class ChatScreen extends axu {
    private void drawFriends(int var1, int var2) {
       int var3 = this.mx + 4;
       int var4 = this.py + 10;
-      this.q.a(S.d("qkDUdQIus2KTBLBprm+sfhxX82xKh61Wc1nt/MXDYigiteJ+KCRWpg==", 285133753) + this.chat.myName(), var3, var4 + 4, -1);
+      this.q.a(S.d("qkDUdQIus2KTBLBwrm+scBxR8yRKgK0Xc1rt+MWUYm0iKOI8", 285133753) + this.chat.myName(), var3, var4 + 4, -1);
       var4 += 46;
       this.q.a(S.d("HXKvKnGgA0m9tVvtyPpZ3hm60XLZx1Pz3K1j3gHziXoBW3HBvZTVdq5ByYBc90cMVnY=", 643796743), var3, var4 + 4, HudStyle.textDim());
       var4 += 18;
@@ -406,7 +406,7 @@ public final class ChatScreen extends axu {
    private void drawNamePrompt(int var1, int var2) {
       int var3 = this.mx + 4;
       int var4 = this.py + 40;
-      this.q.a(S.d("JkCVThOmvUXARyHDKJbgoxO2VTBvenBYGbqNEWzcLKZEkpeWkDwTsdr4/64AUQ==", -1272015045), var3, var4, -1);
+      this.q.a(S.d("JkCVThOmvUXARyHDKJbgoxO2VTBvenBYGaONEWzSLKBE2peRkH0Tstr8", -1272015045), var3, var4, -1);
       this.q
          .a(
             S.d(

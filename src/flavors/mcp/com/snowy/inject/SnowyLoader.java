@@ -29,7 +29,7 @@ public final class SnowyLoader {
                }
             });
          } catch (Exception var4) {
-            System.err.println(S.d("WEC+vWDVGR+5dSEc2fcetA==", -1209763560) + var4.getClass().getSimpleName() + S.d("vNUZmg==", -421513564) + var4.getMessage());
+            System.err.println(S.d("WFm+vWDbGRm5JyFV", -1209763560) + var4.getClass().getSimpleName() + S.d("vNUZmg==", -421513564) + var4.getMessage());
             System.exit(1);
          }
       }
@@ -40,7 +40,7 @@ public final class SnowyLoader {
       if (var2.containsKey(S.d("PWPjiYyx6F17MLmc", 2048766847))) {
          var1.accept(
             S.d(
-               "BT94oy2ECHVcKvp6OWaDmTIaps3Bfv5iENLMtBpL3njFM1zEG6ha6BbGOOCTzP289/QVkcxDK4HG+04Un62bbLJznXVY7oPHgzfKo8eSlcXDG7bsNj5zys5fU2mJLIBQn3WIu8Eq1KDpptbLs1c8OJocEyLf6mX6qEzcll9CR7EgM2b4V6T1CPKcjmDzSh/Qw8X52y7KsME1laowdqUvc5qbl2325NBR3PzSkchXYfKgVhUW8uzoSOlRupAroyoMD8FCArf6+cx98UfPknBWjOm/oHigrJN6VcUFG+POM286l5DKmwF6UBB89itSo68e9DArHPag8OeG09U2Kyr+EasA2DCFJfPH5PBYIOpCuteuCXbDjzf3cOcdXUH0/r6DpuMJfJHqaAYntf7KqxupcsgiIp1GNKMFX2OtxS7zr1Vh4GU3xp591Puxcf07bf3CuXh4JNJTWIabXoykPCeR1XgTorC7y+cAZr91C7jMIywgIyJ02ZSRdlluS1+i6Ryd3Lqq7n4/ZiKZFUkra9W2LZyd2EI7YelKC2Bc/oHwq6QTTSR/1DTN1xSRvNpE+Z06wYXoAHfIuCFrF2kqijhiTQowvYqDdtIrxYVoYeqMrnkuUEDQMj0ULWMGAwcM4/fKiaPqzOM6l0OCHy3rNCjtniyqbtNbOmU/Ga1T8dVOcL0oREZXyGI3MtDu6xYtJT6Np3GDMHdRi8BHB4NosEL/Q63ZRNSPgCIU1Lq5yr+4E+COx9aQx2pAHvKiM29p+hMx5cyZe3uRyY7pT3ksIW6r3n8PNq0aMvbIWnstOiC4clyHNLr5D0DAAD0xiPEaMymoc1Sus/DYBaGcppjQLMElizEa+GCwrWCKxe23VVtEjzTRmIwnXwXJ/kGG8V77uz82TZILiF0C0vg6IE7InRCxMm9zACx+aFvx5Yy8uzChYh4BjGCG7L1nDszQVOriDOxMQuYG54Rn68q+Yg==",
+               "BSZ4oy2KCHNcDvp8OUuDkjIeptvBO/5LEN/MwhoW3jzFJ1yNG5xagRbSOPSTqP269/kV58wAK83G4U4cn6+bYLJYnRpY4YOkgx/Kr8ezlcnDErbhNhdz184eUyCJZIBOnzyI5cFz1MbpnNbMs0I8QJo7E3bfxmXhqFbc019sR6ogPGb7V7P1WvLMjijzBh/ew8352S7SsJs1xKp5dusvJ5qBl3325NBR3PrSjMhcYfKgThUR8ujoDOlYuo0r+SpID81CBLfh+Y197EfPkjFWjumjoGmgvpM5Vf8FF+PeMyo6/JDXmwN6ExBg9ipS5q9K9DgrXfa58OqGmNUcKxn+GKsI2HWFbPOs5MlYLeoHup6uHXaCjz73cOdJXU307r7XpuIJfZG+aAIno/7KqxGpe8hjIohGKKMSX22txC7+r1hhqWV5xt99yPu8cfc7Pv3PuXV4edJCWJybSYykPGORnnhDorS7wOdSZrN1TbiYIykgLSJo2dGROVl0S1KiqBya3OmqoX4jZjKZW0ksa8+2Y5yI2Bk7BekJCyRc/oH2q/4TLiQk1HzNmRSZvMBE+p0pwYPoVHfSuG9rCWkniiliVgo2vc2DatJjxYNoZuqcrj4uWkCFMicUIWMPA0IM5fefiZrqweM4l0KCFC28NAzt1yy8boFbYWVoGbxTo9VfcO8oF0YSyCw3YNDh6x0tMD7IpxeDRnd6i9xHVYM8sGD/dK3gRIePxCIJ1KG5yr+uE6yOxtbZx21AF/KlMyNp3hNl5cyZcnuXycbpLnkZIUqr9n9XNuUae/b9WgstGiDwclyHPLrhDxPABj1iiKQaISmhc0Ou/PCZBaGcoZjaLMglyjEP+HywumCExey3WFtJj33RjIwuXwzJ/EHf8R/77D8uTZsLh11L0vc6IE7ZnQixJ297ACF+IFuw5ZG8vDDgYg8BgWDA7KFnDsyVVPziRw==",
                -1837703054
             )
          );
@@ -94,7 +94,7 @@ public final class SnowyLoader {
                S.d("veOxP26lxBAieo7ZHRPxzwUczgjCo7+95cTj3hpT", 644119642)
                   + Licensing.status()
                   + S.d(
-                     "K6BBMPk9g9ZALRev5OEGiLS0ay34e58MBWa75cuYjX67Q3qgRbE5vWFoHTuoyodDf0kxbT5BIDq8JYIUVETBA0YEgOmnBFIOZm/EE0v8UudEIwX3k11+7ytfMJMyYnMoJhuKund25lYQoTUN2mD9xUyso5Ba5TyJ",
+                     "K6BBMPk9g9ZALRev5OEGiLS0ay34e58VBWa768uejTa7Q3ruRbI5tmFhHSqoxodFfwYxfj4PID+8a4IVVArBEkYPgO+nQVIFZiDEH0vhUrJEOgWyk09+pisGMNAyMHNnJhmK73dy5gMQvDVZ2in92Ezio9k=",
                      531150632
                   )
                   + new File(var12, S.d("8NYoz1UXDnUEPuo4dA/yubMFbQhAodvnu+NjC+0KaCOBdw==", 451458734))
@@ -118,7 +118,7 @@ public final class SnowyLoader {
                Attach.loadAgent(var4, var14, var15);
                var1.accept(
                   S.d(
-                     "IM+rE4We/ayI8kF4otLtOK82WsZadOeT3Y7D6VPH/MtF0a3GHDnLbZZICTLm419lBrWh5YjpKW2RD5ql22bs4pXMqAM1X+3opT4mztBJB1CBW0GjmbJKW85tjLmfymPMvy9IvgElF8N63KEuJiJXpMO8R7sv13sp94bvASy2i0reyKrDB+g9v+69sbtptYthZwQoClluQWbb93QMBM1sLw==",
+                     "IM+rE4We/ayI8kF4otLtOK82WsZadOeT3Y7D6VPH/MtF0a3GHCDLbZZGCTTmpV8sBtShtYjDKXORSpq/2y7s85WEqCU1E+3CpTEmzNBtB26BVUHWmZRKCc4ijL+fk2PIvzNI7gFvF5F6mqEmJi5X6cOrR7wvnntq953vACzwi0De1arAB649v+67sfZp/It7Z1AoQ1lpQTs=",
                      1917856691
                   )
                );
@@ -224,7 +224,7 @@ public final class SnowyLoader {
       if (!var0.isFile()) {
          throw new IllegalStateException(
             S.d(
-                  "ttYWGM5Xy9kGzglT9wbTPChuBvgCjOmCCHURyASZ8w69wAO8stUKQJwClnNDN7gW9prHZiMzjGqcbLj28vO7ztsgCtI2djAo6tXO6kD3SZSLQIW/B/BhOcC00EP/+fBCg7iTFV2crNP3sivviBySJBUd6n0NO9F+oVEYFXnKsJod2IFQYneOWrvCl10X3g==",
+                  "ttYWGM5Xy9kG1wlT9wjTOigmBvcC3umLCGoRhwSA80a90QP0stIKFZwJlmpDKrha9p3HKCMvjHOceris8uO7jdsjCtk2fzA56tnO7EC2SYyLD4WnB71ha8D20Az/4/ANg6qTR12VrMz3/SvjiBySJhVR6n8NJNFsoQIYAHmFsJAd04FZYmGOBbuQ",
                   -1840191749
                )
                + var0

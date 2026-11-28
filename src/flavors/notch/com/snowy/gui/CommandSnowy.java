@@ -4,11 +4,11 @@ import com.snowy.auth.S;
 
 public final class CommandSnowy extends i {
    public String c() {
-      return S.d("jmZDADj6ZllAJxEU", -324915326);
+      return S.d("jn9DADj0Zl8=", -324915326);
    }
 
    public String c(m var1) {
-      return S.d("WrfR6Cyxfg22o8IA2nQ=", -1460684016);
+      return S.d("WrfR8SyxfgO2pQ==", -1460684016);
    }
 
    public int a() {

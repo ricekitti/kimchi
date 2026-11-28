@@ -1,5 +1,5 @@
 ;!@Install@!UTF-8!
-Title="Kimchi Dev Injector"
+Title="Rice Injector"
 Progress="no"
 RunProgram="snowy_inject.exe"
 ;!@InstallEnd@!

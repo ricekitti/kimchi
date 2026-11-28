@@ -30,7 +30,7 @@ public final class SnowyInjectAgent {
          if (!injectAgain(var1, var0)) {
             InjectLog.out(
                S.d(
-                  "B266ihWd2DHCuYJ07sXpO+w9dT/NkierXYPtH5Pgmlx3qPBYgIO4Ie3y2byUCAGGGgj/X27oSnIGBLt8cYxib5+DvEc7O3gH0F3kIq1j9fIAwyZ9Px0GYdG2M7PF1Gifd744WW0LaIk=",
+                  "B266kxWd2D/Cv4JB7ozpB+xxdSzNmye4XYLtB5Okmkx35vBbgIi4KO3j2bqUGAHYGkz/DW6vSnUGDLtgcYpic5+NvAk7PXgH0E/kZ61z9fgAziZ2P1MGZNHiM6bFwWiId7c4FA==",
                   -1165305034
                )
             );
@@ -41,15 +41,15 @@ public final class SnowyInjectAgent {
 
          try {
             InjectLog.out(
-               S.d("zGcpPIY/Fx7P0FLHyfAcuaf55Ljmv05Hwt1LuSD1b3weDYGn/6N3NA+/hox0giyeQ/LmCVUA1lrOzFn++V2+Ha4r07xbrEud9dWUwjU7toKWjOg0", 127123324)
+               S.d("zGcpJYY/FxDP1lLyybkchae+5Lzmtk5WwpNLqCC7b20eBoGh/6N3Ig/hhsh0zizMQ+zmD1UA1kDOwlmw+Um+Sa4507xbuEua9YCUxTV0ttY=", 127123324)
                   + InjectLog.path()
             );
-            InjectLog.progress(4, S.d("oo7leoctZEvw9gRNwh8+pKDTqO1ZQBJNMhTsbqKPuOv46miTKk3MrCNv", 632029220));
+            InjectLog.progress(4, S.d("opfleocjZE3wvgRNwkw+7aDJqKNZCRJXMlzsf6LHuOn4q2iZKkk=", 632029220));
             ClassLoader var2 = findGameLoader(var1);
             if (var2 == null) {
                InjectLog.err(
                   S.d(
-                     "Wpg2cX1gKyArrC1XglcOpz6E7nqN3RTcQ8hs1oQSKkRtFI3TUx5RsNX2UfxkoDyY83xcrBpix/+TzjqFa39yFD4QOqcxQxHomNp+m2aRIZFisFr3wW/ZyMII2QkDC4prEsShw4hN3d+ief9vneaEUgvSqKqBjGYcQTavObANovr6JQyMBhyaDswV5sXDdieDD+cW3etMAeVcFCiWH3pri2oaGZ1v5GcxXI+M77+ZMBvpisnl/iJdr8Njn99B8lFpnXMxGShtnAjliXzaqTD+G22M6358LbryEROlIw==",
+                     "Wpg2aH1gKy4rqi1igh4OmT7L7myN3hTNQ4Rs3IRdKl5tW43BU1dRuNX7UbJksDzQ821c5Bpgx76TxDqBazVyAj4XOrcxDxHqmMV+iWbCIY5i/1r6wWTZzMIe2VcDWYo5EpehiohK3ZeiZP90na+EbAubqImBgGYRQSGvO7AZou/6YwzJBhKaB8wV5sTDdCeaD6oWk+tJAatcGCjXH2FrymoAGclvrWc3XMqM/L+fMBLpjMnp/mddv8Mrn85BulF4nToxGShonBnlxXzMqXP+Gm2K62l8Jrqo",
                      2034212761
                   )
                );
@@ -64,18 +64,18 @@ public final class SnowyInjectAgent {
             }
 
             String var8 = detectFlavor(var1);
-            InjectLog.out(S.d("HD4pU6VTTg0H+wkUFqBhxiePkoFDe68uTpwn1hBf7n4QFR2vdGHEqmHKVPq5xosvrfqdQSJJCjh+tN/9r2j0IfJI2/AXxw==", 366567883) + var8);
+            InjectLog.out(S.d("HD4pSqVTTgMH/QkhFulh/yfKkpFDe685To0n0BBP7jsQEh3jdGvEo2HNVOu5iIs1rbudQiJNCnV+ot+4r2/0fvIc", 366567883) + var8);
             InjectLog.progress(6, S.d("Go0NxEBc3JCIeQkTB78CGl+OBL21Bq1JJC+Xp3FdU9M=", 275414478));
             File var4 = unpackFlavor(var8);
             addToLoader(var2, var4, var1);
-            InjectLog.progress(9, S.d("jGUHoTgoflK2/V3LqlomuBJ+i0kh6Em1vTSZiA==", -1770399633));
+            InjectLog.progress(9, S.d("jGUHoTgoflK2/V3LqlomuBJni0kh5kmz", -1770399633));
             Class var5 = Class.forName(S.d("9moqIsfKQWxwnxc8pGhDTmKI+hjJu47/mP+NxPF3bTOfgKZG0pLcwUR2x4SXJswZ3Jyxc27cAKk1LoGrZ26Ynw==", 1322531036), true, var2);
             Method var6 = var5.getMethod(S.d("vJ9nXpXtbmEp6Q==", 1762811124), Instrumentation.class, String.class);
             var6.invoke(null, var1, var0 == null ? "" : var0);
          } catch (Throwable var7) {
             started = false;
             Throwable var3 = var7.getCause() == null ? var7 : var7.getCause();
-            InjectLog.err(S.d("XO6FmW6YFTLkFtKc4L3/PIuN8qpdr5net+dJS9iDaBGstnwokq9eebh4V3XpO8Hz8K+KqS+q", -797882030) + var7, var3);
+            InjectLog.err(S.d("XO6FgG6YFTzkENKp4PT/CIvD8qldpJnXt/ZJQdiYaBas+Xwgku5edrh1V3npM8Gs8Os=", -797882030) + var7, var3);
             InjectLog.failed(S.d("P4m4nktiCPUWYqpHgfOstaEYHOfPtzBPu3v+zO40gWkHpdQa", 1487921671) + var3);
          }
       }
@@ -94,7 +94,7 @@ public final class SnowyInjectAgent {
          return Boolean.TRUE.equals(var4);
       } catch (Throwable var5) {
          InjectLog.err(
-            S.d("18QpS4aC3j4qnAs/wtsvrXJLp9a/kEmDT3e12rEXWT6bLAXhOm7rc2Scm2+A9NYwLLM3uKUCPeVYhtujSn1QGJxs", 1449721548) + var5,
+            S.d("18QpUoaC3jAqmgsKwpIvk3IEp8C/k0mSTzu10LFYWSSbYwX8OiDrcGSXm2aA5dZzLKY3/6UCPetYidvwSjM=", 1449721548) + var5,
             var5.getCause() == null ? var5 : var5.getCause()
          );
          return false;
@@ -185,7 +185,7 @@ public final class SnowyInjectAgent {
                S.d("vfsGPtdU9wRZFLsez2BYcSLtbtbUFUmy7ghIwwLBuE2Gqs8yfaygtkAgdCbzBxQq1vI=", 1587947853)
                   + var0.getClass().getName()
                   + S.d(
-                     "pr9qwU/sVXo7bpU1VPF89HuA0B6D52sMgHYcR1B6Dg5JrzsCRPqm8RNZMP2j3iiWKq2LLgALaTjjoP751TB6Clc/9VjMpAYhlObQVUUxHhthVybiGbRr65xfgtQDbJm5yR56VtFTR+hE5BxJBy09ihXfBeL8phbHjMJyPH0xCPTF8gVM3gPgoBrmJ+dKhHRuR/m0cSZnZrRyq1TaZYU=",
+                     "pr9qwU/sVXo7bpU1VPF89HuA0B6D52sMgHYcR1B6Dg5JrzsCRPqm8RNZMP2j3iiWKq2LLgALaTjjoP751TB6Clc/9VjMpAYhlObQVUUxHhthVybiGbRr65xfgtQDbJm5yR56VtFTR+hE5BxJBy09ihXfBeL8vxbHjMxyOn15COvFuwVJ3gPgsRrjJ+BKyHR/R7a0JSZhZuBy7A==",
                      -1900243640
                   )
             );
@@ -223,7 +223,7 @@ public final class SnowyInjectAgent {
                var11.invoke(var6, var0.toPath(), new String[0]);
                InjectLog.out(
                   S.d(
-                        "OQ6bmANvP+Iry8sXotCc0LIVfg/9PrNSuhPXpEe41PKU50WziQNf8gE/yI28Tz/btXaEA2d22ES6I43VIw+tYI6PVt7fa7m7VShdvY+cZBlS8+9ZhuEUWJwh4UIi/MluVMbNSpaK+lyyPlD+hYQlv9EeuZJaHA==",
+                        "OQ6bgQNvP+wrzcsiopmc7LJRfgr9P7NSulbXtEfw1OOUr0WwiU9f9QElyIO8Sz+UtXCETGci2F+6a43EI0etYo7OVtTfb7nxVT5duo+kZFdS1+9Dhq4UT5xt4UAi48l8VJXNVZbF+lGyNVD6hZIl+tFE",
                         964358947
                      )
                      + var5
@@ -232,7 +232,7 @@ public final class SnowyInjectAgent {
                return true;
             } catch (Throwable var8) {
                InjectLog.err(
-                  S.d("9A2HuPtg81IN08gT+eQUf+PySCCYJCetomuS73XZjwGUP1dsVHX+ZycZ4AgPu+RXFnLgYA+wpHc=", 1609401079)
+                  S.d("9A2Hoftg81wN1cgm+a0UQ+O2SCWYFCemonyS7HX7jx6ULVdPVGf+QycQ4FwPpeQeFmXgKQ==", 1609401079)
                      + var5
                      + S.d("oRrMzefExqbV5UBN4qW2q6CQ", 237131636)
                      + var8,

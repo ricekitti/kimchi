@@ -566,7 +566,7 @@ final class ModernGui extends GuiScreen {
       float var13 = var12 + 3.5F * var10;
       float var14 = 16.0F;
       Draw.icon(S.d("Ji1FATd13+l9kA==", 294092186), this.wx + 12, var13 - var14 / 2.0F, var14, -1, var9);
-      String var15 = S.d("PSNe/vIgDy7ie2Os", 1486094827);
+      String var15 = S.d("PTpe/vIuDyg=", 1486094827);
       GlStateManager.func_179094_E();
       GlStateManager.func_179109_b(var11, var12, 0.0F);
       GlStateManager.func_179152_a(var10, var10, 1.0F);
@@ -579,7 +579,7 @@ final class ModernGui extends GuiScreen {
       }
 
       GlStateManager.func_179121_F();
-      int var29 = Math.round(var2.func_78256_a(S.d("I5c27C2ui3QNw5Ii", 1167604802)) * var10);
+      int var29 = Math.round(var2.func_78256_a(S.d("I4427C2gi3I=", 1167604802)) * var10);
       var1.func_175063_a(S.d("91N/jgnfyB0Pgh13fD3plg==", -1978432275), var11 + var29 + 7.0F, var5 + 7, Theme.TEXT_DIM);
       int var30 = this.searchBox[0];
       int var31 = this.searchBox[1];

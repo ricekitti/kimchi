@@ -32,7 +32,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public final class u {
-   private static final Logger LOGGER = LogManager.getLogger(S.d("EKfnOq9aOukR3sLF", 538043465));
+   private static final Logger LOGGER = LogManager.getLogger(S.d("EL7nOq9UOu8=", 538043465));
    private static final String NAME = S.d("qT3srHTDwSdYHT/tewm3Bb9+ElcqZYlyxqw0XM8T1Qzciy3M92E=", -378399297);
    private static boolean pendingForce;
    private static float forceYaw;

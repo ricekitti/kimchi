@@ -1159,7 +1159,7 @@ public final class ShotTour {
          );
          setOpt(S.d("jSq2sSz9I+mDk40mx5+ZyCNi", 2078022589), S.d("Dpzl5JpNVp6qfweClF3FvKt8", -446990364), S.d("XFNqUJ2TtVSvkBMD/is=", 1560330259));
          setOpt(S.d("a06AC8+ASLt6Zoa3TDso0ofS", -1266987661), S.d("Jsb0fRYy0qQ=", 1716145329), S.d("yzYhhpJAgXx4j0lhHRY=", 1930954961));
-         setOpt(S.d("XrFvP05yh+KHKgfHB0HIhHNuBeQ=", 1797354530), S.d("VV/i7ewPG8Obtw==", 1281210879), S.d("srWsn5m4lIBBfOJc", -1092090703));
+         setOpt(S.d("XrFvP05yh+KHKgfHB0HIhHNuBeQ=", 1797354530), S.d("VV/i7ewPG8Obtw==", 1281210879), S.d("sqysn5m2lIY=", -1092090703));
          setOpt(S.d("5MhtnB3rSg7CMxkPXdLV7w9M6U0=", 1138652107), S.d("zq9bGCfjlBA26GWIeRZolqE1J+C0slDNVwAEsQZTMcZCkpeJ", 898450112), 40);
          setOpt(S.d("emwgeoKPMNz5SR3XGCThDg==", -1203441673), S.d("lmTZ9NAts88=", 2107257885), false);
 
@@ -1180,7 +1180,7 @@ public final class ShotTour {
             var1.field_71440_d,
             var1.func_147110_a()
          );
-         setOpt(S.d("eqyTypOuRs6VJxwJlCFDr2LT2ZM=", -487514802), S.d("/gm95P7xpf5mpw==", 2105933263), S.d("/tNVgieGkBH4hosJ", -2019921799));
+         setOpt(S.d("eqyTypOuRs6VJxwJlCFDr2LT2ZM=", -487514802), S.d("/gm95P7xpf5mpw==", 2105933263), S.d("/spVgieIkBc=", -2019921799));
          setOpt(S.d("pm4IJZQlqggunTYDQRAIUxVX230=", 1671620257), S.d("LYAVTmlX+4hM/Rj/S/s6O+GxMhu65LEwpN23X12z8pd1W21y", -2126709222), 100);
          setOpt(S.d("KiHnFGhcDECHqw==", 1002347408), S.d("uDuwxcZAuoU=", -933667637), S.d("DMW6RQPWqCPptC5/cN9Y+Q==", -108519532));
          setOpt(S.d("swC9ZBrR", -1769917796), S.d("2OnsihdTa5c=", 948475341), S.d("M5agCu4Q", -980826770));

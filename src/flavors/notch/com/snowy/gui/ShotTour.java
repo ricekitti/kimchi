@@ -1073,7 +1073,7 @@ public final class ShotTour {
          );
          setOpt(S.d("hndglqDcNYYCxzXVtYhgnjCF", -1757781914), S.d("+o5Woj90GtN2kRmegQrYhY1k", -1397944847), S.d("nKhlk3n1gDcMkq0nidA=", -1510425594));
          setOpt(S.d("TNAqdKeVSMbNFDB5XIv4MSBN", -89780961), S.d("B0hPgE4A/1s=", -513513748), S.d("dd5FYSPnN1tZ8DEWHgo=", 1012821069));
-         setOpt(S.d("cn2eJwN5c0J/Qzh4NEukofkNyeg=", -348522426), S.d("8x1DLRDdiZZ2IA==", 1501040599), S.d("/tTiUWQip9HY7kku", 332139739));
+         setOpt(S.d("cn2eJwN5c0J/Qzh4NEukofkNyeg=", -348522426), S.d("8x1DLRDdiZZ2IA==", 1501040599), S.d("/s3iUWQsp9c=", 332139739));
          setOpt(S.d("0CwuCiGhwg+7kheI8k3OVgC3l3Y=", -1860478163), S.d("naApCtkCgW9RR325K10lOyLDBHy9s9EmXN4TFP2zPUOtOPDV", 862929057), 40);
          setOpt(S.d("uOL1sGlQmWjSXQhfVn8N5g==", 242560995), S.d("1psFV7myFRI=", 958337553), false);
 
@@ -1088,7 +1088,7 @@ public final class ShotTour {
 
       if (var3 == 110) {
          avj.a(var1.v, S.d("kZPihjTV7dyuylkWqYJn+aPwbKjn1CC1Gahl1ozNzspGa5En", 1174176493), var1.d, var1.e, var1.b());
-         setOpt(S.d("Ieg4YVF3Ql0L266xErTYp/MP4BI=", -1869848741), S.d("SzsIiPQibEExJA==", -1914579357), S.d("0P28wZf5HpTuRtOS", -569949695));
+         setOpt(S.d("Ieg4YVF3Ql0L266xErTYp/MP4BI=", -1869848741), S.d("SzsIiPQibEExJA==", -1914579357), S.d("0OS8wZf3HpI=", -569949695));
          setOpt(S.d("IU4sNZapeO7NnHDDYLIIJTrjReQ=", 1982124716), S.d("GFrzf2O/FD2Obn1hCmGxJHVORcxdyQ8UJmIGX5HWD+DWIEHE", 2024614152), 100);
          setOpt(S.d("Atz3cqghhiHHbw==", 183499932), S.d("mMguWySbWDs=", -1255193170), S.d("XIDl20xyDTYTBoN6COpFIg==", 1772842421));
          setOpt(S.d("aS+jQPb/", 1035076153), S.d("7lSialblBYc=", 892713413), S.d("hW4Hi3Lm", 1410189815));

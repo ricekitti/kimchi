@@ -94,7 +94,7 @@ public abstract class Mod {
       try {
          return this.onSend(var1);
       } catch (RuntimeException var3) {
-         LogManager.getLogger(S.d("JGqGaT6lNOL+Awf0", 1094135774))
+         LogManager.getLogger(S.d("JHOGaT6rNOQ=", 1094135774))
             .error(S.d("g/B1rjUjQyJBgW/s+3yRWBzlqHMaA6Kpu8UnE7S+g4g3VW8aARkDPWpb", -110552001), new Object[]{this.name, var3});
          return false;
       }
@@ -116,7 +116,7 @@ public abstract class Mod {
                this.onDisable();
             }
          } catch (RuntimeException var3) {
-            LogManager.getLogger(S.d("Xja1WQLejwE0nSDw", 969062495))
+            LogManager.getLogger(S.d("Xi+1WQLQjwc=", 969062495))
                .error(S.d("qS1w3eqdzSKquBvXgcnmABIczebmuLJHf39KH7Opu2Q=", 83153326), new Object[]{this.name, var3});
          }
       }

@@ -1,7 +1,7 @@
-"""Apply the Kimchi branding map to the four recovered game variant JARs.
+"""Apply the Rice branding map to the four recovered game variant JARs.
 
 The complete decompiled variants cannot be compiled as a unit. The map pairs
-the original obfuscated string constants with their Kimchi equivalents and
+the original obfuscated string constants with their Rice equivalents and
 updates only UTF-8 constant-pool entries in existing class files.
 """
 from __future__ import annotations
@@ -80,7 +80,7 @@ def patch_jar(variant: str, replacements: dict[str, str]) -> None:
                 time.sleep(0.2 * (attempt + 1))
     finally:
         temporary.unlink(missing_ok=True)
-    print(f"Kimchi branding: {variant}: {total} class constants updated")
+    print(f"Rice branding: {variant}: {total} class constants updated")
 
 
 def main() -> None:

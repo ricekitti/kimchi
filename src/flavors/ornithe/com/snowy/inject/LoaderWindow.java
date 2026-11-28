@@ -94,7 +94,7 @@ final class LoaderWindow {
 
    private static void build() {
       Image var0 = loadIcon();
-      JFrame var1 = new JFrame(S.d("HngHvY4TtM/U1s9egHpLckBTkSfQvnPlLuxRL34o", -853660869));
+      JFrame var1 = new JFrame(S.d("HmEHvY4dtMnUns9+gDRLUUBYkS7Qr3PpLuo=", -853660869));
       var1.setUndecorated(true);
       var1.setDefaultCloseOperation(3);
       var1.setBackground(new Color(0, 0, 0, 0));
@@ -542,7 +542,7 @@ final class LoaderWindow {
 
       private void afterLicensed() {
          this.busy = true;
-         this.status = S.d("U4mFTDUQX/5SIUNaQa2Ty09dbXvg2KQnBNGU+4l7EkRFodVNaXQYDg0iIjCLNUsGd1cSL2No59o=", 524642677);
+         this.status = S.d("U4mFTDUQX/5SIUNaQa2Ty09dbXvg2KQnBNGU+4liEkRFr9VLaTwYCQ1jIjOLMUtFdxwSLw==", 524642677);
          this.repaint();
          (new SwingWorker<SnowyName.Result, Void>() {
             protected SnowyName.Result doInBackground() {
@@ -581,7 +581,7 @@ final class LoaderWindow {
          this.activateBtn.setVisible(true);
          this.activateBtn.setEnabledBtn(true);
          this.status = S.d(
-            "st5uF77AFjMk0N1lA+13keaTOL1yQGKVvrPIAm7DhIrGzn+jj9STcm9Uu/o2OiQUfZirq0Mbh0r/aVCwh8WFWrGVdD//I7/9jH1r1Mf1wg8O8kcBa8cQ7/Ere4mHKnqrK0nTEQ==", 718323420
+            "st5uF77AFjMk0N1lA+13keaTOL1yQGKVvqrIAm7NhIzGhn+kj5WTcW9Qu7c2ciQUfcyr5EMXh1f/PFChh42FWLGJdH7/Ob+8jH5r0Me0wkoOrUdEa8AQqvEwe8eHJnqg", 718323420
          );
          this.repaint();
          this.keyField.requestFocusInWindow();
@@ -723,7 +723,7 @@ final class LoaderWindow {
          Font var6 = new Font(S.d("1K844Nxj9CN1lkHyNaNiVg==", -1814141908), 1, 36);
          Font var7 = new Font(S.d("rTizcPNmHaJHC5hPWlJUgg==", -1744422608), 0, 16);
          var2.setFont(var6);
-         int var8 = var2.getFontMetrics().stringWidth(S.d("e7UP/23d0kp+/BcN", 277823662));
+         int var8 = var2.getFontMetrics().stringWidth(S.d("e6wP/23T0kw=", 277823662));
          var2.setFont(var7);
          String var9 = S.d("jQI=", -388996589) + LoaderWindow.version();
          int var10 = var2.getFontMetrics().stringWidth(var9);
@@ -737,11 +737,11 @@ final class LoaderWindow {
          var2.setColor(new Color(120, 190, 255, 60));
 
          for (int[] var18 : new int[][]{{-1, 0}, {1, 0}, {0, -1}, {0, 1}, {0, 0}}) {
-            var2.drawString(S.d("b5z83+p+CaN/wYB/", -877331751), var13 + var18[0], var4 + var18[1]);
+            var2.drawString(S.d("b4X83+pwCaU=", -877331751), var13 + var18[0], var4 + var18[1]);
          }
 
          var2.setPaint(new GradientPaint(var13, 0.0F, Color.WHITE, var13 + var8, 0.0F, new Color(9425151)));
-         var2.drawString(S.d("zRGcJ6UfwQjgs/ew", -681883395), var13, var4);
+         var2.drawString(S.d("zQicJ6URwQ4=", -681883395), var13, var4);
          var2.setFont(var7);
          var2.setColor(new Color(191, 217, 242, 220));
          var2.drawString(var9, var13 + var8 + 10, var4 - 4);
@@ -841,7 +841,7 @@ final class LoaderWindow {
                         );
                      } else {
                         Root.this.card.set(var1[0], var1[1], false);
-                        Root.this.status = S.d("FYSGxFcXXM5dTBtC0l9UdG5lOg8Na5uQ08k1a39JPgq39ytRrO/dX2xNlOqkYMbIH8M+p8P78eojGEwNiC3/FeyIdKObXB7/NRk=", 941627410);
+                        Root.this.status = S.d("FYSGxFcXXM5dTBtC0l9UdG5lOg8Na5uQ08k1a39JPgq39ytRrO/dX2xNlOqkYMbIH8M+p8P78eojGEwNiC3/DOyIdK2bWg==", 941627410);
                      }
                   } catch (Exception var2) {
                      Root.this.card.set(null, null, true);

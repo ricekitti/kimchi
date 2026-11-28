@@ -6,11 +6,11 @@ import net.minecraft.command.ICommandSender;
 
 public final class CommandSnowy extends CommandBase {
    public String func_71517_b() {
-      return S.d("g37R3oZAKD5R4Qez", -1755997506);
+      return S.d("g2fR3oZOKDg=", -1755997506);
    }
 
    public String func_71518_a(ICommandSender var1) {
-      return S.d("4yHu2cHUhXu7tTcJmWc=", -307652137);
+      return S.d("4yHuwMHUhXW7sw==", -307652137);
    }
 
    public int func_82362_a() {

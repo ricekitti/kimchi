@@ -31,7 +31,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public final class j {
-   private static final Logger LOGGER = LogManager.getLogger(S.d("YPn4M2VWmzu9vXpb", -858904321));
+   private static final Logger LOGGER = LogManager.getLogger(S.d("YOD4M2VYmz0=", -858904321));
    private static final String NAME = S.d("leedlFz3byP+Ax9EhkmNH33DUQzl+80j08c0OTXY3aifsYreZgQ=", -1040047463);
    private static boolean pendingForce;
    private static float forceYaw;

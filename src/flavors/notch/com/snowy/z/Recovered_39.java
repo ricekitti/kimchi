@@ -34,7 +34,7 @@ final class Recovered_39 {
          var4.setConnectTimeout(5000);
          var4.setReadTimeout(5000);
          var4.setRequestProperty(S.d("ws4YNg72ahqV5/67xHU=", 1731514243), var1);
-         var4.setRequestProperty(S.d("AK6uE0aXbzdC+1nQyUF1sstOLog=", -1899272769), S.d("4upNjQMdPCVwY0s0", 2012663993));
+         var4.setRequestProperty(S.d("AK6uE0aXbzdC+1nQyUF1sstOLog=", -1899272769), S.d("4vNNjQMTPCM=", 2012663993));
          if (var4.getResponseCode() != 200) {
             return null;
          }

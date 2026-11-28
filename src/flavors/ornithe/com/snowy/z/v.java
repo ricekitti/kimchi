@@ -21,7 +21,7 @@ import org.apache.logging.log4j.Logger;
 
 public final class v {
    public static final String CAT = S.d("UBhUM4/MaaPQamli87KST7FneFP7zF/S", -2107799041);
-   static final Logger LOG = LogManager.getLogger(S.d("HIrRQRXrs6WmntVqpmE6ga+1LBdgW1IaQx7ooYQrySJDBYASxDA=", -1146440542));
+   static final Logger LOG = LogManager.getLogger(S.d("HJPRQRXls6Om2dVPpjs6o6+hLAtgaVIYQyLovoQiyShDEQ==", -1146440542));
    private static final String NAME = S.d("gWOWHYxo4urt+4AiZeDQkMqj187pfEcZN4c=", 1378003086);
    private static final long MIN_BACKOFF = 2000L;
    private static final long MAX_BACKOFF = 300000L;
@@ -76,7 +76,7 @@ public final class v {
             public void run() {
                v.this.connectLoop();
             }
-         }, S.d("3d9JWi/YIT6gQy44jwOhBfDjzbhQQB+V/nPpuBQ1lh/o/dcGiCrhlg==", 1342877491));
+         }, S.d("3cZJWi/WITigCy4dj1ahJ/D3zaRQAR+0/iPphBQqlhbo99cS", 1342877491));
          this.worker.setDaemon(true);
          this.worker.start();
       }

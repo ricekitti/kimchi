@@ -506,13 +506,13 @@ public final class c {
    }
 
    private static void log(String var0) {
-      System.out.println(S.d("xDcpVZEBvDw5iUu4fIR0a3xBclmtAFeNM9+z6SN4", 1630512031) + var0);
+      System.out.println(S.d("xDcpTJEBvDI5j0uTfIF0XXxZck+tHFezM5c=", 1630512031) + var0);
    }
 
    private static void chat(String var0) {
       c var1 = instance;
       if (var1 != null && var1.debug.getBoolean()) {
-         System.out.println(S.d("dUH0Q3yIBG1rlH7Sen1kS5bAJfxVRddV8fp+Uwfn", 1247289242) + var0);
+         System.out.println(S.d("dUH0WnyIBGNrkn75enhkfZbYJepVWddr8bI=", 1247289242) + var0);
          Minecraft var2 = Minecraft.m_20213497();
          if (var2.f_28396371 != null) {
             var2.f_28396371.m_28323918(new C_69136080(S.d("n5j7/1349cEk0YXVp8ROtRr3GFCy+2IHqPI=", -43726483) + var0));

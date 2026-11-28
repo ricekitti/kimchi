@@ -90,7 +90,7 @@ public class ScriptDefaults {
       }
 
       public static void log(Object var0) {
-         LogManager.getLogger(S.d("dXxBv4K+xUGQhgmilSK1//OTCx7zVTRrmFk=", -2091594826)).info(String.valueOf(var0));
+         LogManager.getLogger(S.d("dWVBv4KwxUeQzgm4lWG1/vOZCxzzSA==", -2091594826)).info(String.valueOf(var0));
       }
 
       public static Entity getPlayer() {
@@ -403,7 +403,7 @@ public class ScriptDefaults {
       }
 
       public static void async(Runnable var0) {
-         Thread var1 = new Thread(var0, S.d("8gK5ytrqKbR8xfOvqOMw/hGw4xgzRlZOgpg=", 409203994));
+         Thread var1 = new Thread(var0, S.d("8hu5ytrkKbJ8jfO1qKAw/xG64xozWw==", 409203994));
          var1.setDaemon(true);
          var1.start();
       }

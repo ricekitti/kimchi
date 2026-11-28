@@ -13,13 +13,13 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public final class Recovered_4 {
-   private static final Logger LOGGER = LogManager.getLogger(S.d("VhfCw4EgkVSr0dyM", -361197003));
+   private static final Logger LOGGER = LogManager.getLogger(S.d("Vg7Cw4EukVI=", -361197003));
    private static final Queue<Recovered_4.Entry> INBOUND = new ConcurrentLinkedQueue<>();
    private static final Queue<Recovered_4.Entry> OUTBOUND = new ConcurrentLinkedQueue<>();
    private static final ScheduledExecutorService TIMER = Executors.newSingleThreadScheduledExecutor(new ThreadFactory() {
       @Override
       public Thread newThread(Runnable var1) {
-         Thread var2 = new Thread(var1, S.d("dHQvLd6KiwBcVWj7bpCjs+OD/SWoyEDb3YlGuHrgD54jlw==", 1553149649));
+         Thread var2 = new Thread(var1, S.d("dG0vLd6EiwZcHWjibtmjreON/WuozUCU3YRGpHr7", 1553149649));
          var2.setDaemon(true);
          return var2;
       }

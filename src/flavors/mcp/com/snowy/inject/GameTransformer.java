@@ -101,7 +101,7 @@ final class GameTransformer implements ClassFileTransformer {
 
       if (!var1.isEmpty()) {
          InjectLog.err(
-            S.d("iC5uxT/Nr/jY9uB10fE6S7Od", 1617817376)
+            S.d("iC5u3D/Nr/bY8OBA0bg=", 1617817376)
                + var1.size()
                + S.d(
                   "xbNGvfTDCDWGiqmx71NVQhFvUGxbeF0p1sYaLmHDQ1qixYr3Dqk029UNggOXStPujoG9YRVX/C14ZVuwYRQF9B0D7os126XO4zG+O4aAEBbPzwUKMQ8YJdoqCu93xZr6TuZ0yiPR3k5eN77KMY1Za6FPBatCCtDsKwoaA0Jwp/7HhHaF8r7n531sh3HrmCzVbjTo/G/0BzHMdANJx2jdiz0B0HU=",
@@ -113,7 +113,7 @@ final class GameTransformer implements ClassFileTransformer {
 
       if (!var2.isEmpty()) {
          InjectLog.out(
-            S.d("Rr++7edMxXEJaUO6NJ593WRi", -585242839)
+            S.d("Rr++9OdMxX8Jb0OPNNc=", -585242839)
                + var2.size()
                + S.d(
                   "OifcgDP+Ww3nJB2rNP1eU2Ig40zLlpIS1jIwCR9TWmNx5fkyAbfUMojeud1i5fc2oB3RGZ0zv0Pqn391+wztYExdG2IPqmxMN+9udzekZ2AFe4dlwalbphYEgHp2YWrk2sEetklN9G5404pSSnd96Aq7MLh8fb4AB90hhK5oMJW7hcXeardYZLOXqNY68A==",
@@ -164,7 +164,7 @@ final class GameTransformer implements ClassFileTransformer {
                if (var14 == null) {
                   if (!var13.optionalTarget && var6) {
                      InjectLog.err(
-                        S.d("SHHXMsNvwfBOB7U1pqOJn6s+NKBs/3NyBUBz1OT70sSKJU7tnYuvAy7OwTHzcKmmSofJl9FIeJc7HoSIwT3lOQ==", -1196629255)
+                        S.d("SHHXK8Nvwf5OAbUApuqJqqtxNKds+3M9BV9zleT90sKKMk7+nc6vGS6BwSvzP6m0SsjJhNFJeIY7SoTM", -1196629255)
                            + var13.owner
                            + S.d("l3k=", -404212440)
                            + var13.method
@@ -180,7 +180,7 @@ final class GameTransformer implements ClassFileTransformer {
                   this.bound.add(var13);
                   if (!var6) {
                      InjectLog.out(
-                        S.d("HbFRh4/Jpb41i0FkNuNhwplLdZxDZxl5lVQgTenu/SO5ig==", -582484471)
+                        S.d("HbFRno/JpbA1jUFRNqph/pkbdY1DexlglV0gQOmr", -582484471)
                            + var13.hookMethod
                            + S.d("bKGS9UQPubiIbKOSRoPBbh2IYY6ygjY/UHE=", 1852570206)
                            + var2
@@ -203,7 +203,7 @@ final class GameTransformer implements ClassFileTransformer {
             return var17.toByteArray();
          } catch (Throwable var15) {
             InjectLog.err(
-               S.d("/BxwhLQjugKsfthFHXPxXyxJPR/s6EMFFL504S4GfUzYvv2LsxsvBm2+iHM=", 106829087) + var2 + S.d("WmZeYfq5ea2Vjtu/phlqygIY", -345917606) + var15, var15
+               S.d("/BxwnbQjugyseNhwHTrxdiwbPQrs9EMXFLZ0/S4SfU7Y7P2Js10vSQ==", 106829087) + var2 + S.d("WmZeYfq5ea2Vjtu/phlqygIY", -345917606) + var15, var15
             );
             return null;
          }
@@ -519,7 +519,7 @@ final class GameTransformer implements ClassFileTransformer {
          }
 
          InjectLog.err(
-            S.d("dXDKRejEYWr8A6YN4b0Vm90srmG8CupwvIMADU4TFcvcLHA+QNTPUcijHi5h596Ymo8wYx9qVl9Ysl6p45OrN8UFoYc=", 303493724)
+            S.d("dXDKXOjEYWT8BaY44fQVp91irmO8DOp8vJkAQk4CFYrcI3AzQJjPU8jsHjRhqN6KmsAwcB9rVk5Y/F6k492rfg==", 303493724)
                + var1.owner
                + S.d("yXY=", -1416493055)
                + var1.method
@@ -563,7 +563,7 @@ final class GameTransformer implements ClassFileTransformer {
 
       if (!var4 && !var1.optional) {
          InjectLog.err(
-            S.d("BUQ8MYldoBqMntXaVa00y53nfUQMjKFssZ7lFSsPTzmt9c8DVm7oKjxPtAIfsyyFevSwKDdmdjCzI5gNLp8cxYbdFYu09ZS673wCH6Q0nvw=", 1730889476)
+            S.d("BUQ8KIldoBSMmNXvVeQ08J2ufUcMiaFtsdLlBStAT22t6M9GVnjoJjxZtA4foiyUerewMjcpdiqzbJgfLtAc1obcFZq0u5S37zICVg==", 1730889476)
                + var1.owner
                + S.d("cDg=", 1110719776)
                + var1.method

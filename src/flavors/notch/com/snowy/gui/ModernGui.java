@@ -548,7 +548,7 @@ final class ModernGui extends axu {
       float var13 = var12 + 3.5F * var10;
       float var14 = 16.0F;
       Draw.icon(S.d("SbZuWLLoCbAWQw==", -430153023), this.wx + 12, var13 - var14 / 2.0F, var14, -1, var9);
-      String var15 = S.d("BNJdq2iwdCZ6HKza", -1272205529);
+      String var15 = S.d("BMtdq2i+dCA=", -1272205529);
       bfl.E();
       bfl.b(var11, var12, 0.0F);
       bfl.a(var10, var10, 1.0F);
@@ -561,7 +561,7 @@ final class ModernGui extends axu {
       }
 
       bfl.F();
-      int var29 = Math.round(var2.a(S.d("wVMF3OrwkUOcdATV", -1317781086)) * var10);
+      int var29 = Math.round(var2.a(S.d("wUoF3Or+kUU=", -1317781086)) * var10);
       var1.a(S.d("1usbjp3B7HxACwvQ9PQL+g==", 477062728), var11 + var29 + 7.0F, var5 + 7, Theme.TEXT_DIM);
       int var30 = this.searchBox[0];
       int var31 = this.searchBox[1];

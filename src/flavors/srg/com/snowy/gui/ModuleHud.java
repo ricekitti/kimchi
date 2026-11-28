@@ -215,9 +215,9 @@ public final class ModuleHud {
       int var1 = Snowy.instance.getBinds().clickGui().getInt();
       String var2 = var1 == 0 ? null : Keyboard.getKeyName(var1);
       String var3 = var2 == null
-         ? S.d("9EaaiDvd4+hBpy2Mht9dkGFHyK47oloIV+EtN8sh/Q9o+w==", 1490161389)
-         : S.d("k4a16HnKMBMYv5xwGIlFpWokejShCKaK", -808298050) + var2 + S.d("hvA=", 1788751790);
-      this.notices.add(new ModuleHud.Notice(S.d("oLAmsCLSkXqh/22pXbxx2Enpq7Q2Kj7tbXbD9ZIS", 1246046238), true, var3));
+         ? S.d("9EaaiDvd4+hBpy2Mht9dkGFHyK47oloRV+EtOcsn", 1490161389)
+         : S.d("k4a18XnKMB0YuZw4GI9F92preh0=", -808298050) + var2 + S.d("hvA=", 1788751790);
+      this.notices.add(new ModuleHud.Notice(S.d("oKkmsCLckXyht22pXfJx20niq702Oz7rbWY=", 1246046238), true, var3));
 
       while (this.notices.size() > 5) {
          this.notices.remove(0);
@@ -453,7 +453,7 @@ public final class ModuleHud {
          S.d("Ycb3LyZjg1OCY0VSSPPOxEsQxAXFoA==", 474260369),
          S.d("b6sna25v+gc=", -88195627),
          S.d(
-            "GTkKw3hWwR3hhyZO7NNg1ixInuKcFmJQD07zMjF6pPqShlaEDOur181+Hdb9KjXcEsCEaXu+u/qRqXaHQAxOooRukgAgSiQlqjEQfX/kL31L8sUHBLBTq2f6wF14K/DMCcYF2oCea6KzOWpMi9WoloWkb3hqalwNbW1Hui58VQYxNlmRSTy8aQ2/MAAb6worWMRUuGqghHA0CJt5tQQbLDTnomm+RP02",
+            "GTkKw3hWwR3hniZO7N1g0CwHnvicEWJADwbzMDFmpLuSnlbNDOmr281jHZP9KjWIEtKEb3uru6aR/XbvQFlOiIR3klYgBiQ9qko3G3/iCBlL/cVCBJFToWf8wEB4PfDbCdYFn4BWa6CzrGpOi6io3oWYb2JqcVxFbTlHoi4HcmAxMH73SU+8aw3fME8bywohWJBU/Wr0hD80Ept+tRkbKjTpoik=",
             -273830049
          ),
          new String[]{S.d("RFAxiJ4CQvE=", 464721030), S.d("TGU0n6y9N6oi2w==", 474659326), S.d("5HMxLvq5zeY=", 94376842)}

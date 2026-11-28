@@ -209,7 +209,7 @@ public final class ClickGui extends C_85740840 {
 
    public static C_85740840 create() {
       if (!Licensing.ok()) {
-         Conditions.message(S.d("ghRN3OfoUK/XnXoN", 130963949), S.d("cD3TXAq6BffMPIEHGbkvEQKVaDuTOw==", -566103347) + Licensing.status());
+         Conditions.message(S.d("gg1N3OfmUKk=", 130963949), S.d("cD3TXAq6BffMPIEHGbkvEQKVaDuTOw==", -566103347) + Licensing.status());
          return null;
       } else {
          return (C_85740840)(S.d("Tbt2xEFuSx3wcsTAl1w3sw==", -1972816674).equals(Snowy.instance.getGuiConfig().style()) ? new DropdownGui() : new ModernGui());
@@ -297,7 +297,7 @@ public final class ClickGui extends C_85740840 {
       Tab var4 = new Tab(S.d("05gGZYF10r+aGDrm", 597976050));
       Tab.Module var5 = var4.module(
          S.d("j+F1LBoZ9UQm/1cpTLjtug==", 1522949559),
-         S.d("Nssv+6jsrm159PWwhjDNjwapLrIBry4o5p3266/Gbv9DABKuIE6eRQiyjpqLIIFtYXtjZJ2rzGJVleXtAnPU8W8Uc5rdj6HRHbZLJGK3YMJMBA==", -2028848755),
+         S.d("Nssv+6jsrm159PWwhjDNjwapLrIBry4o5p3266/Gbv9DABKuIE6eRQiyjpqLOYFtYXVjYp3jzGRVx+WiAmjUpW8Oc87dnqGYHbpLKWL3", -2028848755),
          null,
          null
       );
@@ -2478,9 +2478,9 @@ public final class ClickGui extends C_85740840 {
          S.d("4pZHo9wlqsInMwg23i/3kIk6dx/zOvp5f03QSXBG", 331385286), var3.extraKey(S.d("47PiZGo8t3WCe4NyxOMA0iBFNf9BF2S+PWlXNlYe", 1576289750))
       );
       Tab.Module var204 = var4.module(
-         S.d("HsFdg0f7JeDBaGnZYCO0VL67IwXaug==", -813229909),
+         S.d("Hthdg0f1JebBIGnzYGu0dr6n", -813229909),
          S.d(
-            "+d0v2wwSOFbSe1iHMnsJRA8xQur2/w/88+Y9rEHctYLnRX43UbPAuzq+XBg+Py7HSdlEdA06wLp+4MLeSS4rWYsDhnYFRVZWVfAkNjH8M/nionUhMRPA2zsALgn7JhE3dm25/lomLvKjaN2mFY0i6b5zA7a/IyAToz6jZfelnP7o2HYU64hOY6+Pi8fANzbpV37joGOyOhBdRUvtCp+eCnHUVtQg71VTtaDSMNSKeLE=",
+            "+d0v2wwSOFbSe1iHMnsJRA8xQur2/w/88+Y9rEHctYLnXH43Ub3AvTr2XAQ+bC7XSdhEYg1ywOl+u8LeST0rFosehnQFClZdVb8kIjGzM+7i9HUhMRfAxzsdLh77LBF1dii5tFp0Lv2jf92hFYwi9L47A+W/fyBBoyejYfetnPzo3HZA64BOJq+Ri9HAJTb9V3rjtGP3OgJdC0voCtGeCXGGVtwg6FVMtabSbg==",
             1042140226
          ),
          null,
@@ -2508,7 +2508,7 @@ public final class ClickGui extends C_85740840 {
          Tab.Module var206 = var4.module(
             S.d("gtQRnvUP2Qzoc84hF4sZfA==", 1968082255),
             S.d(
-               "89HfRxfT8cjpY+JKs+SBe9McG96TtDsgzCLxS/XDsccUr13EXHrAcv0dD03Kos5Lyc688SfA5JdcE+hB8Lvtevm1y1jilMP1bWe0fyNsl3br/4w7f68c+/08Q+LggbvylvJyv/72uxOpAKGLXdTJZanbdCODcuug2SsB7oT+OHR8XZeIgNlL2O4lJ1mM2Wuu+JQGVqy2RHJmkOEwiKDfIENdhj7hO++s4HRrUvaWfO2Mk+ibig/OcDOQI7JkOw==",
+               "89HfRxfT8cjpY+JKs/2Be9MSG9iT/DsmzHfxUPWWsdwU6V2LXGjAOv0MDwXKoM4KycS89SeX5NJcTOgX8LvtfvmpywrigMO6bW60ZSNkl2brs4wxf+kc8v12Q6Tg2bu6luNy9/70u1KpCqGPXZ7Jc6ncdD+DJeuh2XwB44SxOHN8V5fMgN5Lme4kJ1OMlGvl+PMGGKyVRHlmmeEhiOPfNUMahj7hNe+j4D1rSPbZfLmMiejVih7OcTPa",
                -226608676
             ),
             null,
@@ -2520,7 +2520,7 @@ public final class ClickGui extends C_85740840 {
                new Setting.Button(
                   S.d("D2NDqFjGTlVrA6T76aBLHw==", 132857697),
                   S.d(
-                     "Q+OoHST9L4TLoMo0QomrUwvx1BZK10ngeNROK5IbC5ZpAjwYTe5AMoCksbNjBoiKnzyU/xMDU+KzHuC50BffMNqGVYcCfuFjKhQ46iw2qloLSywud6Le7fB4/IIsoA8xFttV3/p+OtbrZA5KycWcVkAZXD5hAip29F5k6UBlQKoUZoYbEPNXc0ouY6P0WiCI/gmLRmpddHFdXxqav6Lk64h1DkbYLnj9zkB0QEfEllaNAXFhY6sJgT60AT8tLaknG09lTm7Ek1rMmwzW44s8nGzM2IU0PTo9b1FP4LOK5+4FAYimtfR0f24EJrLy89lIUdUYyeV0dVJobLo1mB0TIbUdqe+1/bYHwZtOt/XazbezavK/ksdaWFcw1FBFFYQFfov3AJ4dTyk060wacCf+VNf06gCo/gXjNtY=",
+                     "Q+OoHST9L4TLoMo0QomrUwvx1BZK10ngeNROK5IbC5ZpAjwYTe5AMoCksbNjBoiKnzyU/xMDU+KzHuC50BffMNqGVYcCfuFjKhQ46iw2qloLSywud6Le7fB4/IIsoA8xFttV3/p+OtbrZA5KycWcVkAZXD5hAip29F5k6UBlQKoUZoYbEPNXc0ouY6P0WiCI/gmLRmpddHFdXxqav6Lk64h1DkbYLnj9zkB0QEfEllaNAXFhY6sJgT60AT8tLaknG09lTm7Ek1rMmwzW44s8nGzM2IU0PTo9b1FP4LOK5+4FAYimte10f24KJrTyu9lDUZQYyOV+dRFocLp8mB4TILVJqf61srYLwYZO4vXFzfizY/Klks9aSFcv1BVFB4RWfsr3B55VTzg0+kxfcCn+Edfx6gCoog==",
                      625850543
                   ),
                   S.d("SV0aJCukPRm0dsS2H5TkMw==", -1837184651),
@@ -2896,7 +2896,7 @@ public final class ClickGui extends C_85740840 {
       Tab.Module var2 = var1.module(
          S.d("9vtH8+GV/NNaLyrkqItwwIV10KSmewHOtvQaIw==", -765441237),
          S.d(
-            "2NmWLaL0l5MzziSn1FcLt1d24LmYYjSR+PuZuXKqEht/PtIqxkSpaUm5StLptZOqwLgiXW4T6WmtpEbz6wf27fGcL+qcF3S8RcX2VkAqB40gKnOUGKtDbOUEYRqYb+c0z3X3qsaoIZ48eouv8pBRnQ==",
+            "2M+WKqLvl44zniSg1EcL5Vd24KeYNjTM+LaZuXKqEl5/JNI3xlCpfUntSpjpppOqwKYiSm4S6W6t7Eag6xf2/PGHL/OcE3S7RZj2VkAJB4YgL3OEGOJDPuVcYVKYfucyzzD3lsbtIaA8cIui8ptR0r6yvwk=",
             -665410993
          ),
          null,
