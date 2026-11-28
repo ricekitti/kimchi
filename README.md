@@ -9,6 +9,7 @@ Recovered from `Snowy (2).exe` (SHA-256 `cae6c3761d0e1f17d9157d5ca5290f9aebc74e7
 - `tools/RenameClasses.java`: the bytecode class-name normalization used before decompiling the variants.
 - `build.py`: compiles the loader source and packages `dist/snowy.jar` using a JDK 21 or newer. The result targets Java 8 bytecode.
 - `build_ui.py`: recompiles the updated `DropdownGui.java` for all four mappings, patches their bundled JARs, then runs `build.py`. It uses a local Minecraft 1.8.9 client, MCP/SRG development JARs, and Minecraft libraries. It downloads pinned ASM and official Ornithe Calamus mapping tools, with SHA-256 checks.
+- `build_exe.py`: assembles `dist/Snowy-rebuilt.exe` from the rebuilt Java payload and preserved 7-Zip SFX and native bootstrap components in `assets/launcher/`.
 
 ## Build and smoke check
 
@@ -19,11 +20,18 @@ java -jar dist/snowy.jar --help
 
 After changing the dropdown UI, run `python build_ui.py`. Pass `--game-jar`, `--mcp-jar`, `--srg-jar`, or `--libraries` if those dependencies are elsewhere. The script searches the local essential-loom cache for MCP and SRG JARs by default.
 
+To rebuild the Windows EXE after the JAR is current:
+
+```powershell
+python -m pip install -r requirements-exe.txt
+python build_exe.py
+```
+
 The temporary `Minecraft` class in `build.py` is only a compile-time signature for `Presence.java`; it is **not** included in the JAR. The actual class comes from Minecraft when the agent runs in the game.
 
 ## Recovery limits
 
-The rebuilt loader uses the four variant JARs and original native bridge DLL. The dropdown classes in those JARs are rebuilt from source; the remaining variant classes and native bridge are **not fully rebuilt from source**. A direct compile of the complete variant source fails because it depends on Minecraft 1.8.9 mapping-specific APIs and bundled libraries and contains decompiler artifacts. The small `snowy_inject.exe` bootstrapper is preserved only as a recovered binary outside this source tree. Decompiled code is an approximation of the original program; comments and local names are not recoverable from bytecode.
+The rebuilt loader uses the four variant JARs and original native bridge DLL. The dropdown classes in those JARs are rebuilt from source; the remaining variant classes and native bridge are **not fully rebuilt from source**. A direct compile of the complete variant source fails because it depends on Minecraft 1.8.9 mapping-specific APIs and bundled libraries and contains decompiler artifacts. The EXE reuses the original 7-Zip SFX module and small `snowy_inject.exe` bootstrapper, whose source was not recovered. Decompiled code is an approximation of the original program; comments and local names are not recoverable from bytecode.
 
 The `DropdownGui.java` files contain a screenshot-guided layout and search update. All four bundled variant JARs include the recompiled dropdown classes. `build.py` packages those updated JARs; `build_ui.py` repeats the class compilation after source edits. The complete variant codebase and native bridge remain outside the verified source build boundary.
 
