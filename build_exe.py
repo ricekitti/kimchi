@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 SOURCE = ROOT / "src" / "native" / "rice_launcher.c"
 JAR = DIST / "snowy.jar"
-EXE = DIST / "Rice-search.exe"
+EXE = DIST / "Rice-aligned.exe"
 MAGIC = b"RICEJAR1"
 
 

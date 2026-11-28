@@ -168,7 +168,7 @@ final class DropdownGui extends axu {
 
    public void a(int mouseX, int mouseY, float partial) {
       float factor = new avr(this.j).e();
-      float pixelScale = 2.25F * Snowy.instance.getGuiConfig().scalePercent() / 110.0F
+      float pixelScale = 2.25F * Snowy.instance.getGuiConfig().scalePercent() / 100.0F
          * Math.min(1.0F, this.j.d / 1861.0F);
       this.scale = Math.min(pixelScale / factor, (this.l - 12.0F) / GROUP_WIDTH);
       this.screenW = Math.round(this.l / this.scale);
@@ -214,8 +214,8 @@ final class DropdownGui extends axu {
 
    private void drawSearch(int mx, int my) {
       int sx = (screenW - 170) / 2 + 3;
-      rectangle(sx, 13, 170, 10, searchFocus ? 0xBB343C77 : 0x7740485C);
-      rectangle(sx, 13, 10, 10, 0x77404A65);
+      rectangle(sx, 13, 10, 10, 0xA7404A65);
+      rectangle(sx + 11, 13, 159, 10, searchFocus ? 0xBB343C77 : 0x7740485C);
       iconLabel("k", sx + 1, 14, 0xFF9DA6C2, 0.68F);
       if (search.isEmpty()) {
          label("Press ", sx + 13, 15, 0xFFB5B5B5, 0.72F);
@@ -276,12 +276,14 @@ final class DropdownGui extends axu {
       if (glow > 0) rectangle(x, top, WIDTH, HEADER, (glow << 24) | 0xFFFFFF);
       String title = panel.title;
       if (title.equals("Configuration")) {
-         boldLabel(title, x + 2, top + 1, 0xFFFFFFFF, 0.70F);
-         iconLabel("f", x + WIDTH - 17, top + 1, 0xFFE0E3FF, 0.72F);
-         label("+", x + WIDTH - 7, top, 0xFFFFFFFF, 0.9F);
+         boldLabel(title, x + 2, top + 3, 0xFFFFFFFF, 0.64F);
+         rectangle(x + WIDTH - 17, top + 1, 8, HEADER - 2, 0xAA171B8B);
+         rectangle(x + WIDTH - 9, top + 1, 8, HEADER - 2, 0xAA171B8B);
+         iconLabel("f", x + WIDTH - 17, top + 2, 0xFFE0E3FF, 0.64F);
+         label("+", x + WIDTH - 7, top + 2, 0xFFFFFFFF, 0.8F);
       } else {
          float size = 0.72F;
-         boldLabel(title, x + Math.max(1, (WIDTH - boldWidth(title, size)) / 2), top + 1, 0xFFFFFFFF, size);
+         boldLabel(title, x + Math.max(1, (WIDTH - boldWidth(title, size)) / 2), top + 3, 0xFFFFFFFF, size);
       }
       hits.add(new Hit(x, top, WIDTH, HEADER, panel, null, "header"));
       if (title.equals("Configuration")) hits.add(new Hit(x + WIDTH - 17, top, 9, HEADER, panel, null, "tools"));
