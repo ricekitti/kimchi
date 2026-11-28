@@ -131,7 +131,7 @@ final class DropdownGui extends GuiScreen {
 
    private int x(int mouse) { return Math.round(mouse / this.scale); }
    private void eye(float cx, float cy, boolean open, int color) {
-      iconLabel(open ? "d" : "e", Math.round(cx - 4), Math.round(cy - 5), color, 0.68F);
+      iconLabel(open ? "d" : "e", Math.round(cx - 4), Math.round(cy - 2), color, 0.68F);
    }
    private void iconLabel(String value, int x, int y, int color, float size) {
       GlStateManager.pushMatrix(); GlStateManager.translate(x, y, 0); GlStateManager.scale(size, size, 1);
@@ -217,14 +217,14 @@ final class DropdownGui extends GuiScreen {
       int sx = (screenW - 170) / 2;
       rectangle(sx, 13, 10, 10, 0xA7404A65);
       rectangle(sx + 11, 13, 159, 10, searchFocus ? 0xBB343C77 : 0x7740485C);
-      iconLabel("k", sx + 1, 14, 0xFF9DA6C2, 0.68F);
+      iconLabel("k", sx + 1, 16, 0xFF9DA6C2, 0.68F);
       if (search.isEmpty()) {
-         label("Press ", sx + 13, 15, 0xFFB5B5B5, 0.72F);
+         label("Press ", sx + 13, 16, 0xFFB5B5B5, 0.72F);
          int enterX = sx + 13 + textWidth("Press ", 0.72F);
-         label("ENTER", enterX, 15, 0xFFF2F2F2, 0.72F);
-         label(" to search...", enterX + textWidth("ENTER", 0.72F), 15, 0xFFB5B5B5, 0.72F);
+         label("ENTER", enterX, 16, 0xFFF2F2F2, 0.72F);
+         label(" to search...", enterX + textWidth("ENTER", 0.72F), 16, 0xFFB5B5B5, 0.72F);
       } else {
-         fit(search + (searchFocus && System.currentTimeMillis() / 500 % 2 == 0 ? "|" : ""), sx + 13, 15, 155, 0xFFF2F2F2, 0.72F);
+         fit(search + (searchFocus && System.currentTimeMillis() / 500 % 2 == 0 ? "|" : ""), sx + 13, 16, 155, 0xFFF2F2F2, 0.72F);
       }
       hits.add(new Hit(sx, 13, 170, 10, null, null, "search"));
    }
@@ -280,8 +280,8 @@ final class DropdownGui extends GuiScreen {
          boldLabel(title, x + 2, top + 3, 0xFFFFFFFF, 0.64F);
          rectangle(x + WIDTH - 17, top + 1, 8, HEADER - 2, 0xAA171B8B);
          rectangle(x + WIDTH - 9, top + 1, 8, HEADER - 2, 0xAA171B8B);
-         iconLabel("f", x + WIDTH - 17, top + 2, 0xFFE0E3FF, 0.64F);
-         label("+", x + WIDTH - 7, top + 2, 0xFFFFFFFF, 0.8F);
+         iconLabel("f", x + WIDTH - 17, top + 4, 0xFFE0E3FF, 0.64F);
+         label("+", x + WIDTH - 8, top + 2, 0xFFFFFFFF, 0.8F);
       } else {
          float size = 0.72F;
          boldLabel(title, x + Math.max(1, (WIDTH - boldWidth(title, size)) / 2), top + 3, 0xFFFFFFFF, size);
