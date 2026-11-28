@@ -1,5 +1,7 @@
 package com.snowy.gui;
 
+import net.minecraft.obf.*;
+
 import com.snowy.Binds;
 import com.snowy.Snowy;
 import com.snowy.auth.Licensing;
@@ -1309,6 +1311,11 @@ public final class ClickGui extends axu {
                }
             )
          );
+      Tab.Module adjustTarget = var72.module("Target HUD", "Show the OpenAdjust style target panel.", new Setting.BoolGetter() {
+         @Override public boolean get() { return var95.targetHudProp().getBoolean(); }
+      }, new Setting.BoolSetter() {
+         @Override public void set(boolean enabled) { var95.targetHudProp().set(enabled); }
+      });
       final t var100 = var0.getBedESP();
       Tab.Module var101 = var72.module(
          S.d("O15TRwJJLqQeWPVt", 1408504517),
@@ -1832,7 +1839,7 @@ public final class ClickGui extends axu {
                new Runnable() {
                   @Override
                   public void run() {
-                     ave.A().a(null);
+                     ave.A().a((axu)null);
                      var214.setUp();
                   }
                }
@@ -1868,7 +1875,7 @@ public final class ClickGui extends axu {
                new Runnable() {
                   @Override
                   public void run() {
-                     ave.A().a(null);
+                     ave.A().a((axu)null);
                      var214.setUpAsCopy();
                   }
                }
@@ -1883,7 +1890,7 @@ public final class ClickGui extends axu {
                new Runnable() {
                   @Override
                   public void run() {
-                     ave.A().a(null);
+                     ave.A().a((axu)null);
                      var214.restore();
                   }
                }
@@ -2524,7 +2531,7 @@ public final class ClickGui extends axu {
       var1.add(var4);
       addMods(var1, var3);
 
-      for (Tab var207 : var1) {
+      for (Tab var207 : (List<Tab>)var1) {
          for (Tab.Module var209 : var207.modules) {
             if (var209.getter != null && !var209.config && !S.d("B4rjZEtjmrToZV6T", 1826950119).equals(var207.title)) {
                var209.listed = var95.shownProp(var209.name);
@@ -2546,7 +2553,7 @@ public final class ClickGui extends axu {
 
       var1.add(var221 < 0 ? var1.size() : var221, favoritesTab);
 
-      for (Tab var224 : var1) {
+      for (Tab var224 : (List<Tab>)var1) {
          if (var224 != favoritesTab) {
             sortModules(var224.modules);
          }
@@ -2766,8 +2773,8 @@ public final class ClickGui extends axu {
                var1.modules.removeAll(var2);
                List var10 = configModules();
 
-               for (Tab.Module var6 : var10) {
-                  for (Tab.Module var8 : var2) {
+               for (Tab.Module var6 : (List<Tab.Module>)var10) {
+                  for (Tab.Module var8 : (List<Tab.Module>)var2) {
                      if (var8.name.equals(var6.name)) {
                         var6.copyFold(var8);
                      }
@@ -3681,7 +3688,7 @@ public final class ClickGui extends axu {
       if (var1 == overlayTab && overlayModule != null && overlayModule.expanded && overlayAppearance.open) {
          bfl.E();
          bfl.a(1.0F / this.uiScale, 1.0F / this.uiScale, 1.0F);
-         j.renderPreview(Snowy.instance.getOverlayManager().getConfig());
+         com.snowy.z.j.renderPreview(Snowy.instance.getOverlayManager().getConfig());
          bfl.F();
       }
    }
@@ -3758,7 +3765,7 @@ public final class ClickGui extends axu {
       List var4 = this.q.c(var1, 220);
       int var5 = 0;
 
-      for (String var7 : var4) {
+      for (String var7 : (List<String>)var4) {
          var5 = Math.max(var5, this.q.a(var7));
       }
 
@@ -3781,7 +3788,7 @@ public final class ClickGui extends axu {
       }
    }
 
-   protected void a(int var1, int var2, int var3) throws IOException {
+   protected void a(int var1, int var2, int var3) {
       for (Tab var5 : tabs) {
          for (Setting var7 : var5.allSettings()) {
             if (var7 instanceof Setting.Bind && ((Setting.Bind)var7).mousePressed(var3)) {
@@ -3791,7 +3798,7 @@ public final class ClickGui extends axu {
       }
 
       if (var3 >= 2 && Snowy.instance.getBinds().clickGui().getInt() == var3 - 100) {
-         this.j.a(null);
+         this.j.a((axu)null);
       } else {
          for (Tab var10 : tabs) {
             for (Setting var15 : var10.allSettings()) {
@@ -3804,7 +3811,7 @@ public final class ClickGui extends axu {
          int var11 = this.ui(var2);
          if (Setting.inside(var9, var11, this.winX, this.winY, this.winW, 22)) {
             if (var3 == 0 && Setting.inside(var9, var11, this.winX + this.winW - 18, this.winY + 4, 14, 14)) {
-               this.j.a(null);
+               this.j.a((axu)null);
             } else {
                int[] var14 = this.tabEdges();
 
@@ -3864,7 +3871,7 @@ public final class ClickGui extends axu {
       }
    }
 
-   public void k() throws IOException {
+   public void k() {
       super.k();
       int var1 = Mouse.getEventDWheel();
       if (var1 != 0) {
@@ -3874,7 +3881,7 @@ public final class ClickGui extends axu {
       }
    }
 
-   protected void a(char var1, int var2) throws IOException {
+   protected void a(char var1, int var2) {
       for (Setting var4 : this.current().allSettings()) {
          if (var4.isFocused() && var4.keyTyped(var1, var2)) {
             return;
@@ -3884,7 +3891,7 @@ public final class ClickGui extends axu {
       int var5 = Snowy.instance.getBinds().clickGui().getInt();
       if (var2 != 0 && var2 == var5) {
          Binds.swallowNextGuiKey();
-         this.j.a(null);
+         this.j.a((axu)null);
       } else {
          super.a(var1, var2);
       }

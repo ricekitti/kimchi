@@ -359,7 +359,7 @@ public final class s {
          if (!var2.isEmpty()) {
             Minecraft var3 = Minecraft.m_20213497();
 
-            for (s.Panel var5 : var2) {
+            for (s.Panel var5 : (List<s.Panel>)var2) {
                this.drawPanel(var3, var5);
             }
 
@@ -571,25 +571,21 @@ public final class s {
 
    private float[] drawPanel(Minecraft var1, s.Panel var2) {
       int var3 = var2.bed.defence.size();
-      byte var4 = 18;
-      byte var5 = 4;
+      byte var4 = 8;
+      byte var5 = 2;
       int var6 = var3 * var4 + var5 * 2;
       int var7 = var4 + var5 * 2;
       float var8 = var2.scale * (float)this.panelScale.getDouble(1.0);
       int var9 = -var6 / 2;
-      int var10 = -var7 - 6 - this.panelOffset.getInt(0);
+      int var10 = -var7 / 2 - this.panelOffset.getInt(0);
       C_37925375.m_55305366();
 
       try {
          C_37925375.m_36201038(var2.x, var2.y, 0.0F);
          C_37925375.m_77345436(var8, var8, 1.0F);
          if (this.panelBackground.getBoolean()) {
-            int[] var11 = Theme.stops();
-            Draw.glow(var9, var10, var6, var7, 5.0F, 8.0F, 1879048192, null);
-            Draw.round(var9, var10, var6, var7, 5.0F, Theme.window() & 16777215 | -436207616);
-            Draw.roundGradient(var9, var10, var6, var7, 5.0F, var11, 24);
-            Draw.roundVertical(var9, var10, var6, var7, 5.0F, 318767103, 16777215);
-            Draw.roundOutline(var9, var10, var6, var7, 5.0F, 1.0F, 1023410175, var11);
+            Draw.round(var9, var10, var6, var7, 0, 0x8219191C);
+            Draw.roundOutline(var9, var10, var6, var7, 0, 0.5F, (0xA8 << 24) | (Theme.stops()[0] & 0xFFFFFF), null);
          }
 
          C_84615110 var22 = var1.m_84598725();
@@ -601,21 +597,17 @@ public final class s {
          ArrayList var14 = new ArrayList();
 
          for (Entry var16 : var2.bed.defence.entrySet()) {
-            this.drawIcon(var22, (C_15815210)var16.getKey(), var12, var13);
+            GL11.glPushMatrix();
+            GL11.glScalef(0.5F, 0.5F, 0.5F);
+            this.drawIcon(var22, (C_15815210)var16.getKey(), var12 * 2, var13 * 2);
+            GL11.glPopMatrix();
             var14.add(new int[]{var12, var13, (Integer)var16.getValue()});
             var12 += var4;
          }
 
          C_14999373.m_94129982();
          C_37925375.m_21251773();
-         if (this.showCount.getBoolean()) {
-            C_23014920 var23 = var1.f_21497584;
 
-            for (int[] var17 : var14) {
-               String var18 = Integer.toString(var17[2]);
-               var23.m_27673420(var18, var17[0] + 16 - var23.m_09235706(var18), var17[1] + 9, -1);
-            }
-         }
       } finally {
          C_37925375.m_23590488();
       }
@@ -755,7 +747,7 @@ public final class s {
    }
 
    private s.Bed buildBed(Minecraft var1, C_32594356 var2, boolean var3) {
-      C_15815210 var4 = var1.f_26407825.m_77852500(var2);
+      C_15815210 var4 = var1.f_26407825.p(var2);
       if (var4.m_41958956() instanceof C_75957563 && var4.m_55588988(C_75957563.f_65057992) == C_68309369.f_16643053) {
          C_28786548 var5 = (C_28786548)var4.m_55588988(C_75957563.f_68133861);
          C_32594356 var6 = var2.m_39481470(var5.m_12506097());
@@ -784,7 +776,7 @@ public final class s {
       ArrayList var3 = new ArrayList();
 
       for (C_32594356 var5 : wall(var1, var2)) {
-         if (var0.f_26407825.m_77852500(var5).m_41958956() == C_53524147.f_17954586) {
+         if (var0.f_26407825.p(var5).m_41958956() == C_53524147.f_17954586) {
             var3.add(var5);
          }
       }
@@ -818,7 +810,7 @@ public final class s {
             C_32594356 var16 = var11.m_39481470(var15);
 
             for (int var17 = 0; var17 < var7 && !var16.equals(var1) && !var16.equals(var2); var17++) {
-               C_15815210 var18 = var0.f_26407825.m_77852500(var16);
+               C_15815210 var18 = var0.f_26407825.p(var16);
                if (!solid(var18)) {
                   break;
                }
@@ -846,7 +838,7 @@ public final class s {
       });
       LinkedHashMap var23 = new LinkedHashMap();
 
-      for (Entry var25 : var22) {
+      for (Entry var25 : (List<Entry>)var22) {
          var23.put(var25.getKey(), var25.getValue());
       }
 
@@ -854,7 +846,7 @@ public final class s {
    }
 
    private static boolean covered(Minecraft var0, C_32594356 var1) {
-      return solid(var0.f_26407825.m_77852500(var1)) || var0.f_26407825.m_77852500(var1).m_41958956() instanceof C_75957563;
+      return solid(var0.f_26407825.p(var1)) || var0.f_26407825.p(var1).m_41958956() instanceof C_75957563;
    }
 
    private static boolean solid(C_15815210 var0) {

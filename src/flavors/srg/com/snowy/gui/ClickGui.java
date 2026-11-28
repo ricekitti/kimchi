@@ -1316,6 +1316,11 @@ public final class ClickGui extends GuiScreen {
                }
             )
          );
+      Tab.Module adjustTarget = var72.module("Target HUD", "Show the OpenAdjust style target panel.", new Setting.BoolGetter() {
+         @Override public boolean get() { return var95.targetHudProp().getBoolean(); }
+      }, new Setting.BoolSetter() {
+         @Override public void set(boolean enabled) { var95.targetHudProp().set(enabled); }
+      });
       final s var100 = var0.getBedESP();
       Tab.Module var101 = var72.module(
          S.d("f7IDaxVr35QRPbh7", 1036648307),
@@ -2531,7 +2536,7 @@ public final class ClickGui extends GuiScreen {
       var1.add(var4);
       addMods(var1, var3);
 
-      for (Tab var207 : var1) {
+      for (Tab var207 : (List<Tab>)var1) {
          for (Tab.Module var209 : var207.modules) {
             if (var209.getter != null && !var209.config && !S.d("VbzOFlI8piX/1hEV", 1700920053).equals(var207.title)) {
                var209.listed = var95.shownProp(var209.name);
@@ -2553,7 +2558,7 @@ public final class ClickGui extends GuiScreen {
 
       var1.add(var221 < 0 ? var1.size() : var221, favoritesTab);
 
-      for (Tab var224 : var1) {
+      for (Tab var224 : (List<Tab>)var1) {
          if (var224 != favoritesTab) {
             sortModules(var224.modules);
          }
@@ -2773,8 +2778,8 @@ public final class ClickGui extends GuiScreen {
                var1.modules.removeAll(var2);
                List var10 = configModules();
 
-               for (Tab.Module var6 : var10) {
-                  for (Tab.Module var8 : var2) {
+               for (Tab.Module var6 : (List<Tab.Module>)var10) {
+                  for (Tab.Module var8 : (List<Tab.Module>)var2) {
                      if (var8.name.equals(var6.name)) {
                         var6.copyFold(var8);
                      }
@@ -3771,7 +3776,7 @@ public final class ClickGui extends GuiScreen {
       List var4 = this.field_146289_q.func_78271_c(var1, 220);
       int var5 = 0;
 
-      for (String var7 : var4) {
+      for (String var7 : (List<String>)var4) {
          var5 = Math.max(var5, this.field_146289_q.func_78256_a(var7));
       }
 

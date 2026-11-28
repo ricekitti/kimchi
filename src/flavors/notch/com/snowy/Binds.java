@@ -28,6 +28,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import net.minecraft.obf.*;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
@@ -109,6 +110,7 @@ public final class Binds {
          0,
          S.d("dLxWoTa4OiI4UPF8sX1KBldNlx5c2BaBasvA/ud7HrZs00nzriM+iB+poTqcz5bdmtuSI/Ayv9S+WUdC", -1265978259)
       );
+      this.clickGui.global = true;
       this.toggleSound = var1.get(
          S.d("0meVYNykHpr/fQ==", 1261034930),
          S.d("ld74QrUkPRf3bm9Un/AbNHmazZ7tx3aH", 386941514),
@@ -363,6 +365,33 @@ public final class Binds {
          S.d("Of2jN1EbhX4Av8z+8IEKXFSEzyYwSzJh7LmZ9+DwDtyXei36JpU=", -1172563023)
       );
       var1.getCategory(S.d("+gSGGv6J4swt5A==", 151838422)).remove(S.d("HLh7J33avgaDPhiooVBfV2jVK/RNY303ZY+KuGtKkSJ2XqeQ", 864476638));
+   }
+
+   /** Current assigned keys, including the persistent Click GUI key. */
+   public Map<String, Integer> activeBinds() {
+      Map<String, Integer> result = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+      for (java.lang.reflect.Field field : Binds.class.getDeclaredFields()) {
+         if (field.getType() != Property.class) continue;
+         try {
+            field.setAccessible(true);
+            Property prop = (Property) field.get(this);
+            if (prop != null && prop.getType() == Property.Type.INTEGER && (prop.getInt() != 0 || field.getName().equals("clickGui"))) {
+               String label = field.getName().replaceAll("([a-z])([A-Z])", "$1 $2");
+               if (field.getName().equals("clickGui")) label = "Click GUI (global)";
+               result.put(label, prop.getInt());
+            }
+         } catch (IllegalAccessException ignored) { }
+      }
+      for (Map.Entry<Mod, Property> entry : this.modKeys.entrySet()) {
+         if (entry.getValue().getInt() != 0) result.put(entry.getKey().name, entry.getValue().getInt());
+      }
+      for (Map.Entry<String, Property> entry : this.extraKeys.entrySet()) {
+         if (entry.getValue().getInt() != 0) result.put(entry.getKey(), entry.getValue().getInt());
+      }
+      for (Map.Entry<Property, Property> entry : this.cycleKeys.entrySet()) {
+         if (entry.getValue().getInt() != 0) result.put("Cycle " + cycleName(entry.getKey()), entry.getValue().getInt());
+      }
+      return result;
    }
 
    public Property clickGui() {

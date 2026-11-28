@@ -1,5 +1,6 @@
 """Repackage the rebuilt Snowy JAR as the original 7-Zip self-extracting EXE."""
 from pathlib import Path
+import argparse
 import hashlib
 import os
 import shutil
@@ -36,6 +37,10 @@ def digest(path: Path) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=EXE, help="Destination EXE path")
+    output_exe = parser.parse_args().output.resolve()
+    output_exe.parent.mkdir(parents=True, exist_ok=True)
     for path, expected in EXPECTED.items():
         if digest(path) != expected:
             raise SystemExit(f"Launcher asset differs from the supplied executable: {path}")
@@ -54,7 +59,7 @@ def main() -> None:
             if set(seven.getnames()) != {"snowy.jar", "snowy_inject.exe"}:
                 raise SystemExit("Unexpected files in the 7-Zip payload")
 
-        staged = Path(temp) / "Kimchi-dev-v2.exe"
+        staged = Path(temp) / output_exe.name
         with staged.open("wb") as target:
             for component in (SFX, CONFIG, archive):
                 with component.open("rb") as source:
@@ -62,9 +67,9 @@ def main() -> None:
         with staged.open("rb") as source:
             if source.read(2) != b"MZ":
                 raise SystemExit("Rebuilt file has no PE header")
-        os.replace(staged, EXE)
+        os.replace(staged, output_exe)
 
-    print(f"Built {EXE} ({EXE.stat().st_size:,} bytes, SHA-256 {digest(EXE)})")
+    print(f"Built {output_exe} ({output_exe.stat().st_size:,} bytes, SHA-256 {digest(output_exe)})")
     print("The SFX module and small native launcher are preserved binary components; the Java payload is rebuilt.")
 
 

@@ -99,6 +99,7 @@ import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
 
 public final class ClickGui extends C_85740840 {
+   public void m_05721067(boolean done, int progress) {}
    private static final int BASE_WIDTH = 400;
    private static final int BASE_HEIGHT = 260;
    private static final int MARGIN = 10;
@@ -1316,6 +1317,11 @@ public final class ClickGui extends C_85740840 {
                }
             )
          );
+      Tab.Module adjustTarget = var72.module("Target HUD", "Show the OpenAdjust style target panel.", new Setting.BoolGetter() {
+         @Override public boolean get() { return var95.targetHudProp().getBoolean(); }
+      }, new Setting.BoolSetter() {
+         @Override public void set(boolean enabled) { var95.targetHudProp().set(enabled); }
+      });
       final s var100 = var0.getBedESP();
       Tab.Module var101 = var72.module(
          S.d("l6D1fm/Z3cm13ks7", 1169873252),
@@ -2531,7 +2537,7 @@ public final class ClickGui extends C_85740840 {
       var1.add(var4);
       addMods(var1, var3);
 
-      for (Tab var207 : var1) {
+      for (Tab var207 : (List<Tab>)var1) {
          for (Tab.Module var209 : var207.modules) {
             if (var209.getter != null && !var209.config && !S.d("fl1zTBwh5SLMETIN", -1913391609).equals(var207.title)) {
                var209.listed = var95.shownProp(var209.name);
@@ -2553,7 +2559,7 @@ public final class ClickGui extends C_85740840 {
 
       var1.add(var221 < 0 ? var1.size() : var221, favoritesTab);
 
-      for (Tab var224 : var1) {
+      for (Tab var224 : (List<Tab>)var1) {
          if (var224 != favoritesTab) {
             sortModules(var224.modules);
          }
@@ -2773,8 +2779,8 @@ public final class ClickGui extends C_85740840 {
                var1.modules.removeAll(var2);
                List var10 = configModules();
 
-               for (Tab.Module var6 : var10) {
-                  for (Tab.Module var8 : var2) {
+               for (Tab.Module var6 : (List<Tab.Module>)var10) {
+                  for (Tab.Module var8 : (List<Tab.Module>)var2) {
                      if (var8.name.equals(var6.name)) {
                         var6.copyFold(var8);
                      }
@@ -3771,7 +3777,7 @@ public final class ClickGui extends C_85740840 {
       List var4 = this.f_11884601.m_99776868(var1, 220);
       int var5 = 0;
 
-      for (String var7 : var4) {
+      for (String var7 : (List<String>)var4) {
          var5 = Math.max(var5, this.f_11884601.m_09235706(var7));
       }
 
@@ -3794,7 +3800,7 @@ public final class ClickGui extends C_85740840 {
       }
    }
 
-   protected void m_23755539(int var1, int var2, int var3) throws IOException {
+   protected void m_23755539(int var1, int var2, int var3) {
       for (Tab var5 : tabs) {
          for (Setting var7 : var5.allSettings()) {
             if (var7 instanceof Setting.Bind && ((Setting.Bind)var7).mousePressed(var3)) {
@@ -3877,7 +3883,7 @@ public final class ClickGui extends C_85740840 {
       }
    }
 
-   public void m_29921564() throws IOException {
+   public void m_29921564() {
       super.m_29921564();
       int var1 = Mouse.getEventDWheel();
       if (var1 != 0) {
@@ -3887,7 +3893,7 @@ public final class ClickGui extends C_85740840 {
       }
    }
 
-   protected void m_29116903(char var1, int var2) throws IOException {
+   protected void m_29116903(char var1, int var2) {
       for (Setting var4 : this.current().allSettings()) {
          if (var4.isFocused() && var4.keyTyped(var1, var2)) {
             return;

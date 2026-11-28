@@ -112,6 +112,7 @@ public final class Binds {
          0,
          S.d("G5N9c+v7q329t+oiwZk2ifIJrghRhFnLy/vcjW94OOXFnG0ZKFywJtj/KF9euRm3MdeWfUOpzxGIcPBx", 1353709967)
       );
+      this.clickGui.global = true;
       this.toggleSound = var1.get(
          S.d("7e0eAtY6VbdvhQ==", 1349388253),
          S.d("vJm7cFzizs9D5qAEpcDmOx7s/ApkZj5e", 140992843),
@@ -372,6 +373,33 @@ public final class Binds {
          S.d("Ezu6oGWAEgDteE4CynPHV4SCzuz9dXIZTemx8ilMjHRdvOGOniU=", -1998136010)
       );
       var1.getCategory(S.d("l1EBUTDt8IsFiA==", 437134204)).remove(S.d("OVM1Pua97vVpgTHlASf3EZOKzcFXqyf27X7VI4HRTVRXJnL2", 1267863885));
+   }
+
+   /** Current assigned keys, including the persistent Click GUI key. */
+   public Map<String, Integer> activeBinds() {
+      Map<String, Integer> result = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+      for (java.lang.reflect.Field field : Binds.class.getDeclaredFields()) {
+         if (field.getType() != Property.class) continue;
+         try {
+            field.setAccessible(true);
+            Property prop = (Property) field.get(this);
+            if (prop != null && prop.getType() == Property.Type.INTEGER && (prop.getInt() != 0 || field.getName().equals("clickGui"))) {
+               String label = field.getName().replaceAll("([a-z])([A-Z])", "$1 $2");
+               if (field.getName().equals("clickGui")) label = "Click GUI (global)";
+               result.put(label, prop.getInt());
+            }
+         } catch (IllegalAccessException ignored) { }
+      }
+      for (Map.Entry<Mod, Property> entry : this.modKeys.entrySet()) {
+         if (entry.getValue().getInt() != 0) result.put(entry.getKey().name, entry.getValue().getInt());
+      }
+      for (Map.Entry<String, Property> entry : this.extraKeys.entrySet()) {
+         if (entry.getValue().getInt() != 0) result.put(entry.getKey(), entry.getValue().getInt());
+      }
+      for (Map.Entry<Property, Property> entry : this.cycleKeys.entrySet()) {
+         if (entry.getValue().getInt() != 0) result.put("Cycle " + cycleName(entry.getKey()), entry.getValue().getInt());
+      }
+      return result;
    }
 
    public Property clickGui() {

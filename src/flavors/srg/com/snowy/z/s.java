@@ -357,7 +357,7 @@ public final class s {
          if (!var2.isEmpty()) {
             Minecraft var3 = Minecraft.func_71410_x();
 
-            for (s.Panel var5 : var2) {
+            for (s.Panel var5 : (List<s.Panel>)var2) {
                this.drawPanel(var3, var5);
             }
 
@@ -569,25 +569,21 @@ public final class s {
 
    private float[] drawPanel(Minecraft var1, s.Panel var2) {
       int var3 = var2.bed.defence.size();
-      byte var4 = 18;
-      byte var5 = 4;
+      byte var4 = 8;
+      byte var5 = 2;
       int var6 = var3 * var4 + var5 * 2;
       int var7 = var4 + var5 * 2;
       float var8 = var2.scale * (float)this.panelScale.getDouble(1.0);
       int var9 = -var6 / 2;
-      int var10 = -var7 - 6 - this.panelOffset.getInt(0);
+      int var10 = -var7 / 2 - this.panelOffset.getInt(0);
       GlStateManager.func_179094_E();
 
       try {
          GlStateManager.func_179109_b(var2.x, var2.y, 0.0F);
          GlStateManager.func_179152_a(var8, var8, 1.0F);
          if (this.panelBackground.getBoolean()) {
-            int[] var11 = Theme.stops();
-            Draw.glow(var9, var10, var6, var7, 5.0F, 8.0F, 1879048192, null);
-            Draw.round(var9, var10, var6, var7, 5.0F, Theme.window() & 16777215 | -436207616);
-            Draw.roundGradient(var9, var10, var6, var7, 5.0F, var11, 24);
-            Draw.roundVertical(var9, var10, var6, var7, 5.0F, 318767103, 16777215);
-            Draw.roundOutline(var9, var10, var6, var7, 5.0F, 1.0F, 1023410175, var11);
+            Draw.round(var9, var10, var6, var7, 0, 0x8219191C);
+            Draw.roundOutline(var9, var10, var6, var7, 0, 0.5F, (0xA8 << 24) | (Theme.stops()[0] & 0xFFFFFF), null);
          }
 
          RenderItem var22 = var1.func_175599_af();
@@ -599,21 +595,17 @@ public final class s {
          ArrayList var14 = new ArrayList();
 
          for (Entry var16 : var2.bed.defence.entrySet()) {
-            this.drawIcon(var22, (IBlockState)var16.getKey(), var12, var13);
+            GL11.glPushMatrix();
+            GL11.glScalef(0.5F, 0.5F, 0.5F);
+            this.drawIcon(var22, (IBlockState)var16.getKey(), var12 * 2, var13 * 2);
+            GL11.glPopMatrix();
             var14.add(new int[]{var12, var13, (Integer)var16.getValue()});
             var12 += var4;
          }
 
          RenderHelper.func_74518_a();
          GlStateManager.func_179097_i();
-         if (this.showCount.getBoolean()) {
-            FontRenderer var23 = var1.field_71466_p;
 
-            for (int[] var17 : var14) {
-               String var18 = Integer.toString(var17[2]);
-               var23.func_175063_a(var18, var17[0] + 16 - var23.func_78256_a(var18), var17[1] + 9, -1);
-            }
-         }
       } finally {
          GlStateManager.func_179121_F();
       }
@@ -844,7 +836,7 @@ public final class s {
       });
       LinkedHashMap var23 = new LinkedHashMap();
 
-      for (Entry var25 : var22) {
+      for (Entry var25 : (List<Entry>)var22) {
          var23.put(var25.getKey(), var25.getValue());
       }
 

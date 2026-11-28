@@ -1,4 +1,9 @@
 package com.snowy.gui;
+import net.minecraft.unmapped.C_97147141;
+import net.minecraft.unmapped.C_88708284;
+import net.minecraft.unmapped.C_74425583;
+import net.minecraft.unmapped.C_40996800;
+import net.minecraft.unmapped.C_14999373;
 
 import com.snowy.Snowy;
 import com.snowy.auth.S;
@@ -34,6 +39,12 @@ import net.minecraft.unmapped.C_43718703;
 import org.lwjgl.input.Keyboard;
 
 public final class ModuleHud {
+   public Property targetHudProp() { return this.targetHudEnabled; }
+   private static C_23014920 adjustNoticeFont;
+   private static C_23014920 adjustNoticeFont() {
+      if (adjustNoticeFont == null) adjustNoticeFont = new SmoothFont(SmoothFont.sized("Tahoma"));
+      return adjustNoticeFont;
+   }
    public static final String CAT_ARRAYLIST = S.d("KqsSYt/0odV/RcMBvY3EOiG9", 1485390622);
    public static final String CAT_SHOWN = S.d("EcpLqTRLlUrCV3fRrxz4Z6TgSPJo/MW+aWzSpG0XdJEVhw==", 304309244);
    public static final String CAT_NOTIFICATIONS = S.d("/KGj14LqxsAPTZ/yDcJDNmXNaBm9qmZMzXU=", 1290707525);
@@ -68,6 +79,7 @@ public final class ModuleHud {
    private final Property listX;
    private final Property listY;
    private final Property noticesEnabled;
+   private final Property targetHudEnabled;
    private final Property noticesDuration;
    private final Property noticesStyle;
    private final Property noticesBackground;
@@ -80,6 +92,10 @@ public final class ModuleHud {
    private final Map<String, Boolean> lastState = new HashMap<>();
    private final Map<String, Float> slid = new LinkedHashMap<>();
    private final List<ModuleHud.Notice> notices = new ArrayList<>();
+   private C_40996800 adjustTarget;
+   private long adjustTargetSeen;
+   private float adjustHealth;
+   private final List<net.minecraft.unmapped.C_88708284> adjustItems = new ArrayList<>();
    private long lastFrame;
    private boolean quiet;
    private final Property chatPrefix;
@@ -219,6 +235,7 @@ public final class ModuleHud {
 
    public ModuleHud(Configuration var1) {
       this.configuration = var1;
+      this.targetHudEnabled = var1.get("HUD", "Target HUD", false, "Show the OpenAdjust target panel.");
       this.listEnabled = var1.get(
          S.d("YjkTFGlzTmNGQ91HAvliYYte", -1419029682),
          S.d("DQCO+5Y5YYnW7DOsBFo=", -271366121),
@@ -438,7 +455,6 @@ public final class ModuleHud {
          ),
          new String[]{S.d("7nDY9X6pb1Y=", -466851332), S.d("caiYnYPELD68ug==", -22686644), S.d("aHmfGxchMLw=", -919650219)}
       );
-      chatPrefix = this.chatPrefix;
       this.toggleChat = var1.get(
          S.d("i6WTumZpWZEotzLZyQHpUkCdEAMc7yjAMqE=", 131952931),
          S.d("vonNbHcGYSQ429rVxPYA8mDqZ/6ZHg==", -307541719),
@@ -448,7 +464,6 @@ public final class ModuleHud {
             1443379946
          )
       );
-      toggleChat = this.toggleChat;
    }
 
    public Property chatPrefixProp() {
@@ -640,11 +655,11 @@ public final class ModuleHud {
    }
 
    private int noticeW() {
-      return this.simpleNotices() ? 80 : 120;
+      return 145;
    }
 
    private int noticeH() {
-      return this.simpleNotices() ? 14 : 26;
+      return 24;
    }
 
    Property noticesFollowListProp() {
@@ -742,6 +757,7 @@ public final class ModuleHud {
          } else {
             this.drawNotices(Snowy.instance.getGuiConfig().noticeFont(), var6.m_39119333(), var6.m_16103615(), var3);
          }
+         if (this.targetHudEnabled.getBoolean()) this.drawTargetHud(var2, var6.m_39119333(), var6.m_16103615());
       }
    }
 
@@ -754,7 +770,7 @@ public final class ModuleHud {
          var2.put(var4.name, var5 != null && var5 && this.shownProp(var4.name).getBoolean());
       }
 
-      for (Entry var9 : var2.entrySet()) {
+      for (Entry var9 : (Set<Entry>)var2.entrySet()) {
          if ((Boolean)var9.getValue() && !this.slid.containsKey(var9.getKey())) {
             this.slid.put((String)var9.getKey(), 0.0F);
          }
@@ -1024,91 +1040,22 @@ public final class ModuleHud {
    }
 
    private void drawNotice(C_23014920 var1, int var2, ModuleHud.Notice var3, int var4, float var5, boolean var6, float var7, float var8) {
-      if (this.simpleNotices()) {
-         this.drawSimpleNotice(var1, var2, var3, var4, var5, var6, var7);
-      } else {
-         String var9 = this.display(var3.name);
-         boolean var10 = var3.on;
-         String var11 = this.display(
-            var3.customSub != null ? var3.customSub : (var10 ? S.d("d6WU+vKprtot6UFKfGA=", -1999745512) : S.d("gNv1zd2I8UxFp3fhm31hvQ==", 1688453114))
-         );
-         int var12 = Math.max(120, Math.max(var1.m_09235706(var9), var1.m_09235706(var11)) + 34);
-         int var13 = var6 ? var4 + 120 - var12 : var4;
-         float var14 = var6 ? this.noticeEdgeR - var13 : this.noticeEdgeL - (var13 + var12);
-         int var15 = Math.round(var13 + var14 * (1.0F - var7));
-         int var16 = Math.round(var5);
-         int var17 = var10 ? -11141249 : -41121;
-         if (Snowy.instance.getGuiConfig().glow()) {
-            this.drawGlowNotice(var1, var9, var11, var10, var17, var15, var16, var12, var6, var8);
-         } else {
-            if (this.noticesBackground.getBoolean()) {
-               C_29058632.m_57734177(var15, var16, var15 + var12, var16 + 26, Theme.WINDOW);
-            }
-
-            C_29058632.m_57734177(var6 ? var15 : var15 + var12 - 2, var16, var6 ? var15 + 2 : var15 + var12, var16 + 26, var17);
-            var1.m_27673420(var9, var15 + 8, var16 + 4, Theme.TEXT);
-            var1.m_27673420(var11, var15 + 8, var16 + 14, var17);
-            float var18 = Math.max(0.0F, Math.min(1.0F, var8));
-            Gradient.rect(
-               var15 + 2, var16 + 26 - 1, var15 + 2 + Math.round((var12 - 4) * var18), var16 + 26, var15, var16, var15 + var12, var16 + 26, Theme.stops(), 255
-            );
-            if (this.noticesBackground.getBoolean()) {
-               Gradient.rect(var15, var16, var15 + var12, var16 + 26, Theme.stops(), 24);
-            }
-         }
-      }
-   }
-
-   private void drawGlowNotice(C_23014920 var1, String var2, String var3, boolean var4, int var5, int var6, int var7, int var8, boolean var9, float var10) {
-      int[] var11 = Theme.stops();
-      byte var12 = 26;
-      if (this.noticesBackground.getBoolean()) {
-         Draw.glow(var6, var7, var8, var12, 5.0F, 8.0F, 1879048192, null);
-         Draw.round(var6, var7, var8, var12, 5.0F, Theme.WINDOW & 16777215 | -436207616);
-         Draw.roundGradient(var6, var7, var8, var12, 5.0F, var11, 24);
-         Draw.roundVertical(var6, var7, var8, var12, 5.0F, 318767103, 16777215);
-         Draw.roundOutline(var6, var7, var8, var12, 5.0F, 1.0F, 1023410175, var11);
-      }
-
-      float var13 = var9 ? var6 + 4 : var6 + var8 - 6;
-      Draw.round(var13, var7 + 5, 2.0F, var12 - 10, 1.0F, var5);
-      int var14 = var9 ? var6 + 11 : var6 + 8;
-      var1.m_27673420(var2, var14, var7 + 4, Theme.TEXT);
-      var1.m_27673420(var3, var14, var7 + 14, var5);
-      float var15 = Math.max(0.0F, Math.min(1.0F, var10));
-      if (var15 > 0.0F) {
-         float var16 = (var8 - 16) * var15;
-         Draw.roundGradient(var6 + 8, var7 + var12 - 3.5F, var16, 1.5F, 0.75F, var11, 255, var6 + 8, var7, var6 + var8 - 8, var7 + var12);
-      }
-   }
-
-   private void drawSimpleNotice(C_23014920 var1, int var2, ModuleHud.Notice var3, int var4, float var5, boolean var6, float var7) {
-      String var8 = this.display(var3.name);
-      boolean var9 = var3.on;
-      String var10 = this.display(var3.customSub != null ? var3.customSub : (var9 ? S.d("OmDUIQ==", -1697875279) : S.d("jF/R/0m4", 1665235600)));
-      int var11 = var9 ? -11141291 : -43691;
-      int var12 = var1.m_09235706(var8 + S.d("EMk=", 1324915844) + var10);
-      int var13 = Math.max(80, var12 + 10);
-      int var14 = var6 ? var4 + 80 - var13 : var4;
-      float var15 = var6 ? this.noticeEdgeR - var14 : this.noticeEdgeL - (var14 + var13);
-      int var16 = Math.round(var14 + var15 * (1.0F - var7));
-      int var17 = Math.round(var5);
-      if (this.noticesBackground.getBoolean()) {
-         if (Snowy.instance.getGuiConfig().glow()) {
-            Draw.glow(var16, var17, var13, 14.0F, 3.0F, 5.0F, 1879048192, null);
-            Draw.round(var16, var17, var13, 14.0F, 3.0F, -1610612736);
-            Draw.roundVertical(var16, var17, var13, 14.0F, 3.0F, 318767103, 16777215);
-            float var18 = var6 ? var16 + var13 - 2 : var16;
-            Draw.round(var18, var17, 2.0F, 14.0F, 1.0F, var11);
-         } else {
-            C_29058632.m_57734177(var16, var17, var16 + var13, var17 + 14, -1879048192);
-            C_29058632.m_57734177(var6 ? var16 + var13 - 2 : var16, var17, var6 ? var16 + var13 : var16 + 2, var17 + 14, var11);
-         }
-      }
-
-      int var19 = var6 ? var16 + var13 - 5 - var12 : var16 + 5;
-      var1.m_27673420(var8 + S.d("Gmk=", 1159222687), var19, var17 + 3, -1);
-      var1.m_27673420(var10, var19 + var1.m_09235706(var8 + S.d("bIw=", 13878642)), var17 + 3, var11);
+      var1 = adjustNoticeFont();
+      String title = this.display(var3.name);
+      String detail = this.display(var3.customSub != null ? var3.customSub : (var3.on ? "Enabled" : "Disabled"));
+      int width = Math.max(120, Math.max(var1.m_09235706(title), var1.m_09235706(detail)) + 12);
+      int base = var6 ? var4 + 145 - width : var4;
+      float slide = var6 ? this.noticeEdgeR - base : this.noticeEdgeL - (base + width);
+      int left = Math.round(base + slide * (1.0F - var7));
+      int top = Math.round(var5);
+      int alpha = Math.max(0, Math.min(255, Math.round(var7 * 255.0F)));
+      int accent = Theme.stops()[0] & 0x00FFFFFF | alpha << 24;
+      int darkAccent = ((accent >> 16 & 255) * 7 / 10 << 16) | ((accent >> 8 & 255) * 7 / 10 << 8) | (accent & 255) * 7 / 10 | alpha << 24;
+      Draw.round(left, top, width, 24, 0, (alpha * 130 / 255 << 24) | 0x19191C);
+      Draw.roundOutline(left, top, width, 24, 0, 0.5F, (alpha * 190 / 255 << 24) | 0x19191C, null);
+      Draw.roundHorizontal(left, top, width, 1.0F, 0, accent, darkAccent);
+      var1.m_27673420("\u00a7l" + title, left + 3, top + 4, accent);
+      var1.m_27673420(detail, left + 3, top + 13, (alpha << 24) | 0xE6E6EC);
    }
 
    private static float ease(float var0) {
@@ -1130,6 +1077,76 @@ public final class ModuleHud {
          this.name = var1;
          this.on = var2;
          this.customSub = var3;
+      }
+   }
+
+   private void drawTargetHud(Minecraft mc, int screenWidth, int screenHeight) {
+      C_40996800 selected = mc.f_81460813 != null && mc.f_81460813.f_38514196 instanceof C_40996800 ? (C_40996800)mc.f_81460813.f_38514196 : null;
+      long now = System.currentTimeMillis();
+      if (selected != null) { this.adjustTarget = selected; this.adjustTargetSeen = now; }
+      if (this.adjustTarget == null || now - this.adjustTargetSeen > 1200L || this.adjustTarget.m_09697920() <= 0.0F) return;
+      C_40996800 target = this.adjustTarget;
+      C_23014920 font = adjustNoticeFont();
+      String name = HudStyle.displayName(target);
+      int width = Math.max(80, Math.min(165, font.m_09235706(name) + 24));
+      int x = screenWidth / 2 + 18, y = screenHeight / 2 + 18;
+      int accent = Theme.stops()[0] | 0xFF000000;
+      Draw.round(x, y, width, 24, 0, 0xAA131313);
+      float health = Math.max(0.0F, Math.min(1.0F, target.m_09697920() / Math.max(1.0F, target.m_42484344())));
+      this.adjustHealth += (health - this.adjustHealth) * 0.2F;
+      Draw.round(x + 2, y + 19, width - 4, 3, 0, 0x8027272A);
+      Draw.round(x + 2, y + 19, (width - 4) * Math.max(0.0F, this.adjustHealth), 3, 0, (accent & 0xFFFFFF) | 0x88000000);
+      Draw.round(x + 2, y + 19, (width - 4) * health, 3, 0, accent);
+      this.drawTargetFace(mc, target, x + 3, y + 4);
+      font.m_27673420(name, x + 20, y + 3, 0xFFE6E6EC);
+      this.drawTargetItems(mc, target, x + 20, y + 10);
+   }
+
+   private static void drawTargetFace(Minecraft var0, C_40996800 var1, float var2, float var3) {
+      C_97147141 var4 = var0.m_55181026().m_00890679(var1.m_90846921());
+      if (var4 != null) {
+         var0.m_65924382().m_69671809(var4.m_29959732());
+         C_37925375.m_94088189();
+         C_37925375.m_64365553(1.0F, 1.0F, 1.0F, 1.0F);
+         C_37925375.m_55305366();
+         C_37925375.m_36201038(var2, var3, 0.0F);
+         C_29058632.m_83816474(0, 0, 8.0F, 8.0F, 8, 8, 10, 10, 64.0F, 64.0F);
+         C_29058632.m_83816474(0, 0, 40.0F, 8.0F, 8, 8, 10, 10, 64.0F, 64.0F);
+         C_37925375.m_23590488();
+      }
+   }
+
+   private void drawTargetItems(Minecraft var1, C_40996800 var2, float x, float y) {
+      List var4 = this.adjustItems;
+      var4.clear();
+      if (var2.m_68650840() != null) {
+         var4.add(var2.m_68650840());
+      }
+
+      for (int var5 = 3; var5 >= 0; var5--) {
+         C_88708284 var6 = var2.f_29439708.f_52412003[var5];
+         if (var6 != null) {
+            var4.add(var6);
+         }
+      }
+
+      if (!var4.isEmpty()) {
+         float var7 = x;
+         C_37925375.m_55305366();
+         C_37925375.m_36201038(var7, y, 0.0F);
+         C_37925375.m_77345436(0.5F, 0.5F, 1.0F);
+         HudStyle.beforeItems();
+         C_14999373.m_28358909();
+
+         for (int var8 = 0; var8 < var4.size(); var8++) {
+            var1.m_84598725().m_28591838((C_88708284)var4.get(var8), var8 * 16, 0);
+            var1.m_84598725().m_87954625(var1.f_21497584, (C_88708284)var4.get(var8), var8 * 16, 0);
+         }
+
+         C_14999373.m_94129982();
+         HudStyle.afterItems();
+         C_37925375.m_94088189();
+         C_37925375.m_23590488();
       }
    }
 }

@@ -63,30 +63,45 @@ def find_mapped(name: str) -> Path:
     return hits[0]
 
 
-def compile_ui(variant: str, game: Path, libraries: list[Path], workspace: Path) -> Path:
+def compile_ui(variant: str, game: Path, libraries: list[Path], workspace: Path, flavor: Path) -> Path:
     output = workspace / ("classes-" + variant)
     output.mkdir()
-    classpath = os.pathsep.join(str(p) for p in [FLAVORS / ("snowy-" + variant + ".jar"), game, *libraries])
+    extra = []
+    if variant in ("mcp", "srg"):
+        stub = workspace / "stubs/net/minecraftforge/common/capabilities/ICapabilitySerializable.java"
+        stub.parent.mkdir(parents=True, exist_ok=True)
+        stub.write_text("package net.minecraftforge.common.capabilities; public interface ICapabilitySerializable<T> {}\n", encoding="utf-8")
+        stub_classes = workspace / (variant + "-stub-classes")
+        stub_classes.mkdir()
+        run("javac", "-d", str(stub_classes), str(stub))
+        extra.append(stub_classes)
+    classpath = os.pathsep.join(str(p) for p in [flavor, game, *extra, *libraries])
     source = SOURCES / variant / "com" / "snowy" / "gui" / "DropdownGui.java"
+    hud = SOURCES / variant / "com" / "snowy" / "gui" / "ModuleHud.java"
+    click_gui = SOURCES / variant / "com" / "snowy" / "gui" / "ClickGui.java"
+    bed_name = {"notch": "t", "mcp": "Recovered_1l", "srg": "s", "ornithe": "s"}[variant]
+    bed = SOURCES / variant / "com" / "snowy" / "z" / (bed_name + ".java")
+    binds = SOURCES / variant / "com" / "snowy" / "Binds.java"
     licensing = SOURCES / variant / "com" / "snowy" / "auth" / "Licensing.java"
     presence = SOURCES / variant / "com" / "snowy" / "auth" / "Presence.java"
     args = workspace / (variant + "-javac.txt")
     args.write_text(
         "--release\n8\n-Xlint:-options\n-encoding\nUTF-8\n-sourcepath\n\"\"\n-cp\n\""
         + classpath.replace("\\", "/") + "\"\n-d\n\"" + output.as_posix()
-        + "\"\n\"" + source.as_posix() + "\"\n\"" + licensing.as_posix()
+        + "\"\n\"" + source.as_posix() + "\"\n\"" + hud.as_posix()
+        + "\"\n\"" + click_gui.as_posix() + "\"\n\"" + bed.as_posix()
+        + "\"\n\"" + binds.as_posix()
+        + "\"\n\"" + licensing.as_posix()
         + "\"\n\"" + presence.as_posix() + "\"\n", encoding="utf-8"
     )
     run("javac", "@" + str(args))
     compiled = list(output.rglob("DropdownGui*.class"))
-    if len(compiled) != 5:
-        raise RuntimeError(f"Expected five {variant} dropdown class files, got {len(compiled)}")
+    if len(compiled) < 1:
+        raise RuntimeError(f"No {variant} dropdown class files were compiled")
     archive = workspace / (variant + "-compiled.jar")
     with zipfile.ZipFile(archive, "w") as jar:
         for item in output.rglob("*.class"):
             jar.write(item, item.relative_to(output).as_posix())
-        font = SOURCES / variant / "assets" / "snowy" / "fonts" / "Poppins-Regular.ttf"
-        jar.write(font, "assets/snowy/fonts/Poppins-Regular.ttf")
     return archive
 
 
@@ -98,15 +113,15 @@ def patch_jar(variant: str, compiled: Path) -> None:
     try:
         with zipfile.ZipFile(target) as original, zipfile.ZipFile(temp, "w") as output:
             for entry in original.infolist():
+                if entry.filename.startswith("com/snowy/gui/DropdownGui$") and entry.filename not in changed:
+                    continue
                 output.writestr(entry, changed.pop(entry.filename, original.read(entry.filename)))
             for name, data in changed.items():
-                if not name.startswith("assets/snowy/fonts/"):
-                    raise RuntimeError(f"Missing class entry in {target}: {name}")
                 output.writestr(name, data)
         with zipfile.ZipFile(temp) as check:
             if check.testzip() is not None:
                 raise RuntimeError(f"Corrupt rebuilt JAR: {temp}")
-            if b"Press ENTER to search" not in check.read("com/snowy/gui/DropdownGui.class"):
+            if b"Search..." not in check.read("com/snowy/gui/DropdownGui.class"):
                 raise RuntimeError(f"Search UI missing in {temp}")
         os.replace(temp, target)
     finally:
@@ -138,7 +153,8 @@ def main() -> None:
         workspace = Path(tmp)
         run("javac", "-cp", helper_classpath, "-d", str(workspace),
             str(TOOLS / "RelocateDefaultClasses.java"), str(TOOLS / "RemapTiny.java"),
-            str(TOOLS / "StripOrnitheCompileStub.java"))
+            str(TOOLS / "StripOrnitheCompileStub.java"), str(TOOLS / "RenameClasses.java"),
+            str(TOOLS / "RestoreRecoveredClasses.java"))
         helper = os.pathsep.join((str(workspace), helper_classpath))
         notch_game = workspace / "notch-game.jar"
         notch_flavor = workspace / "notch-flavor.jar"
@@ -154,8 +170,12 @@ def main() -> None:
             os.replace(original_notch, temp_notch)
             moved_notch = True
             os.replace(notch_flavor, original_notch)
-            compiled = {v: compile_ui(v, p, libraries, workspace) for v, p in
-                        (("mcp", mcp), ("notch", notch_game), ("ornithe", ornate_game), ("srg", srg))}
+            compiled = {}
+            for variant, mapped_game in (("mcp", mcp), ("notch", notch_game), ("ornithe", ornate_game), ("srg", srg)):
+                original_flavor = FLAVORS / ("snowy-" + variant + ".jar")
+                renamed_flavor = workspace / (variant + "-renamed.jar")
+                run("java", "-cp", helper, "RenameClasses", str(original_flavor), str(renamed_flavor))
+                compiled[variant] = compile_ui(variant, mapped_game, libraries, workspace, renamed_flavor)
         finally:
             if moved_notch:
                 if original_notch.exists():
@@ -167,6 +187,10 @@ def main() -> None:
         stripped_ornithe = workspace / "ornithe-stripped.jar"
         run("java", "-cp", helper, "StripOrnitheCompileStub", str(compiled["ornithe"]), str(stripped_ornithe))
         compiled["ornithe"] = stripped_ornithe
+        for variant, archive in list(compiled.items()):
+            restored = workspace / (variant + "-numeric.jar")
+            run("java", "-cp", helper, "RestoreRecoveredClasses", str(FLAVORS / ("snowy-" + variant + ".jar")), str(archive), str(restored))
+            compiled[variant] = restored
         for variant, archive in compiled.items():
             patch_jar(variant, archive)
     run(sys.executable, str(ROOT / "rebrand.py"))
