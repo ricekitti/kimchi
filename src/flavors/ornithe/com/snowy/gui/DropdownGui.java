@@ -270,7 +270,7 @@ final class DropdownGui extends C_85740840 {
 
    private void drawPanel(Panel panel, int mx, int my) {
       int x = panel.x, top = panel.y;
-      Draw.roundHorizontal(x, top, WIDTH, HEADER, 0, 0xFF2026DD, 0xFF181DA1);
+      Draw.roundHorizontal(x, top, WIDTH, HEADER, 0, 0xFF82C9DC, 0xFF3E58BA);
       rectangle(x, top, WIDTH, 1, 0x64232323);
       int glow = Math.round(24.0F * ease("header|" + panel.title, inside(mx, my, x, top, WIDTH, HEADER), 9.0F));
       if (glow > 0) rectangle(x, top, WIDTH, HEADER, (glow << 24) | 0xFFFFFF);
@@ -329,7 +329,8 @@ final class DropdownGui extends C_85740840 {
          if (section.title != null) {
             if (visibleRow(panel, y, 9)) {
                rectangle(panel.x, y, WIDTH, 9, 0xAA101010);
-               fit(section.title, panel.x + 5, y + 1, WIDTH - 16, 0xFFD0D0D0, 0.62F);
+               int titleWidth = textWidth(section.title, 0.62F);
+               fit(section.title, panel.x + Math.max(3, (WIDTH - titleWidth) / 2), y + 1, WIDTH - 14, 0xFFD0D0D0, 0.62F);
                label(section.open ? "−" : "+", panel.x + WIDTH - 6, y, 0xFF999999, 0.72F);
                rowHit(panel, y, 9, section, "section");
             }
