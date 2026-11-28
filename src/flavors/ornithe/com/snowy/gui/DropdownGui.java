@@ -166,12 +166,18 @@ final class DropdownGui extends C_85740840 {
    private static List<Tab> tabs() {
       ArrayList var0 = new ArrayList();
 
-      for (Tab var2 : ClickGui.allTabs()) {
-         if (!var2.aggregate || !var2.modules.isEmpty()) {
-            var0.add(var2);
+      Tab configs = new Tab("Configuration");
+      for (Tab tab : ClickGui.allTabs()) {
+         if ("Scripts".equalsIgnoreCase(tab.title)) continue;
+         Tab visible = new Tab(tab.title);
+         visible.aggregate = tab.aggregate;
+         for (Tab.Module module : tab.modules) {
+            if (module.config) configs.modules.add(module);
+            else visible.modules.add(module);
          }
+         if (!visible.aggregate || !visible.modules.isEmpty()) var0.add(visible);
       }
-
+      if (!configs.modules.isEmpty()) var0.add(configs);
       return var0;
    }
 
@@ -249,7 +255,7 @@ final class DropdownGui extends C_85740840 {
       long var4 = System.nanoTime();
       Setting.frameDt = this.lastFrame == 0L ? 0.016F : Math.min(0.1F, (float)(var4 - this.lastFrame) / 1.0E9F);
       this.lastFrame = var4;
-      this.f_11884601 = config().guiFont();
+      this.f_11884601 = com.snowy.util.font.Fonts.get(com.snowy.util.font.Fonts.POPPINS);
       Theme.apply(config());
       this.layout();
       m_57734177(0, 0, this.f_05230747, this.f_07021018, Draw.fade(Theme.SCREEN_TINT, 1.0F));
@@ -483,6 +489,7 @@ final class DropdownGui extends C_85740840 {
    }
 
    private int drawSetting(C_23014920 var1, DropdownGui.Col var2, Setting var3, int var4, int var5, int var6, int var7, int var8, int var9) {
+      if (fontSetting(var3)) return var5;
       int var10 = Math.round(var3.modernHeight(SETTING_W) * 0.7F);
       if (visible(var5, var10, var6, var7)) {
          Draw.round(var4, var5, 128.0F, var10, 0.0F, -603190255);
@@ -535,13 +542,14 @@ final class DropdownGui extends C_85740840 {
       return var1;
    }
 
+   private static boolean fontSetting(Setting setting) {
+      return setting.label != null && setting.label.toLowerCase(Locale.ROOT).contains("font");
+   }
+
    private static boolean anyShown(Tab.Section var0, Setting var1) {
       for (Setting var3 : var0.settings) {
-         if (var3 != var1 && var3.shown()) {
-            return true;
-         }
+         if (var3 != var1 && var3.shown() && !fontSetting(var3)) return true;
       }
-
       return false;
    }
 

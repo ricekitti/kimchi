@@ -1,15 +1,15 @@
-# Snowy recovered source
+# Kimchi development build (recovered Snowy source)
 
 Recovered from `Snowy (2).exe` (SHA-256 `cae6c3761d0e1f17d9157d5ca5290f9aebc74e7e5b23faa0d6950fafd667f47c`). REA classified the supplied file as a native PE without .NET metadata. Its overlay is a 7-Zip self-extracting archive containing `snowy.jar` and `snowy_inject.exe`. The Java manifest identifies `com.snowy.inject.SnowyLoader` as the main class and version `1.13.56`.
 
 ## Contents
 
-- `src/loader/`: decompiled Java loader source, resources, native bridge DLL, and four game variant JARs needed at runtime. Each variant JAR now contains a recompiled dropdown class.
+- `src/loader/`: decompiled Java loader source, resources, native bridge DLL, and four game variant JARs needed at runtime. The injector now uses the supplied Kimchi HTML as its visual reference and opens directly to game selection.
 - `src/flavors/{mcp,notch,ornithe,srg}/`: decompiled source and resources for each embedded variant. Numeric bytecode class names were renamed to `Recovered_*` for readable Java source. These folders are reference source and currently do not form a clean standalone build.
 - `tools/RenameClasses.java`: the bytecode class-name normalization used before decompiling the variants.
 - `build.py`: compiles the loader source and packages `dist/snowy.jar` using a JDK 21 or newer. The result targets Java 8 bytecode.
-- `build_ui.py`: recompiles the updated `DropdownGui.java` for all four mappings, patches their bundled JARs, then runs `build.py`. It uses a local Minecraft 1.8.9 client, MCP/SRG development JARs, and Minecraft libraries. It downloads pinned ASM and official Ornithe Calamus mapping tools, with SHA-256 checks.
-- `build_exe.py`: assembles `dist/Snowy-rebuilt.exe` from the rebuilt Java payload and preserved 7-Zip SFX and native bootstrap components in `assets/launcher/`.
+- `build_ui.py`: recompiles the updated `DropdownGui.java`, development `Licensing.java`, and disabled license `Presence.java` for all four mappings, patches their bundled JARs, then runs `build.py`. It uses a local Minecraft 1.8.9 client, MCP/SRG development JARs, and Minecraft libraries. It downloads pinned ASM and official Ornithe Calamus mapping tools, with SHA-256 checks.
+- `build_exe.py`: assembles `dist/Kimchi-dev.exe` from the rebuilt Java payload and preserved 7-Zip SFX and native bootstrap components in `assets/launcher/`.
 
 ## Build and smoke check
 
@@ -18,7 +18,7 @@ python build.py
 java -jar dist/snowy.jar --help
 ```
 
-After changing the dropdown UI, run `python build_ui.py`. Pass `--game-jar`, `--mcp-jar`, `--srg-jar`, or `--libraries` if those dependencies are elsewhere. The script searches the local essential-loom cache for MCP and SRG JARs by default.
+After changing the dropdown UI or development licensing code, run `python build_ui.py`. Pass `--game-jar`, `--mcp-jar`, `--srg-jar`, or `--libraries` if those dependencies are elsewhere. The script searches the local essential-loom cache for MCP and SRG JARs by default.
 
 To rebuild the Windows EXE after the JAR is current:
 
@@ -35,6 +35,8 @@ The rebuilt loader uses the four variant JARs and original native bridge DLL. Th
 
 The `DropdownGui.java` files contain a screenshot-guided layout and search update. All four bundled variant JARs include the recompiled dropdown classes. `build.py` packages those updated JARs; `build_ui.py` repeats the class compilation after source edits. The complete variant codebase and native bridge remain outside the verified source build boundary.
 
-The dropdown uses compact translucent columns placed below the top search bar, with centered flat headers colored by Snowy's active theme. Press Enter or click the search bar to filter modules by name. Existing column dragging, module toggles, expansion, and saved custom positions remain available.
+The dropdown uses compact translucent columns placed below the top search bar, with centered flat headers colored by Snowy's active theme. It uses the bundled Poppins font, hides the font selectors, omits Scripts, and moves profile configuration into its own column. Press Enter or click the search bar to filter modules by name. Existing column dragging, module toggles, expansion, and saved custom positions remain available.
+
+This EXE is explicitly a development build. The loader and bundled variants accept injection without a license key; license activation and the license presence heartbeat are disabled. The window displays `Dev build`. The bundled Space Grotesk and subset Noto Sans KR fonts are under the SIL Open Font License; their license files are in `src/loader/`.
 
 The original executable and its payloads were inspected and extracted without running them. The smoke check runs only the newly compiled JAR's `--help` path; it does not test injection into Minecraft.

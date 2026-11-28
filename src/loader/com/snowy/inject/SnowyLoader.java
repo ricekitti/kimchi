@@ -1,6 +1,5 @@
 package com.snowy.inject;
 
-import com.snowy.auth.Licensing;
 import java.awt.GraphicsEnvironment;
 import java.io.File;
 import java.security.SecureRandom;
@@ -28,7 +27,7 @@ public final class SnowyLoader {
                }
             });
          } catch (Exception e) {
-            System.err.println("Snowy: " + e.getClass().getSimpleName() + ": " + e.getMessage());
+            System.err.println("Kimchi dev: " + e.getClass().getSimpleName() + ": " + e.getMessage());
             System.exit(1);
          }
       }
@@ -38,7 +37,7 @@ public final class SnowyLoader {
       Map<String, String> options = parse(args);
       if (options.containsKey("--help")) {
          log.accept(
-            "SnowyLoader [--pid PID] [--native]\nSnowyLoader --list\nStart Minecraft 1.8.9, then run the loader; it attaches Snowy to the game.\nThe game is detected automatically - pass --pid if more than one is running.\n--native injects through the bundled Windows x64 bridge, for JVMs that disable the Attach API; it is also used automatically when a plain attach is refused."
+            "Kimchi dev injector [--pid PID] [--native]\nKimchi dev injector --list\nStart Minecraft 1.8.9, then run the loader to attach the client.\nThe game is detected automatically - pass --pid if more than one is running.\n--native uses the bundled Windows x64 bridge when the Attach API is unavailable.\nThis development build requires no license key."
          );
       } else if (options.containsKey("--list")) {
          String self = Attach.ownPid();
@@ -75,15 +74,7 @@ public final class SnowyLoader {
             throw new IllegalArgumentException("PID must be a positive integer");
          }
 
-         File mcDir = Licensing.defaultGameDir();
-         Licensing.enforce(mcDir);
-         if (!Licensing.ok()) {
-            throw new IllegalStateException(
-               "Not licensed - " + Licensing.status() + ". Open the Snowy injector and enter your key, or put it in " + new File(mcDir, "snowy/license.key")
-            );
-         }
-
-         log.accept("Licence: " + Licensing.status());
+         log.accept("Kimchi development build: activation is disabled");
          File agent = resolveSelfJar();
          log.accept("Agent jar: " + agent);
          String nonce = options.containsKey("--nonce") ? options.get("--nonce") : newNonce();

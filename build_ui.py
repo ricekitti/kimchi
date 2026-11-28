@@ -68,11 +68,14 @@ def compile_ui(variant: str, game: Path, libraries: list[Path], workspace: Path)
     output.mkdir()
     classpath = os.pathsep.join(str(p) for p in [FLAVORS / ("snowy-" + variant + ".jar"), game, *libraries])
     source = SOURCES / variant / "com" / "snowy" / "gui" / "DropdownGui.java"
+    licensing = SOURCES / variant / "com" / "snowy" / "auth" / "Licensing.java"
+    presence = SOURCES / variant / "com" / "snowy" / "auth" / "Presence.java"
     args = workspace / (variant + "-javac.txt")
     args.write_text(
         "--release\n8\n-Xlint:-options\n-encoding\nUTF-8\n-sourcepath\n\"\"\n-cp\n\""
         + classpath.replace("\\", "/") + "\"\n-d\n\"" + output.as_posix()
-        + "\"\n\"" + source.as_posix() + "\"\n", encoding="utf-8"
+        + "\"\n\"" + source.as_posix() + "\"\n\"" + licensing.as_posix()
+        + "\"\n\"" + presence.as_posix() + "\"\n", encoding="utf-8"
     )
     run("javac", "@" + str(args))
     compiled = list(output.rglob("DropdownGui*.class"))
@@ -80,7 +83,7 @@ def compile_ui(variant: str, game: Path, libraries: list[Path], workspace: Path)
         raise RuntimeError(f"Expected five {variant} dropdown class files, got {len(compiled)}")
     archive = workspace / (variant + "-compiled.jar")
     with zipfile.ZipFile(archive, "w") as jar:
-        for item in compiled:
+        for item in output.rglob("*.class"):
             jar.write(item, item.relative_to(output).as_posix())
     return archive
 
