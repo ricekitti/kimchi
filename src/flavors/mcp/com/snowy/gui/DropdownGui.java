@@ -25,6 +25,23 @@ import org.lwjgl.opengl.GL11;
 
 final class DropdownGui extends GuiScreen {
    private static final int COL_W = 128;
+   private static FontRenderer regularFont;
+
+   private static FontRenderer regularFont() {
+      if (regularFont == null) {
+         try (java.io.InputStream stream = DropdownGui.class.getResourceAsStream("/assets/snowy/fonts/Poppins-Regular.ttf")) {
+            if (stream != null) {
+               regularFont = new com.snowy.util.font.SmoothFont(
+                  com.snowy.util.font.SmoothFont.sized(java.awt.Font.createFont(java.awt.Font.TRUETYPE_FONT, stream))
+               );
+            }
+         } catch (Exception ignored) {
+         }
+         if (regularFont == null) regularFont = com.snowy.util.font.Fonts.get(com.snowy.util.font.Fonts.POPPINS);
+      }
+      return regularFont;
+   }
+
    private static final int COL_GAP = 6;
    private static final int MARGIN = 8;
    private static final int HEADER_H = 16;
@@ -38,7 +55,7 @@ final class DropdownGui extends GuiScreen {
    private static final float TIP_SCALE = 0.8F;
    private static final int TIP_W = 220;
    private static final long TIP_DELAY_MS = 350L;
-   private static final int ROW_BG = -435154923;
+   private static final int ROW_BG = -921694187;
    private static final int SETTING_BG = -603190255;
    private static final int SECTION_BG = -369098752;
    private float uiScale = 1.0F;
@@ -68,6 +85,7 @@ final class DropdownGui extends GuiScreen {
    private String listHover;
    private String search = "";
    private boolean searchFocused;
+   private boolean configManageOpen;
    private Object tipFor;
    private long tipSince;
 
@@ -163,21 +181,36 @@ final class DropdownGui extends GuiScreen {
    }
 
    private static List<Tab> tabs() {
-      ArrayList var0 = new ArrayList();
-
-      Tab configs = new Tab("Configuration");
+      String[] headings = {"Combat", "Exploits", "Movement", "Player", "Render", "Configuration"};
+      ArrayList<Tab> columns = new ArrayList<>();
+      for (String heading : headings) columns.add(new Tab(heading));
       for (Tab tab : ClickGui.allTabs()) {
          if ("Scripts".equalsIgnoreCase(tab.title)) continue;
-         Tab visible = new Tab(tab.title);
-         visible.aggregate = tab.aggregate;
          for (Tab.Module module : tab.modules) {
-            if (module.config) configs.modules.add(module);
-            else visible.modules.add(module);
+            String destination;
+            if (module.config) destination = "Configuration";
+            else if (isMovementModule(module.name)) destination = "Movement";
+            else if ("Combat".equalsIgnoreCase(tab.title)) destination = "Combat";
+            else if ("Player".equalsIgnoreCase(tab.title)) destination = "Player";
+            else if ("Render".equalsIgnoreCase(tab.title) || "Cosmetics".equalsIgnoreCase(tab.title)) destination = "Render";
+            else destination = "Exploits";
+            for (Tab column : columns) {
+               if (column.title.equals(destination)) {
+                  column.modules.add(module);
+                  break;
+               }
+            }
          }
-         if (!visible.aggregate || !visible.modules.isEmpty()) var0.add(visible);
       }
-      if (!configs.modules.isEmpty()) var0.add(configs);
-      return var0;
+      return columns;
+   }
+
+   private static boolean isMovementModule(String name) {
+      String n = name.toLowerCase(Locale.ROOT).replace(" ", "");
+      return n.contains("speed") || n.contains("sprint") || n.contains("flight") || n.contains("fly")
+         || n.contains("jump") || n.contains("step") || n.contains("scaffold") || n.contains("slowdown")
+         || n.contains("jesus") || n.contains("safewalk") || n.contains("timer")
+         || n.contains("movement");
    }
 
    private static List<Tab> drawOrder(List<Tab> var0) {
@@ -261,7 +294,7 @@ final class DropdownGui extends GuiScreen {
       long var4 = System.nanoTime();
       Setting.frameDt = this.lastFrame == 0L ? 0.016F : Math.min(0.1F, (float)(var4 - this.lastFrame) / 1.0E9F);
       this.lastFrame = var4;
-      this.fontRendererObj = com.snowy.util.font.Fonts.get(com.snowy.util.font.Fonts.POPPINS);
+      this.fontRendererObj = regularFont();
       Theme.apply(config());
       this.layout();
       drawRect(0, 0, this.width, this.height, Draw.fade(Theme.SCREEN_TINT, 1.0F));
@@ -280,7 +313,11 @@ final class DropdownGui extends GuiScreen {
       for (Tab var12 : drawOrder(var10)) {
          boolean var13 = var9 != null && var9.title.equals(var12.title);
          layer();
-         this.drawColumn(var8, var12, this.columnX(var12.title, var10.indexOf(var12)), this.columnY(var12.title), var13 ? var6 : -10000, var13 ? var7 : -10000);
+         if ("Configuration".equals(var12.title) && !this.configManageOpen) {
+            this.drawConfigColumn(var8, this.columnX(var12.title, var10.indexOf(var12)), this.columnY(var12.title), var13 ? var6 : -10000, var13 ? var7 : -10000);
+         } else {
+            this.drawColumn(var8, var12, this.columnX(var12.title, var10.indexOf(var12)), this.columnY(var12.title), var13 ? var6 : -10000, var13 ? var7 : -10000);
+         }
       }
 
       this.lastCols = new ArrayList<>(this.cols);
@@ -309,6 +346,37 @@ final class DropdownGui extends GuiScreen {
 
    private static boolean visible(int var0, int var1, int var2, int var3) {
       return var0 + var1 > var2 && var0 < var3;
+   }
+
+   private List<String> configNames() {
+      List<String> names = new ArrayList<>();
+      names.add("Default");
+      for (String name : Snowy.instance.getProfiles().list()) {
+         if (!"Default".equalsIgnoreCase(name)) names.add(name);
+      }
+      return names;
+   }
+
+   private void drawConfigColumn(FontRenderer font, int x, int y, int mouseX, int mouseY) {
+      DropdownGui.Col col = new DropdownGui.Col("Configuration", x, y);
+      this.coverBelow(col);
+      this.cols.add(col);
+      drawRect(x, y, x + COL_W, y + HEADER_H, Theme.guiStops()[0] | 0xFF000000);
+      String title = "\u00a7lConfiguration";
+      font.drawStringWithShadow(title, x + 5, y + 4, Theme.TEXT);
+      font.drawStringWithShadow("+", x + COL_W - 10, y + 4, Theme.TEXT_DIM);
+      if (collapsed.contains(col.title)) return;
+      int rowY = y + HEADER_H;
+      for (String name : this.configNames()) {
+         if (rowY + ROW_H > this.uiH - 8) break;
+         drawRect(x, rowY, x + COL_W, rowY + ROW_H, ROW_BG);
+         if (Setting.inside(mouseX, mouseY, x, rowY, COL_W, ROW_H)) {
+            drawRect(x, rowY, x + COL_W, rowY + ROW_H, 419430399);
+         }
+         this.drawFit(font, name, x + 5, rowY + 3, COL_W - 10, Theme.TEXT);
+         rowY += ROW_H;
+      }
+      col.bottom = rowY;
    }
 
    private void drawColumn(FontRenderer var1, Tab var2, int var3, int var4, int var5, int var6) {
@@ -386,7 +454,7 @@ final class DropdownGui extends GuiScreen {
       boolean var13 = opened.contains(openKey(var2, var3));
       if (visible(var5, 14, var6, var7)) {
          boolean var14 = Setting.inside(var8, var9, var4, var5, 128, 14);
-         drawRect(var4, var5, var4 + 128, var5 + 14, -435154923);
+         drawRect(var4, var5, var4 + 128, var5 + 14, ROW_BG);
 
          if (var14) {
             drawRect(var4, var5, var4 + 128, var5 + 14, 419430399);
@@ -871,6 +939,27 @@ final class DropdownGui extends GuiScreen {
             DropdownGui.Col var13 = colAt(this.cols, var10, var11);
             if (var13 != null) {
                toFront(var13.title);
+               if ("Configuration".equals(var13.title) && var3 == 0) {
+                  if (var13.onHeader(var10, var11) && var10 >= var13.x + COL_W - 14) {
+                     this.configManageOpen = !this.configManageOpen;
+                     collapsed.remove(var13.title);
+                     return;
+                  }
+                  if (!this.configManageOpen && !var13.onHeader(var10, var11)) {
+                     int index = (var11 - var13.top - HEADER_H) / ROW_H;
+                     List<String> names = this.configNames();
+                     if (index >= 0 && index < names.size()) {
+                        String name = names.get(index);
+                        if (Snowy.instance.getProfiles().list().contains(name)) {
+                           Snowy.instance.getProfiles().load(name);
+                           ClickGui.persist();
+                        } else {
+                           this.configManageOpen = true;
+                        }
+                     }
+                     return;
+                  }
+               }
                if (var13.onHeader(var10, var11)) {
                   if (var3 != 1 && var10 < var13.x + 128 - 14) {
                      if (var3 == 0) {

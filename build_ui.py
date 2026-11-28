@@ -85,6 +85,8 @@ def compile_ui(variant: str, game: Path, libraries: list[Path], workspace: Path)
     with zipfile.ZipFile(archive, "w") as jar:
         for item in output.rglob("*.class"):
             jar.write(item, item.relative_to(output).as_posix())
+        font = SOURCES / variant / "assets" / "snowy" / "fonts" / "Poppins-Regular.ttf"
+        jar.write(font, "assets/snowy/fonts/Poppins-Regular.ttf")
     return archive
 
 
@@ -97,8 +99,10 @@ def patch_jar(variant: str, compiled: Path) -> None:
         with zipfile.ZipFile(target) as original, zipfile.ZipFile(temp, "w") as output:
             for entry in original.infolist():
                 output.writestr(entry, changed.pop(entry.filename, original.read(entry.filename)))
-        if changed:
-            raise RuntimeError(f"Missing class entries in {target}: {sorted(changed)}")
+            for name, data in changed.items():
+                if not name.startswith("assets/snowy/fonts/"):
+                    raise RuntimeError(f"Missing class entry in {target}: {name}")
+                output.writestr(name, data)
         with zipfile.ZipFile(temp) as check:
             if check.testzip() is not None:
                 raise RuntimeError(f"Corrupt rebuilt JAR: {temp}")
