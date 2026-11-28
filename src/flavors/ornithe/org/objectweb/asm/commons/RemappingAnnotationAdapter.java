@@ -1,0 +1,38 @@
+package org.objectweb.asm.commons;
+
+import org.objectweb.asm.AnnotationVisitor;
+
+public class RemappingAnnotationAdapter extends AnnotationVisitor {
+   protected final Remapper remapper;
+
+   public RemappingAnnotationAdapter(AnnotationVisitor var1, Remapper var2) {
+      this(327680, var1, var2);
+   }
+
+   protected RemappingAnnotationAdapter(int var1, AnnotationVisitor var2, Remapper var3) {
+      super(var1, var2);
+      this.remapper = var3;
+   }
+
+   @Override
+   public void visit(String var1, Object var2) {
+      this.av.visit(var1, this.remapper.mapValue(var2));
+   }
+
+   @Override
+   public void visitEnum(String var1, String var2, String var3) {
+      this.av.visitEnum(var1, this.remapper.mapDesc(var2), var3);
+   }
+
+   @Override
+   public AnnotationVisitor visitAnnotation(String var1, String var2) {
+      AnnotationVisitor var3 = this.av.visitAnnotation(var1, this.remapper.mapDesc(var2));
+      return var3 == null ? null : (var3 == this.av ? this : new RemappingAnnotationAdapter(var3, this.remapper));
+   }
+
+   @Override
+   public AnnotationVisitor visitArray(String var1) {
+      AnnotationVisitor var2 = this.av.visitArray(var1);
+      return var2 == null ? null : (var2 == this.av ? this : new RemappingAnnotationAdapter(var2, this.remapper));
+   }
+}

@@ -1,0 +1,34 @@
+package com.snowy.script;
+
+import net.minecraft.unmapped.C_03562565;
+import net.minecraft.unmapped.C_18902094;
+import net.minecraft.unmapped.C_88708284;
+
+public class C08 extends CPacket {
+   public ItemStack itemStack;
+   public Vec3 position;
+   public int direction;
+   public Vec3 offset;
+
+   public C08(ItemStack var1, Vec3 var2, int var3, Vec3 var4) {
+      this.itemStack = var1;
+      this.position = var2;
+      this.direction = var3;
+      this.offset = var4;
+   }
+
+   @Override
+   C_03562565<?> toMinecraft() {
+      C_88708284 var1 = this.itemStack == null ? null : this.itemStack.stack;
+      return this.position == null
+         ? new C_18902094(var1)
+         : new C_18902094(
+            this.position.blockPos(),
+            this.direction,
+            var1,
+            this.offset == null ? 0.0F : (float)this.offset.x,
+            this.offset == null ? 0.0F : (float)this.offset.y,
+            this.offset == null ? 0.0F : (float)this.offset.z
+         );
+   }
+}

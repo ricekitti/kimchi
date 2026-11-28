@@ -1,0 +1,9 @@
+build/
+dist/
+extracted/
+recovered/
+repaired/
+recovered-archive.7z
+tools/*.jar
+tools/*.class
+*.log

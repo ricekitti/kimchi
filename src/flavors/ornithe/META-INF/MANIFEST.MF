@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+Main-Class: com.snowy.inject.SnowyLoader
+Agent-Class: com.snowy.inject.SnowyInjectAgent
+Premain-Class: com.snowy.inject.SnowyInjectAgent
+Can-Retransform-Classes: true
+Can-Redefine-Classes: true
+Implementation-Version: 1.13.56
+

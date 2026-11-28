@@ -1,0 +1,208 @@
+package com.snowy.inject;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.lang.instrument.Instrumentation;
+import java.lang.reflect.Method;
+import java.net.URL;
+import java.nio.file.Path;
+import java.util.jar.JarFile;
+
+public final class SnowyInjectAgent {
+   private static volatile boolean started;
+
+   private SnowyInjectAgent() {
+   }
+
+   public static synchronized void agentmain(String args, Instrumentation inst) {
+      start(args, inst);
+   }
+
+   public static synchronized void premain(String args, Instrumentation inst) {
+      start(args, inst);
+   }
+
+   private static void start(String args, Instrumentation inst) {
+      InjectLog.session(args);
+      if (started) {
+         if (!injectAgain(inst, args)) {
+            InjectLog.out("[Snowy] already injected; ignoring a second attach.");
+            InjectLog.done("Already injected");
+         }
+      } else {
+         started = true;
+
+         try {
+            InjectLog.out("[Snowy] agent entered; writing status to " + InjectLog.path());
+            InjectLog.progress(4, "Snowy is in the game");
+            ClassLoader gameLoader = findGameLoader(inst);
+            if (gameLoader == null) {
+               InjectLog.err("[Snowy] could not find the game's class loader; is this Minecraft 1.8.9, and has it reached the title screen?");
+               InjectLog.failed("Could not find the game - is it 1.8.9, at the title screen?");
+               started = false;
+               return;
+            }
+
+            String flavor = detectFlavor(inst);
+            InjectLog.out("[Snowy] detected client name set: " + flavor);
+            InjectLog.progress(6, "Reading the game");
+            File jar = unpackFlavor(flavor);
+            addToLoader(gameLoader, jar, inst);
+            InjectLog.progress(9, "Loading Snowy");
+            Class<?> bootstrap = Class.forName("com.snowy.inject.InjectBootstrap", true, gameLoader);
+            Method startMethod = bootstrap.getMethod("start", Instrumentation.class, String.class);
+            startMethod.invoke(null, inst, args == null ? "" : args);
+         } catch (Throwable t) {
+            started = false;
+            Throwable cause = t.getCause() == null ? t : t.getCause();
+            InjectLog.err("[Snowy] injection failed: " + t, cause);
+            InjectLog.failed("Injection failed: " + cause);
+         }
+      }
+   }
+
+   private static boolean injectAgain(Instrumentation inst, String args) {
+      try {
+         ClassLoader gameLoader = findGameLoader(inst);
+         if (gameLoader == null) {
+            return false;
+         }
+
+         Class<?> bootstrap = Class.forName("com.snowy.inject.InjectBootstrap", true, gameLoader);
+         Object again = bootstrap.getMethod("reinject", Instrumentation.class, String.class).invoke(null, inst, args == null ? "" : args);
+         return Boolean.TRUE.equals(again);
+      } catch (Throwable t) {
+         InjectLog.err("[Snowy] could not inject again: " + t, t.getCause() == null ? t : t.getCause());
+         return false;
+      }
+   }
+
+   private static String detectFlavor(Instrumentation inst) {
+      for (Class<?> loaded : inst.getAllLoadedClasses()) {
+         if (loaded.getName().startsWith("net.minecraft.unmapped.")) {
+            return "ornithe";
+         }
+      }
+
+      for (Class<?> loaded : inst.getAllLoadedClasses()) {
+         if (loaded.getName().equals("net.minecraft.client.Minecraft")) {
+            for (Method m : loaded.getDeclaredMethods()) {
+               if (m.getName().equals("runTick")) {
+                  return "mcp";
+               }
+            }
+
+            return "srg";
+         }
+      }
+
+      return "notch";
+   }
+
+   private static ClassLoader findGameLoader(Instrumentation inst) {
+      ClassLoader best = null;
+
+      for (Class<?> loaded : inst.getAllLoadedClasses()) {
+         String name = loaded.getName();
+         if (name.startsWith("net.minecraft.") && loaded.getClassLoader() != null) {
+            if (name.equals("net.minecraft.client.Minecraft")) {
+               return loaded.getClassLoader();
+            }
+
+            best = loaded.getClassLoader();
+         }
+      }
+
+      return best;
+   }
+
+   private static File unpackFlavor(String flavor) throws Exception {
+      String resource = "/flavors/snowy-" + flavor + ".jar";
+      InputStream in = SnowyInjectAgent.class.getResourceAsStream(resource);
+      if (in == null) {
+         throw new IllegalStateException("flavor missing from the injector jar: " + resource);
+      }
+
+      File out = File.createTempFile("snowy-" + flavor + "-", ".jar");
+      out.deleteOnExit();
+
+      try {
+         OutputStream os = new FileOutputStream(out);
+
+         try {
+            byte[] buffer = new byte[8192];
+
+            int n;
+            while ((n = in.read(buffer)) != -1) {
+               os.write(buffer, 0, n);
+            }
+         } finally {
+            os.close();
+         }
+      } finally {
+         in.close();
+      }
+
+      return out;
+   }
+
+   private static void addToLoader(ClassLoader loader, File jar, Instrumentation inst) throws Exception {
+      if (!addViaFabricLauncher(jar)) {
+         Method addUrl = findAddUrl(loader.getClass());
+         if (addUrl != null) {
+            addUrl.setAccessible(true);
+            addUrl.invoke(loader, jar.toURI().toURL());
+         } else if (loader == ClassLoader.getSystemClassLoader()) {
+            inst.appendToSystemClassLoaderSearch(new JarFile(jar));
+         } else {
+            throw new IllegalStateException(
+               "The game's class loader (" + loader.getClass().getName() + ") has no addURL and is not the system loader; cannot make Snowy visible to it."
+            );
+         }
+      }
+   }
+
+   private static boolean addViaFabricLauncher(File jar) {
+      String[] launcherBases = new String[]{"net.fabricmc.loader.impl.launch.FabricLauncherBase", "org.quiltmc.loader.impl.launch.common.QuiltLauncherBase"};
+
+      for (String baseName : launcherBases) {
+         Object launcher;
+         try {
+            Class<?> base = Class.forName(baseName);
+            launcher = base.getMethod("getLauncher").invoke(null);
+         } catch (ClassNotFoundException notThisLoader) {
+            continue;
+         } catch (Throwable t) {
+            continue;
+         }
+
+         if (launcher != null) {
+            try {
+               Method add = launcher.getClass().getMethod("addToClassPath", Path.class, String[].class);
+               add.setAccessible(true);
+               add.invoke(launcher, jar.toPath(), new String[0]);
+               InjectLog.out("[Snowy] added the flavor to the game's Knot class loader (" + baseName + ").");
+               return true;
+            } catch (Throwable t) {
+               InjectLog.err("[Snowy] addToClassPath via " + baseName + " failed: " + t, t.getCause() == null ? t : t.getCause());
+               return false;
+            }
+         }
+      }
+
+      return false;
+   }
+
+   private static Method findAddUrl(Class<?> type) {
+      for (Class<?> c = type; c != null; c = c.getSuperclass()) {
+         try {
+            return c.getDeclaredMethod("addURL", URL.class);
+         } catch (NoSuchMethodException var3) {
+         }
+      }
+
+      return null;
+   }
+}

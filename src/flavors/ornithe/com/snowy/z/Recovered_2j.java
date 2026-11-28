@@ -1,0 +1,19 @@
+package com.snowy.z;
+
+import com.snowy.core.event.ClientChatReceivedEvent;
+import com.snowy.core.event.SubscribeEvent;
+
+public final class Recovered_2j {
+   private final Recovered_41 overlayManager;
+
+   public Recovered_2j(Recovered_41 var1) {
+      this.overlayManager = var1;
+   }
+
+   @SubscribeEvent
+   public void onChat(ClientChatReceivedEvent var1) {
+      if (var1.type == 0) {
+         this.overlayManager.handleChat(var1.message.m_42269114());
+      }
+   }
+}
