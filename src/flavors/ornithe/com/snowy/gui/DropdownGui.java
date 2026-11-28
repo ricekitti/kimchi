@@ -132,7 +132,11 @@ final class DropdownGui extends C_85740840 {
    }
    private int textWidth(String value, float size) { return Math.round(font().m_09235706(value) * size); }
    private void fit(String value, int x, int y, int available, int color, float size) {
-      while (value.length() > 1 && textWidth(value, size) > available) value = value.substring(0, value.length() - 1);
+      if (available <= 0) return;
+      if (textWidth(value, size) > available) {
+         while (!value.isEmpty() && textWidth(value + "…", size) > available) value = value.substring(0, value.length() - 1);
+         value += "…";
+      }
       label(value, x, y, color, size);
    }
    private void clip(int x, int y, int w, int h) {
@@ -142,7 +146,7 @@ final class DropdownGui extends C_85740840 {
    }
 
    public void m_93956703(int mouseX, int mouseY, float partial) {
-      this.scale = Math.min(0.55F * Snowy.instance.getGuiConfig().scalePercent() / 80.0F, Math.min(this.f_05230747 / (float)(GROUP_WIDTH + 24), this.f_07021018 / 720.0F));
+      this.scale = Math.min(Snowy.instance.getGuiConfig().scalePercent() / (100.0F * new C_43718703(this.f_78495264).m_51467571()), (this.f_05230747 - 24.0F) / GROUP_WIDTH);
       this.screenW = Math.round(this.f_05230747 / this.scale);
       this.screenH = Math.round(this.f_07021018 / this.scale);
       int left = Math.max(12, (this.screenW - GROUP_WIDTH) / 2);
@@ -160,9 +164,9 @@ final class DropdownGui extends C_85740840 {
 
    private void drawSearch(int mx, int my) {
       int sx = (screenW - 360) / 2;
-      rectangle(sx, 10, 360, 26, 0xCC1E1E1E);
-      Draw.circle(sx + 16, 17, 4, 0xFF9A9A9A);
-      rectangle(sx + 11, 22, 10, 5, 0xFF9A9A9A);
+      Draw.round(sx, 10, 360, 26, 2, 0xCC1E1E1E);
+      Draw.ring(sx + 16, 21, 4, 1.5F, 0xFF9A9A9A);
+      Draw.line(sx + 19, 24, sx + 23, 28, 1.5F, 0xFF9A9A9A);
       label(search.isEmpty() ? "Search..." : search + (searchFocus && System.currentTimeMillis() / 500 % 2 == 0 ? "|" : ""), sx + 29, 15, search.isEmpty() ? 0xFF7A7A7A : 0xFFCFCFCF, 1.3F);
       hits.add(new Hit(sx, 10, 360, 26, null, null, "search"));
    }
@@ -205,7 +209,7 @@ final class DropdownGui extends C_85740840 {
 
    private void drawModule(Panel panel, Tab.Module module, int y, int mx, int my) {
       boolean on = module.getter == null || module.getter.get();
-      rectangle(panel.x, y, WIDTH, ROW, 0xB8262626);
+      rectangle(panel.x, y, WIDTH, ROW, 0xCC262626);
       if (inside(mx, my, panel.x, y, WIDTH, ROW)) rectangle(panel.x, y, WIDTH, ROW, 0x0DFFFFFF);
       fit(module.name, panel.x + 8, y + 6, WIDTH - 44, on ? 0xFFFFFFFF : 0xFF8C8C8C, 1.5F);
       if (module.listed != null && inside(mx, my, panel.x, y, WIDTH, ROW)) eye(panel.x + WIDTH - 38, y + 14, module.listed.getBoolean(), 0xFFEAEAEA);
@@ -272,7 +276,7 @@ final class DropdownGui extends C_85740840 {
       hits.add(new Hit(panel.x + 90, y, 20, ROW, panel, null, "scaleDown"));
       hits.add(new Hit(panel.x + WIDTH - 23, y, 23, ROW, panel, null, "scaleUp"));
       y += ROW;
-      rectangle(panel.x, y, WIDTH, ROW, 0xB8262626);
+      rectangle(panel.x, y, WIDTH, ROW, 0xCC262626);
       fit(showingBinds ? "← Configurations" : "⌨ View active binds", panel.x + 7, y + 6, WIDTH - 14, VALUE, 1.35F);
       hits.add(new Hit(panel.x, y, WIDTH, ROW, panel, null, "bindList"));
       y += ROW;
@@ -288,7 +292,7 @@ final class DropdownGui extends C_85740840 {
          for (Map.Entry<String, Integer> binding : bindings.entrySet()) {
             int rowY = top + index++ * 25 - bindScroll;
             if (rowY + 25 < top || rowY >= screenH) continue;
-            rectangle(panel.x, rowY, WIDTH, 25, 0xB8262626);
+            rectangle(panel.x, rowY, WIDTH, 25, 0xCC262626);
             String key = Setting.Bind.keyName(binding.getValue());
             fit(binding.getKey(), panel.x + 7, rowY + 5, WIDTH - Math.min(72, textWidth(key, 1.15F)) - 20, 0xFFD0D0D0, 1.15F);
             fit(key, panel.x + WIDTH - Math.min(72, textWidth(key, 1.15F)) - 7, rowY + 5, 72, VALUE, 1.15F);
@@ -301,8 +305,10 @@ final class DropdownGui extends C_85740840 {
       names.add("Default");
       for (String name : Snowy.instance.getProfiles().list()) if (!name.equalsIgnoreCase("Default")) names.add(name);
       for (String name : names) {
-         rectangle(panel.x, y, WIDTH, ROW, 0xB8262626);
-         fit(name, panel.x + 6, y + 6, WIDTH - 12, 0xFFCFCFCF, 1.5F);
+         boolean active = name.equalsIgnoreCase(activeProfile);
+         rectangle(panel.x, y, WIDTH, ROW, active ? 0xE0343434 : 0xCC262626);
+         if (active) rectangle(panel.x, y, 2, ROW, VALUE);
+         fit(name, panel.x + 6, y + 6, WIDTH - 12, active ? 0xFFFFFFFF : 0xFFCFCFCF, 1.5F);
          hits.add(new Hit(panel.x, y, WIDTH, ROW, panel, name, "profile"));
          y += ROW;
       }
