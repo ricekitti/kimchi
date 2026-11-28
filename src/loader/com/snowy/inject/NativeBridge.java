@@ -38,7 +38,7 @@ final class NativeBridge {
       Path library = load();
       Path snapshot = library.getParent().resolve("snowy.jar");
       Files.copy(jar.toPath(), snapshot);
-      log.accept("JVM attachment is disabled; loading through the native bridge...");
+      log.accept("Loading Rice through the native bridge...");
       inject(Long.parseLong(pid), library.toString(), snapshot.toString(), nonce, status);
       log.accept(status ? "Rice is ready." : "JVM accepted the agent. Check the game log for startup status.");
    }

@@ -50,7 +50,7 @@ public final class SnowyLoader {
       Map<String, String> options = parse(args);
       if (options.containsKey("--help")) {
          log.accept(
-            "Rice injector [--pid PID] [--native]\nRice injector --list\nStart Minecraft 1.8.9, then run the loader to attach the client.\nThe game is detected automatically - pass --pid if more than one is running.\n--native uses the bundled Windows x64 bridge when the Attach API is unavailable.\nThis development build requires no license key."
+            "Rice injector [--pid PID] [--native]\nRice injector --list\nStart Minecraft 1.8.9, then run the loader to attach the client.\nThe game is detected automatically - pass --pid if more than one is running.\nThe native bridge is tried first; JVM Attach is a fallback. --native skips the fallback.\nThis development build requires no license key."
          );
       } else if (options.containsKey("--list")) {
          String self = Attach.ownPid();
@@ -93,23 +93,14 @@ public final class SnowyLoader {
             throw new IllegalArgumentException("--nonce must be 32 lowercase hex digits");
          }
 
-         if (!forceNative && isAttachable(pid)) {
-            log.accept("Attaching to PID " + pid + "...");
-
-            try {
-               Attach.loadAgent(pid, agent, nonce);
-               log.accept("The game accepted Rice. Open the ClickGUI or type /rice to confirm it is in.");
-            } catch (RuntimeException e) {
-               if (!attachUnsupported(e)) {
-                  throw e;
-               }
-
-               log.accept("This JVM refuses the Attach API; falling back to the native bridge...");
-               NativeBridge.attach(pid, agent, nonce, false, log);
-            }
-         } else {
-            log.accept("Attaching to PID " + pid + " through the native bridge...");
+         log.accept("Connecting to PID " + pid + " through the native bridge...");
+         try {
             NativeBridge.attach(pid, agent, nonce, false, log);
+         } catch (Exception nativeError) {
+            if (forceNative || !isAttachable(pid)) throw nativeError;
+            log.accept("Native bridge could not connect; trying JVM Attach...");
+            Attach.loadAgent(pid, agent, nonce);
+            log.accept("The game accepted Rice. Open the ClickGUI or type /rice to confirm it is in.");
          }
       }
    }
@@ -122,21 +113,6 @@ public final class SnowyLoader {
             }
          }
       } catch (Throwable var3) {
-      }
-
-      return false;
-   }
-
-   private static boolean attachUnsupported(Throwable t) {
-      for (Throwable c = t; c != null; c = c.getCause()) {
-         if (c.getClass().getName().contains("AttachNotSupportedException")) {
-            return true;
-         }
-
-         String message = c.getMessage();
-         if (message != null && (message.contains("AttachNotSupported") || message.contains("DisableAttachMechanism"))) {
-            return true;
-         }
       }
 
       return false;
