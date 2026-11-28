@@ -8,10 +8,10 @@ Recovered from `Snowy (2).exe` (SHA-256 `cae6c3761d0e1f17d9157d5ca5290f9aebc74e7
 - `src/flavors/{mcp,notch,ornithe,srg}/`: decompiled source and resources for each embedded variant. Numeric bytecode class names were renamed to `Recovered_*` for readable Java source. These folders are reference source and currently do not form a clean standalone build.
 - `tools/RenameClasses.java`: the bytecode class-name normalization used before decompiling the variants.
 - `build.py`: compiles the loader source and packages `dist/snowy.jar` using a JDK 21 or newer. The result targets Java 8 bytecode.
-- `build_ui.py`: recompiles the updated `DropdownGui.java`, development `Licensing.java`, and disabled license `Presence.java` for all four mappings, patches their bundled JARs, then runs `build.py`. It uses a local Minecraft 1.8.9 client, MCP/SRG development JARs, and Minecraft libraries. It downloads pinned ASM and official Ornithe Calamus mapping tools, with SHA-256 checks.
+- `build_ui.py`: recompiles the updated dropdown, `/rice` command, development `Licensing.java`, and disabled license `Presence.java` for all four mappings, patches their bundled JARs, then runs `build.py`. It uses a local Minecraft 1.8.9 client, MCP/SRG development JARs, and Minecraft libraries. It downloads pinned ASM and official Ornithe Calamus mapping tools, with SHA-256 checks.
 - `rebrand.py` and `branding-map.json`: apply the Rice display text and `/rice` command to the recovered variant bytecode. `build_ui.py` runs this step automatically.
 - `src/native/rice_launcher.c`: native Windows console launcher. It carries the JAR as raw bytes in the EXE, verifies its SHA-256 hash, caches it locally, and starts Java.
-- `build_exe.py`: compiles the native launcher with MinGW-w64 GCC and builds `dist/Rice-adjust.exe` without 7-Zip.
+- `build_exe.py`: compiles the native launcher with MinGW-w64 GCC and builds `dist/Rice-spacing.exe` without 7-Zip.
 
 ## Build and smoke check
 
@@ -19,7 +19,7 @@ Recovered from `Snowy (2).exe` (SHA-256 `cae6c3761d0e1f17d9157d5ca5290f9aebc74e7
 python build.py
 java -jar dist/snowy.jar --help
 python build_exe.py
-dist/Rice-adjust.exe --help
+dist/Rice-spacing.exe --help
 ```
 
 After changing the dropdown UI or development licensing code, run `python build_ui.py`. Pass `--game-jar`, `--mcp-jar`, `--srg-jar`, or `--libraries` if those dependencies are elsewhere. The script searches the local essential-loom cache for MCP and SRG JARs by default.
@@ -38,7 +38,7 @@ The rebuilt loader uses the four variant JARs and original native bridge DLL. Th
 
 The `DropdownGui.java` files implement Rice's Adjust-style dropdown. All four bundled variant JARs include the recompiled dropdown classes and Adjust's Tahoma, Tahoma Bold, and icon fonts. `build.py` packages those updated JARs; `build_ui.py` repeats the class compilation after source edits. The complete variant codebase and native bridge remain outside the verified source build boundary.
 
-The dropdown follows the supplied OpenAdjust screenshots and [Click GUI source](https://github.com/yxzeroo/openadjust/blob/main/src/main/java/com/adjustclient/ui/clickgui/ClickGuiScreen.java): six compact tabs in Combat, Exploits, Movement, Player, Render, Configuration order; the same bundled Tahoma fonts and icon font; blue gradient headers; translucent dark rows; draggable headers; and per-tab scrolling. Search filters rows. Configuration shows profiles by default; its header globe opens scale, active binds, and client controls. Modules follow the reference ordering where names match, and duplicate names appear once.
+The dropdown follows the supplied OpenAdjust screenshots and [Click GUI source](https://github.com/yxzeroo/openadjust/blob/main/src/main/java/com/adjustclient/ui/clickgui/ClickGuiScreen.java): six compact tabs in Combat, Exploits, Movement, Player, Render, Configuration order; the same bundled Tahoma fonts and icon font; blue gradient headers; translucent dark rows; draggable headers; and per-tab scrolling. Search filters rows. Configuration shows profiles by default; its header globe opens client controls. Use `/rice config binds` (or `/bryce config binds`) to list the current config's binds in chat, including the permanent Click GUI bind. Modules follow the reference ordering where names match, and duplicate names appear once.
 
 The dropdown sizes the six columns against the physical window width and its GUI scale setting, dims the game backdrop, and hides the HUD while open. Long labels show a tooltip on hover.
 

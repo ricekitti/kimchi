@@ -80,6 +80,7 @@ def compile_ui(variant: str, game: Path, libraries: list[Path], workspace: Path,
     source = SOURCES / variant / "com" / "snowy" / "gui" / "DropdownGui.java"
     hud = SOURCES / variant / "com" / "snowy" / "gui" / "ModuleHud.java"
     click_gui = SOURCES / variant / "com" / "snowy" / "gui" / "ClickGui.java"
+    command = SOURCES / variant / "com" / "snowy" / "gui" / "CommandSnowy.java"
     bed_name = {"notch": "t", "mcp": "Recovered_1l", "srg": "s", "ornithe": "s"}[variant]
     bed = SOURCES / variant / "com" / "snowy" / "z" / (bed_name + ".java")
     binds = SOURCES / variant / "com" / "snowy" / "Binds.java"
@@ -90,7 +91,7 @@ def compile_ui(variant: str, game: Path, libraries: list[Path], workspace: Path,
         "--release\n8\n-Xlint:-options\n-encoding\nUTF-8\n-sourcepath\n\"\"\n-cp\n\""
         + classpath.replace("\\", "/") + "\"\n-d\n\"" + output.as_posix()
         + "\"\n\"" + source.as_posix() + "\"\n\"" + hud.as_posix()
-        + "\"\n\"" + click_gui.as_posix() + "\"\n\"" + bed.as_posix()
+        + "\"\n\"" + click_gui.as_posix() + "\"\n\"" + command.as_posix() + "\"\n\"" + bed.as_posix()
         + "\"\n\"" + binds.as_posix()
         + "\"\n\"" + licensing.as_posix()
         + "\"\n\"" + presence.as_posix() + "\"\n", encoding="utf-8"

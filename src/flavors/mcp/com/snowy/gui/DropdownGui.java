@@ -49,7 +49,6 @@ final class DropdownGui extends GuiScreen {
    private String search = "";
    private boolean searchFocus;
    private boolean naming;
-   private boolean showingBinds;
    private boolean configurationTools;
    private Panel draggingPanel;
    private int grabX, grabY;
@@ -169,8 +168,8 @@ final class DropdownGui extends GuiScreen {
 
    public void drawScreen(int mouseX, int mouseY, float partial) {
       float factor = new ScaledResolution(this.mc).getScaleFactor();
-      float pixelScale = Math.max(1.0F, Math.min(2.25F, this.mc.displayWidth * 2.25F / 1861.0F))
-         * Snowy.instance.getGuiConfig().scalePercent() / 80.0F;
+      float pixelScale = 2.25F * Snowy.instance.getGuiConfig().scalePercent() / 110.0F
+         * Math.min(1.0F, this.mc.displayWidth / 1861.0F);
       this.scale = Math.min(pixelScale / factor, (this.width - 12.0F) / GROUP_WIDTH);
       this.screenW = Math.round(this.width / this.scale);
       this.screenH = Math.round(this.height / this.scale);
@@ -218,12 +217,12 @@ final class DropdownGui extends GuiScreen {
       rectangle(sx, 13, 158, 12, searchFocus ? 0xBB343C77 : 0x7740485C);
       iconLabel("k", sx + 1, 14, 0xFF9DA6C2, 0.82F);
       if (search.isEmpty()) {
-         label("Press ", sx + 10, 15, 0xFFB5B5B5, 0.72F);
-         int enterX = sx + 10 + textWidth("Press ", 0.72F);
+         label("Press ", sx + 13, 15, 0xFFB5B5B5, 0.72F);
+         int enterX = sx + 13 + textWidth("Press ", 0.72F);
          label("ENTER", enterX, 15, 0xFFF2F2F2, 0.72F);
          label(" to search...", enterX + textWidth("ENTER", 0.72F), 15, 0xFFB5B5B5, 0.72F);
       } else {
-         fit(search + (searchFocus && System.currentTimeMillis() / 500 % 2 == 0 ? "|" : ""), sx + 10, 15, 146, 0xFFF2F2F2, 0.72F);
+         fit(search + (searchFocus && System.currentTimeMillis() / 500 % 2 == 0 ? "|" : ""), sx + 13, 15, 143, 0xFFF2F2F2, 0.72F);
       }
       hits.add(new Hit(sx, 13, 158, 12, null, null, "search"));
    }
@@ -392,16 +391,10 @@ final class DropdownGui extends GuiScreen {
       List<String> names = new ArrayList<>();
       names.add("Default");
       for (String name : Snowy.instance.getProfiles().list()) if (!name.equalsIgnoreCase("Default")) names.add(name);
-      Map<String, Integer> bindings = showingBinds ? Snowy.instance.getBinds().activeBinds() : null;
-      int content;
-      if (!configurationTools) content = names.size() * ROW + (naming ? ROW : 0);
-      else {
-         content = ROW * 2;
-         if (showingBinds) content += ROW + bindings.size() * ROW;
-         else {
-            content += names.size() * ROW + (naming ? ROW : 0) + ROW;
-            for (Tab.Module module : panel.modules) if (matches(module)) content += ROW + settingsHeight(module);
-         }
+      int content = names.size() * ROW + (naming ? ROW : 0);
+      if (configurationTools) {
+         content += ROW;
+         for (Tab.Module module : panel.modules) if (matches(module)) content += ROW + settingsHeight(module);
       }
       int room = Math.max(0, Math.min(Math.round(screenH / 1.75F) - HEADER, screenH - panel.y - HEADER - 4));
       int viewport = Math.min(content, room);
@@ -413,80 +406,27 @@ final class DropdownGui extends GuiScreen {
       if (viewport <= 0) return;
       clip(panel.x, panel.y + HEADER, WIDTH, viewport);
       int y = panel.y + HEADER - scrollY;
-      if (!configurationTools) {
-         for (String name : names) {
-            if (visibleRow(panel, y, ROW)) {
-               boolean active = name.equalsIgnoreCase(activeProfile);
-               rectangle(panel.x, y, WIDTH, ROW, 0xAA131313);
-               fit(name, panel.x + 2, y + 2, WIDTH - 4, active ? 0xF8FFFFFF : 0xC8BEBEBE, 0.72F);
-               rowHit(panel, y, ROW, name, "profile");
-            }
-            y += ROW;
+      for (String name : names) {
+         if (visibleRow(panel, y, ROW)) {
+            boolean active = name.equalsIgnoreCase(activeProfile);
+            rectangle(panel.x, y, WIDTH, ROW, 0xAA131313);
+            fit(name, panel.x + 2, y + 2, WIDTH - 4, active ? 0xF8FFFFFF : 0xC8BEBEBE, 0.72F);
+            rowHit(panel, y, ROW, name, "profile");
          }
-         if (naming && visibleRow(panel, y, ROW)) {
+         y += ROW;
+      }
+      if (naming) {
+         if (visibleRow(panel, y, ROW)) {
             rectangle(panel.x, y, WIDTH, ROW, 0xCC171717);
             fit(newName.isEmpty() ? "New config..." : newName + "|", panel.x + 2, y + 2, WIDTH - 4, 0xFFDDDDDD, 0.75F);
             rowHit(panel, y, ROW, null, "name");
          }
-         GL11.glDisable(GL11.GL_SCISSOR_TEST);
-         return;
-      }
-      if (visibleRow(panel, y, ROW)) {
-         rectangle(panel.x, y, WIDTH, ROW, 0xAA131313);
-         label("Scale", panel.x + 2, y + 2, 0xFFE6E6E6, 0.74F);
-         label("−", panel.x + 35, y + 1, 0xFFE6E6E6, 0.8F);
-         fit(Snowy.instance.getGuiConfig().scalePercent() + "%", panel.x + 41, y + 2, 18, VALUE, 0.62F);
-         label("+", panel.x + WIDTH - 6, y + 1, 0xFFE6E6E6, 0.8F);
-         int hitTop = Math.max(panel.y + HEADER, y), hitBottom = Math.min(panel.y + panel.height, y + ROW);
-         if (hitBottom > hitTop) {
-            hits.add(new Hit(panel.x + 34, hitTop, 7, hitBottom - hitTop, panel, null, "scaleDown"));
-            hits.add(new Hit(panel.x + WIDTH - 8, hitTop, 8, hitBottom - hitTop, panel, null, "scaleUp"));
-         }
-      }
-      y += ROW;
-      if (visibleRow(panel, y, ROW)) {
-         rectangle(panel.x, y, WIDTH, ROW, 0xAA131313);
-         fit(showingBinds ? "‹ Configs" : "Binds · " + Snowy.instance.getBinds().activeBinds().size(), panel.x + 2, y + 2, WIDTH - 4, VALUE, 0.75F);
-         rowHit(panel, y, ROW, null, "bindList");
-      }
-      y += ROW;
-      if (showingBinds) {
-         String profile = Snowy.instance.getProfiles().lastLoaded();
-         if (visibleRow(panel, y, ROW)) {
-            rectangle(panel.x, y, WIDTH, ROW, 0xBB191919);
-            fit(profile == null || profile.isEmpty() ? "Current config" : profile, panel.x + 2, y + 2, WIDTH - 4, 0xFFF0F0F0, 0.7F);
-         }
          y += ROW;
-         for (Map.Entry<String, Integer> binding : bindings.entrySet()) {
-            if (visibleRow(panel, y, ROW)) {
-               rectangle(panel.x, y, WIDTH, ROW, 0xAA131313);
-               String key = Setting.Bind.keyName(binding.getValue());
-               fit(binding.getKey(), panel.x + 2, y + 2, 38, 0xFFCECECE, 0.68F);
-               fit(key, panel.x + 42, y + 2, 22, VALUE, 0.68F);
-            }
-            y += ROW;
-         }
-      } else {
-         for (String name : names) {
-            if (visibleRow(panel, y, ROW)) {
-               boolean active = name.equalsIgnoreCase(activeProfile);
-               rectangle(panel.x, y, WIDTH, ROW, active ? 0xCC2D2023 : 0xAA131313);
-               fit(name, panel.x + 2, y + 2, WIDTH - 4, active ? 0xF8FFFFFF : 0xC8BEBEBE, 0.72F);
-               rowHit(panel, y, ROW, name, "profile");
-            }
-            y += ROW;
-         }
-         if (naming) {
-            if (visibleRow(panel, y, ROW)) {
-               rectangle(panel.x, y, WIDTH, ROW, 0xCC171717);
-               fit(newName.isEmpty() ? "New config..." : newName + "|", panel.x + 2, y + 2, WIDTH - 4, newName.isEmpty() ? 0xFF999999 : 0xFFFFFFFF, 0.75F);
-               rowHit(panel, y, ROW, null, "name");
-            }
-            y += ROW;
-         }
+      }
+      if (configurationTools) {
          if (visibleRow(panel, y, ROW)) {
-            rectangle(panel.x, y, WIDTH, ROW, 0xBB242424);
-            label("CLIENT", panel.x + 2, y + 2, 0xFFF1B4B7, 0.7F);
+            rectangle(panel.x, y, WIDTH, ROW, 0xAA101010);
+            fit("CLIENT", panel.x + 2, y + 2, WIDTH - 4, 0xFFD0D0D0, 0.68F);
          }
          y += ROW;
          for (Tab.Module module : panel.modules) {
@@ -511,15 +451,8 @@ final class DropdownGui extends GuiScreen {
       if (hit == null) { searchFocus = false; naming = false; return; }
       if (hit.kind.equals("search")) { searchFocus = true; naming = false; return; }
       searchFocus = false;
-      if (hit.kind.equals("scaleDown") || hit.kind.equals("scaleUp")) {
-         Property value = Snowy.instance.getGuiConfig().scaleProp();
-         value.set(Math.max(50, Math.min(200, value.getInt() + (hit.kind.equals("scaleUp") ? 10 : -10))));
-         ClickGui.persist();
-         return;
-      }
-      if (hit.kind.equals("bindList")) { showingBinds = !showingBinds; scroll.put("Configuration", 0); smoothScroll.remove("Configuration"); return; }
-      if (hit.kind.equals("tools")) { configurationTools = !configurationTools; showingBinds = false; scroll.put("Configuration", 0); smoothScroll.remove("Configuration"); return; }
-      if (hit.kind.equals("add")) { configurationTools = false; showingBinds = false; naming = !naming; newName = ""; scroll.put("Configuration", 0); smoothScroll.remove("Configuration"); return; }
+      if (hit.kind.equals("tools")) { configurationTools = !configurationTools; scroll.put("Configuration", 0); smoothScroll.remove("Configuration"); return; }
+      if (hit.kind.equals("add")) { configurationTools = false; naming = !naming; newName = ""; scroll.put("Configuration", 0); smoothScroll.remove("Configuration"); return; }
       if (hit.kind.equals("header")) { if (button == 1) { if (!closed.remove(hit.panel.title)) closed.add(hit.panel.title); } else if (button == 0) { draggingPanel = hit.panel; grabX = mx - hit.panel.x; grabY = my - hit.panel.y; } return; }
       if (hit.kind.equals("name")) { naming = true; return; }
       if (hit.kind.equals("profile")) {
