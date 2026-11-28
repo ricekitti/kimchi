@@ -4,6 +4,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
@@ -37,13 +38,22 @@ def main():
         arguments.write_text("".join('"' + p.as_posix() + '"\n' for p in sources), encoding="utf-8")
         run("javac", "--release", "8", "-Xlint:-options", "-encoding", "UTF-8", "-cp", str(stubs), "-d", str(classes), "@" + str(arguments))
         manifest = (SOURCE / "META-INF" / "MANIFEST.MF").read_bytes().replace(b"\r\r\n", b"\r\n")
-        with zipfile.ZipFile(OUTPUT, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as jar:
+        staged = work / "snowy.jar"
+        with zipfile.ZipFile(staged, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as jar:
             jar.writestr("META-INF/MANIFEST.MF", manifest)
             for p in classes.rglob("*.class"):
                 jar.write(p, p.relative_to(classes).as_posix())
             for p in SOURCE.rglob("*"):
                 if p.is_file() and p.suffix != ".java" and p.relative_to(SOURCE).as_posix() != "META-INF/MANIFEST.MF":
                     jar.write(p, p.relative_to(SOURCE).as_posix())
+        for attempt in range(5):
+            try:
+                os.replace(staged, OUTPUT)
+                break
+            except PermissionError:
+                if attempt == 4:
+                    raise
+                time.sleep(0.2 * (attempt + 1))
     print(OUTPUT)
     print("Note: game variants are packaged from src/loader/flavors. Run build_ui.py after editing game UI or dev licensing source.")
 

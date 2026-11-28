@@ -1,5 +1,5 @@
 ;!@Install@!UTF-8!
 Title="Rice Injector"
 Progress="no"
-RunProgram="snowy_inject.exe"
+RunProgram="cmd.exe /c Rice.cmd"
 ;!@InstallEnd@!

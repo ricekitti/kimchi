@@ -3,6 +3,7 @@ package com.snowy.gui;
 import com.snowy.Snowy;
 import com.snowy.config.Property;
 import com.snowy.util.font.SmoothFont;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -20,14 +21,15 @@ import org.lwjgl.opengl.GL11;
 
 /** The ClickGUI mockup translated into the game's GUI, using live modules and profiles. */
 final class DropdownGui extends C_85740840 {
-   private static final int WIDTH = 178;
-   private static final int STEP = 181;
-   private static final int GROUP_WIDTH = STEP * 5 + WIDTH + 4;
+   private static final int WIDTH = 190;
+   private static final int STEP = WIDTH + 6;
+   private static final int GROUP_WIDTH = STEP * 6 + WIDTH;
+   private static final int MAX_BODY = 480;
    private static final int HEADER = 29;
    private static final int ROW = 29;
    private static final int RED = 0xFFD9515A;
    private static final int VALUE = 0xFFE05A62;
-   private static final String[] CATEGORIES = {"Combat", "Player", "Movement", "Render", "Exploits"};
+   private static final String[] CATEGORIES = {"Combat", "Player", "Movement", "Render", "Exploits", "Client"};
    private static final String[] REFERENCE_ORDER = {
       "Kill Aura,Velocity,Anti Bot,Auto Block,Criticals,More Knockback,Lag Break,Back Track,Hit Select,Displacement,Auto Heal,No Click Delay,Anti Fireball,Builder,Teams Detection,Reach,Hitboxes,Regen,Knockback Delay,Auto Clicker,Target Strafe,TP Aura",
       "Anti Cheat,Inventory,Anti Debuff,Game Speed,No Rotate,Blink,Block Swap,No Fall,Fast Use,Fast Place,Drop Confirm,Breaker,Auto Potion,Anti Aim,Spammer,Kill Event,Ghost Hand,Seasonal Simulator,Pixel Party,Guess The Build,Anti AFK,No Chat Close,Auto Hypixel,Zombies,Voice Chat",
@@ -56,12 +58,19 @@ final class DropdownGui extends C_85740840 {
    private int screenW;
    private int screenH;
 
+   private static java.awt.Font typeface(String name, int style) {
+      try (InputStream input = DropdownGui.class.getResourceAsStream("/assets/snowy/fonts/" + name)) {
+         return java.awt.Font.createFont(java.awt.Font.TRUETYPE_FONT, input);
+      } catch (Exception ignored) {
+         return new java.awt.Font("Verdana", style, 12);
+      }
+   }
    private static C_23014920 font() {
-      if (font == null) font = new SmoothFont(SmoothFont.sized("Verdana"));
+      if (font == null) font = new SmoothFont(SmoothFont.sized(typeface("Poppins-Regular.ttf", java.awt.Font.PLAIN)));
       return font;
    }
    private static C_23014920 boldFont() {
-      if (boldFont == null) boldFont = new SmoothFont(SmoothFont.sized(new java.awt.Font("Verdana", java.awt.Font.BOLD, 12)));
+      if (boldFont == null) boldFont = new SmoothFont(SmoothFont.sized(typeface("Poppins-SemiBold.ttf", java.awt.Font.BOLD)));
       return boldFont;
    }
 
@@ -81,27 +90,37 @@ final class DropdownGui extends C_85740840 {
 
    public boolean m_94022149() { return false; }
 
+   private static boolean clientModule(String name) {
+      String key = name.toLowerCase(Locale.ROOT).replace(" ", "");
+      return key.equals("clickgui") || key.equals("uninject") || key.equals("managescripts")
+         || key.equals("ricechat") || key.equals("tabstats") || key.equals("serverrotation")
+         || key.equals("notifications");
+   }
+
    private void rebuild() {
       this.panels.clear();
       Map<String, Tab.Module> modules = new HashMap<>();
-      for (Tab tab : ClickGui.allTabs()) for (Tab.Module module : tab.modules) if (!module.config) modules.put(module.name.toLowerCase(Locale.ROOT), module);
-      Set<Tab.Module> used = new HashSet<>();
-      for (int i = 0; i < CATEGORIES.length; i++) {
-         Panel panel = new Panel(CATEGORIES[i], 22 + i * STEP);
+      for (Tab tab : ClickGui.allTabs()) for (Tab.Module module : tab.modules)
+         if (!module.config) modules.put(module.name.toLowerCase(Locale.ROOT), module);
+      Set<String> usedNames = new HashSet<>();
+      for (int i = 0; i < 5; i++) {
+         Panel panel = new Panel(CATEGORIES[i], 0);
          for (String name : REFERENCE_ORDER[i].split(",")) {
             Tab.Module module = modules.get(name.toLowerCase(Locale.ROOT));
-            if (module != null && used.add(module)) panel.modules.add(module);
+            if (module != null && !clientModule(module.name) && usedNames.add(module.name.toLowerCase(Locale.ROOT))) panel.modules.add(module);
          }
          this.panels.add(panel);
       }
-      // Keep any live modules absent from the HTML reference accessible.
+      this.panels.add(new Panel("Client", 0));
       for (Tab tab : ClickGui.allTabs()) for (Tab.Module module : tab.modules) {
-         if (module.config || !used.add(module)) continue;
+         if (module.config || module != modules.get(module.name.toLowerCase(Locale.ROOT)) || !usedNames.add(module.name.toLowerCase(Locale.ROOT))) continue;
          String title = tab.title.toLowerCase(Locale.ROOT);
-         int index = title.equals("combat") ? 0 : title.equals("player") ? 1 : title.equals("render") || title.equals("cosmetics") ? 3 : 4;
+         int index = clientModule(module.name) ? 5 : title.equals("combat") ? 0 : title.equals("player") ? 1
+            : title.equals("movement") ? 2 : title.equals("render") || title.equals("cosmetics") ? 3 : 4;
          this.panels.get(index).modules.add(module);
       }
-      this.panels.add(new Panel("Configuration", 22 + 5 * STEP + 4));
+      for (Panel panel : this.panels) panel.modules.sort((a, b) -> a.name.compareToIgnoreCase(b.name));
+      this.panels.add(new Panel("Configuration", 0));
    }
 
    private int x(int mouse) { return Math.round(mouse / this.scale); }
@@ -150,82 +169,107 @@ final class DropdownGui extends C_85740840 {
       this.screenW = Math.round(this.f_05230747 / this.scale);
       this.screenH = Math.round(this.f_07021018 / this.scale);
       int left = Math.max(12, (this.screenW - GROUP_WIDTH) / 2);
-      for (int i = 0; i < this.panels.size(); i++) this.panels.get(i).x = left + i * STEP + (i == 5 ? 4 : 0);
+      for (int i = 0; i < this.panels.size(); i++) this.panels.get(i).x = left + i * STEP;
       int mx = x(mouseX), my = x(mouseY);
       this.hits.clear();
       C_37925375.m_55305366();
       C_37925375.m_77345436(this.scale, this.scale, 1);
+      rectangle(0, 0, screenW, screenH, 0x66000000);
       drawSearch(mx, my);
       for (Panel panel : this.panels) drawPanel(panel, mx, my);
+      drawTooltip(mx, my);
       if (!message.isEmpty()) label(message, 22, screenH - 21, 0xFFFFFFFF, 1.25F);
       C_37925375.m_23590488();
       super.m_93956703(mouseX, mouseY, partial);
    }
 
+   private void scrollToMatches() {
+      if (search.isEmpty()) { scroll.clear(); return; }
+      String query = search.toLowerCase(Locale.ROOT);
+      for (Panel panel : panels) {
+         int index = 0;
+         for (Tab.Module module : panel.modules) {
+            if (module.name.toLowerCase(Locale.ROOT).contains(query)) { scroll.put(panel.title, Math.max(0, index * ROW - ROW)); break; }
+            index++;
+         }
+      }
+   }
+
    private void drawSearch(int mx, int my) {
       int sx = (screenW - 360) / 2;
-      Draw.round(sx, 10, 360, 26, 2, 0xCC1E1E1E);
-      Draw.ring(sx + 16, 21, 4, 1.5F, 0xFF9A9A9A);
-      Draw.line(sx + 19, 24, sx + 23, 28, 1.5F, 0xFF9A9A9A);
-      label(search.isEmpty() ? "Search..." : search + (searchFocus && System.currentTimeMillis() / 500 % 2 == 0 ? "|" : ""), sx + 29, 15, search.isEmpty() ? 0xFF7A7A7A : 0xFFCFCFCF, 1.3F);
+      Draw.round(sx, 10, 360, 26, 2, searchFocus ? 0xFFCE535B : 0xCC383A3D);
+      Draw.round(sx + 1, 11, 358, 24, 2, 0xF01C1D20);
+      Draw.ring(sx + 16, 21, 4, 1.5F, searchFocus ? 0xFFFFFFFF : 0xFFABABAB);
+      Draw.line(sx + 19, 24, sx + 23, 28, 1.5F, searchFocus ? 0xFFFFFFFF : 0xFFABABAB);
+      label(search.isEmpty() ? "Search modules..." : search + (searchFocus && System.currentTimeMillis() / 500 % 2 == 0 ? "|" : ""), sx + 29, 15, search.isEmpty() ? 0xFFAAAAAA : 0xFFFFFFFF, 1.3F);
       hits.add(new Hit(sx, 10, 360, 26, null, null, "search"));
+   }
+
+   private void drawTooltip(int mx, int my) {
+      Hit hovered = hit(mx, my);
+      if (hovered == null || !hovered.kind.equals("module")) return;
+      Tab.Module module = (Tab.Module)hovered.target;
+      if (textWidth(module.name, 1.5F) <= WIDTH - 34) return;
+      int width = textWidth(module.name, 1.25F) + 16;
+      int tx = Math.min(mx + 12, screenW - width - 6), ty = Math.min(my + 12, screenH - 25);
+      Draw.round(tx, ty, width, 22, 2, 0xF018191B);
+      label(module.name, tx + 8, ty + 4, 0xFFFFFFFF, 1.25F);
    }
 
    private void drawPanel(Panel panel, int mx, int my) {
       int x = panel.x, top = 46;
-      if (!search.isEmpty() && !panel.title.equals("Configuration")) {
-         boolean found = false;
-         for (Tab.Module module : panel.modules) if (module.name.toLowerCase(Locale.ROOT).contains(search.toLowerCase(Locale.ROOT))) { found = true; break; }
-         if (!found) return;
-      }
-      Draw.roundHorizontal(x, top, 62, HEADER, 0, 0xFFF3A0A0, RED);
-      Draw.roundHorizontal(x + 62, top, WIDTH - 62, HEADER, 0, RED, 0xFFC42E38);
-      if (panel.title.equals("Configuration")) {
-         boldLabel(panel.title, x + 8, top + 6, 0xFFFFFFFF, 1.5F);
-         eye(x + WIDTH - 30, top + 14, true, 0xFFE9E9E9);
-         label("+", x + WIDTH - 14, top + 5, 0xFFFFDEDE, 1.6F);
-      } else {
-         String title = panel.title;
-         boldLabel(title, x + (WIDTH - Math.round(boldFont().m_09235706(title) * 1.6F)) / 2, top + 5, 0xFFFFFFFF, 1.6F);
-      }
+      Draw.round(x, top, WIDTH, HEADER, 2, 0xF01D1F22);
+      rectangle(x, top + HEADER - 2, WIDTH, 2, RED);
+      String title = panel.title;
+      boldLabel(title, x + (WIDTH - textWidth(title, 1.5F)) / 2, top + 5, 0xFFFFFFFF, 1.5F);
+      if (title.equals("Configuration")) label("+", x + WIDTH - 17, top + 5, 0xFFFFDEDE, 1.6F);
       hits.add(new Hit(x, top, WIDTH, HEADER, panel, null, "header"));
-      if (panel.title.equals("Configuration")) hits.add(new Hit(x + WIDTH - 20, top, 20, HEADER, panel, null, "add"));
-      if (closed.contains(panel.title)) return;
-      if (panel.title.equals("Configuration")) { drawProfiles(panel, mx, my); return; }
-      int y = top + HEADER - scroll.getOrDefault(panel.title, 0);
+      if (title.equals("Configuration")) hits.add(new Hit(x + WIDTH - 22, top, 22, HEADER, panel, null, "add"));
+      if (closed.contains(title)) return;
+      if (title.equals("Configuration")) { drawProfiles(panel, mx, my); return; }
+      int bottom = Math.min(screenH - 28, top + HEADER + MAX_BODY);
+      int scrollY = scroll.getOrDefault(title, 0);
+      int y = top + HEADER - scrollY;
       int content = 0;
-      clip(x, top + HEADER, WIDTH, Math.max(0, screenH - top - HEADER));
+      clip(x, top + HEADER, WIDTH, Math.max(0, bottom - top - HEADER));
       for (Tab.Module module : panel.modules) {
-         if (!module.name.toLowerCase(Locale.ROOT).contains(search.toLowerCase(Locale.ROOT))) continue;
-         if (y + ROW >= top + HEADER && y < screenH) drawModule(panel, module, y, mx, my);
+         if (y + ROW >= top + HEADER && y < bottom) drawModule(panel, module, y, mx, my, bottom);
          y += ROW;
-         if (expanded.contains(module.name)) y = drawSettings(panel, module, y, mx, my);
-         content = y + scroll.getOrDefault(panel.title, 0) - top - HEADER;
+         if (expanded.contains(module.name)) y = drawSettings(panel, module, y, mx, my, bottom);
+         content = y + scrollY - top - HEADER;
       }
       GL11.glDisable(GL11.GL_SCISSOR_TEST);
-      panel.maxScroll = Math.max(0, content - (screenH - top - HEADER));
-      if (scroll.getOrDefault(panel.title, 0) > panel.maxScroll) scroll.put(panel.title, panel.maxScroll);
+      panel.maxScroll = Math.max(0, content - (bottom - top - HEADER));
+      if (scrollY > panel.maxScroll) scroll.put(title, panel.maxScroll);
    }
 
-   private void drawModule(Panel panel, Tab.Module module, int y, int mx, int my) {
+   private void drawModule(Panel panel, Tab.Module module, int y, int mx, int my, int bottom) {
       boolean on = module.getter == null || module.getter.get();
-      rectangle(panel.x, y, WIDTH, ROW, 0xCC262626);
-      if (inside(mx, my, panel.x, y, WIDTH, ROW)) rectangle(panel.x, y, WIDTH, ROW, 0x0DFFFFFF);
-      fit(module.name, panel.x + 8, y + 6, WIDTH - 44, on ? 0xFFFFFFFF : 0xFF8C8C8C, 1.5F);
-      if (module.listed != null && inside(mx, my, panel.x, y, WIDTH, ROW)) eye(panel.x + WIDTH - 38, y + 14, module.listed.getBoolean(), 0xFFEAEAEA);
-      label(expanded.contains(module.name) ? "−" : "+", panel.x + WIDTH - 20, y + 5, expanded.contains(module.name) ? VALUE : 0xFF6D6D6D, 1.6F);
-      hits.add(new Hit(panel.x, Math.max(75, y), WIDTH, Math.min(screenH, y + ROW) - Math.max(75, y), panel, module, "module"));
+      boolean hovered = inside(mx, my, panel.x, y, WIDTH, ROW) && my >= 75 && my < bottom;
+      boolean match = !search.isEmpty() && module.name.toLowerCase(Locale.ROOT).contains(search.toLowerCase(Locale.ROOT));
+      boolean faded = !search.isEmpty() && !match;
+      rectangle(panel.x, y, WIDTH, ROW, match ? 0xD044272B : hovered ? 0xE0333437 : 0xD026272A);
+      if (on) rectangle(panel.x, y, 3, ROW, faded ? 0x99D9515A : RED);
+      if (faded) rectangle(panel.x, y, WIDTH, ROW, 0x990E0E0F);
+      int available = hovered ? WIDTH - 49 : WIDTH - 24;
+      fit(module.name, panel.x + 12, y + 6, available, faded ? 0xFF707070 : on ? 0xFFFFFFFF : 0xFFB1B1B1, 1.5F);
+      if (module.listed != null && hovered) eye(panel.x + WIDTH - 36, y + 14, module.listed.getBoolean(), 0xFFEAEAEA);
+      if ((hovered || expanded.contains(module.name)) && (module.bind != null || !module.sections.isEmpty()))
+         label(expanded.contains(module.name) ? "⌄" : "›", panel.x + WIDTH - 18, y + 5, expanded.contains(module.name) ? VALUE : 0xFFDDDDDD, 1.6F);
+      int hitTop = Math.max(75, y), hitBottom = Math.min(bottom, y + ROW);
+      if (hitBottom > hitTop) hits.add(new Hit(panel.x, hitTop, WIDTH, hitBottom - hitTop, panel, module, "module"));
    }
 
-   private int drawSettings(Panel panel, Tab.Module module, int y, int mx, int my) {
+   private int drawSettings(Panel panel, Tab.Module module, int y, int mx, int my, int bottom) {
       List<Setting> settings = new ArrayList<>();
       for (Tab.Section section : module.sections) for (Setting setting : section.settings) if (setting.shown()) settings.add(setting);
       if (module.bind != null) settings.add(module.bind);
       for (Setting setting : settings) {
          int h = setting instanceof Setting.Slider ? 34 : 24;
-         if (y + h > 75 && y < screenH) {
+         if (y + h > 75 && y < bottom) {
             drawSetting(panel, setting, y, h);
-            hits.add(new Hit(panel.x, Math.max(75, y), WIDTH, Math.min(screenH, y + h) - Math.max(75, y), panel, setting, "setting"));
+            int hitTop = Math.max(75, y), hitBottom = Math.min(bottom, y + h);
+            if (hitBottom > hitTop) hits.add(new Hit(panel.x, hitTop, WIDTH, hitBottom - hitTop, panel, setting, "setting"));
          }
          y += h;
       }
@@ -318,8 +362,9 @@ final class DropdownGui extends C_85740840 {
          hits.add(new Hit(panel.x, y, WIDTH, ROW, panel, null, "name"));
          y += ROW;
       }
-      label("click: load · shift+click: save", panel.x + 6, y + 5, 0xFF9A9A9A, 1.0F);
-      label("right-click: delete", panel.x + 6, y + 17, 0xFF9A9A9A, 1.0F);
+      rectangle(panel.x, y, WIDTH, 36, 0xD01D1F22);
+      label("Click load · Shift-click save", panel.x + 8, y + 4, 0xFFDADADA, 1.1F);
+      label("Right-click delete", panel.x + 8, y + 18, 0xFFDADADA, 1.1F);
    }
 
    private static boolean inside(int mx, int my, int x, int y, int w, int h) { return mx >= x && mx < x + w && my >= y && my < y + h; }
@@ -357,7 +402,7 @@ final class DropdownGui extends C_85740840 {
       }
       if (hit.kind.equals("module")) {
          Tab.Module module = (Tab.Module)hit.target;
-         if (button == 1 || mx >= hit.x + WIDTH - 28) { if (!expanded.remove(module.name)) expanded.add(module.name); return; }
+         if (button == 1 || mx >= hit.x + WIDTH - 25) { if (module.bind != null || !module.sections.isEmpty()) { if (!expanded.remove(module.name)) expanded.add(module.name); } return; }
          if (module.listed != null && mx >= hit.x + WIDTH - 48) { module.listed.set(!module.listed.getBoolean()); ClickGui.markDirty(); return; }
          if (module.getter != null && module.setter != null) { module.setter.set(!module.getter.get()); ClickGui.markDirty(); ClickGui.persist(); }
          return;
@@ -393,7 +438,7 @@ final class DropdownGui extends C_85740840 {
       int wheel = Mouse.getEventDWheel();
       if (wheel == 0) return;
       int mx = x(Mouse.getEventX() * this.f_05230747 / this.f_78495264.f_31800787), my = x(this.f_07021018 - Mouse.getEventY() * this.f_07021018 / this.f_78495264.f_74192110 - 1);
-      for (Panel panel : panels) if (inside(mx, my, panel.x, 46, WIDTH, screenH - 46)) {
+      for (Panel panel : panels) if (inside(mx, my, panel.x, 46, WIDTH, Math.min(screenH - 28, 46 + HEADER + MAX_BODY) - 46)) {
          if (panel.title.equals("Configuration")) {
             if (showingBinds) bindScroll = Math.max(0, Math.min(panel.maxScroll, bindScroll + (wheel > 0 ? -58 : 58)));
             return;
@@ -416,12 +461,13 @@ final class DropdownGui extends C_85740840 {
          else if (!Character.isISOControl(typed) && newName.length() < 32) newName += typed;
          return;
       }
-      if (key == Keyboard.KEY_ESCAPE && searchFocus) { search = ""; searchFocus = false; return; }
+      if (key == Keyboard.KEY_ESCAPE && searchFocus) { search = ""; searchFocus = false; scroll.clear(); return; }
       if (searchFocus || !Character.isISOControl(typed) && !Keyboard.isKeyDown(Keyboard.KEY_LCONTROL) && !Keyboard.isKeyDown(Keyboard.KEY_RCONTROL)) {
          searchFocus = true;
          if (key == Keyboard.KEY_BACK && !search.isEmpty()) search = search.substring(0, search.length() - 1);
          else if (key == Keyboard.KEY_ESCAPE) { search = ""; searchFocus = false; }
          else if (!Character.isISOControl(typed) && search.length() < 40) search += typed;
+         scrollToMatches();
          return;
       }
       super.m_29116903(typed, key);

@@ -1,8 +1,8 @@
 package com.snowy.inject;
 
-import java.awt.GraphicsEnvironment;
 import java.io.File;
 import java.security.SecureRandom;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,26 +10,39 @@ import java.util.function.Consumer;
 
 public final class SnowyLoader {
    public static void main(String[] args) {
-      String injshot = System.getProperty("snowy.injshot");
-      if (injshot != null) {
-         try {
-            LoaderWindow.shot(new File(injshot));
-         } catch (Exception e) {
-            e.printStackTrace();
+      System.out.println("Rice Injector  |  Minecraft 1.8.9");
+      System.out.println("--------------------------------");
+      try {
+         Map<String, String> options = parse(args);
+         Consumer<String> output = line -> System.out.println(line);
+         if (options.containsKey("--help") || options.containsKey("--list")) {
+            run(args, output);
+            return;
          }
-      } else if (args.length == 0 && !GraphicsEnvironment.isHeadless()) {
-         LoaderWindow.open();
-      } else {
-         try {
-            run(args, new Consumer<String>() {
-               public void accept(String line) {
-                  System.out.println(line);
-               }
-            });
-         } catch (Exception e) {
-            System.err.println("Rice: " + e.getClass().getSimpleName() + ": " + e.getMessage());
-            System.exit(1);
+         String nonce = options.containsKey("--nonce") ? options.get("--nonce") : newNonce();
+         String[] effective = args;
+         if (!options.containsKey("--nonce")) {
+            effective = Arrays.copyOf(args, args.length + 2);
+            effective[args.length] = "--nonce";
+            effective[args.length + 1] = nonce;
          }
+         InjectWatch watch = new InjectWatch(nonce);
+         run(effective, output);
+         final int[] lastPercent = {-1};
+         final String[] lastStep = {""};
+         String result = watch.follow((fraction, step) -> {
+            int percent = Math.round(fraction * 100);
+            if (!step.equals(lastStep[0]) || percent >= lastPercent[0] + 10) {
+               System.out.println(String.format("[%3d%%] %s", percent, step));
+               lastPercent[0] = percent;
+               lastStep[0] = step;
+            }
+         });
+         if (result == null) throw new IllegalStateException("No confirmation from the game. Check that Minecraft reached its title screen.");
+         System.out.println("Rice is ready. Open it with your saved bind or /rice.");
+      } catch (Exception e) {
+         System.err.println("Rice could not connect: " + e.getMessage());
+         System.exit(1);
       }
    }
 
@@ -74,9 +87,7 @@ public final class SnowyLoader {
             throw new IllegalArgumentException("PID must be a positive integer");
          }
 
-         log.accept("Rice development build: activation is disabled");
          File agent = resolveSelfJar();
-         log.accept("Agent jar: " + agent);
          String nonce = options.containsKey("--nonce") ? options.get("--nonce") : newNonce();
          if (!nonce.matches("[0-9a-f]{32}")) {
             throw new IllegalArgumentException("--nonce must be 32 lowercase hex digits");

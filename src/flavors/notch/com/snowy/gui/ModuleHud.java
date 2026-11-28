@@ -726,7 +726,7 @@ public final class ModuleHud {
    @SubscribeEvent
    public void onRender(RenderGameOverlayEvent.Post var1) {
       ave var2 = ave.A();
-      if (var1.type == RenderGameOverlayEvent.ElementType.ALL && var2.h != null && !var2.t.aC && !(var2.m instanceof HudEditor)) {
+      if (var1.type == RenderGameOverlayEvent.ElementType.ALL && var2.h != null && !var2.t.aC && !(var2.m instanceof HudEditor) && !(var2.m instanceof DropdownGui)) {
          long var3 = System.nanoTime();
          float var5 = this.lastFrame == 0L ? 0.0F : Math.min(0.1F, (float)(var3 - this.lastFrame) / 1.0E9F);
          this.lastFrame = var3;

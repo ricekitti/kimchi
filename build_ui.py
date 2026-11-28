@@ -121,7 +121,7 @@ def patch_jar(variant: str, compiled: Path) -> None:
         with zipfile.ZipFile(temp) as check:
             if check.testzip() is not None:
                 raise RuntimeError(f"Corrupt rebuilt JAR: {temp}")
-            if b"Search..." not in check.read("com/snowy/gui/DropdownGui.class"):
+            if b"Search modules..." not in check.read("com/snowy/gui/DropdownGui.class"):
                 raise RuntimeError(f"Search UI missing in {temp}")
         os.replace(temp, target)
     finally:

@@ -738,7 +738,7 @@ public final class ModuleHud {
       if (var1.type == RenderGameOverlayEvent.ElementType.ALL
          && var2.field_71439_g != null
          && !var2.field_71474_y.field_74330_P
-         && !(var2.field_71462_r instanceof HudEditor)) {
+         && !(var2.field_71462_r instanceof HudEditor) && !(var2.field_71462_r instanceof DropdownGui)) {
          long var3 = System.nanoTime();
          float var5 = this.lastFrame == 0L ? 0.0F : Math.min(0.1F, (float)(var3 - this.lastFrame) / 1.0E9F);
          this.lastFrame = var3;

@@ -1,4 +1,4 @@
-"""Repackage the rebuilt Snowy JAR as the original 7-Zip self-extracting EXE."""
+"""Package the Rice command injector as a 7-Zip self-extracting EXE."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 try:
     import py7zr
@@ -18,13 +19,13 @@ ASSETS = ROOT / "assets" / "launcher"
 DIST = ROOT / "dist"
 SFX = ASSETS / "7z-sfx.bin"
 CONFIG = ASSETS / "config.txt"
-BOOTSTRAP = ASSETS / "snowy_inject.exe"
+COMMAND = ASSETS / "Rice.cmd"
 JAR = DIST / "snowy.jar"
-EXE = DIST / "Rice.exe"
+EXE = DIST / "Rice-cli.exe"
 EXPECTED = {
     SFX: "5bacfdac1fecc61131e210c904e080a32f36f3fe730ada57cf9daeab86acb14c",
-    CONFIG: "14ff38abe9fbbb37a9a70f9ab034bb2b15d8cb692a73ff9255c200860fb77bcb",
-    BOOTSTRAP: "9639fc7c66ba054dc35e0b5b243059826cc44467c28fa831c4b6dd82cf914b85",
+    CONFIG: "20a40fb56162ae12a3c5496d84b6a2fb04fd3dc2b20f7c0012cb774e9d26f60d",
+    COMMAND: "e872dd7df7e0a72f895478626f5c83c2dca60c85ce5936f508ec2631b8b20703",
 }
 
 
@@ -54,9 +55,9 @@ def main() -> None:
         archive = Path(temp) / "payload.7z"
         with py7zr.SevenZipFile(archive, "w", filters=[{"id": py7zr.FILTER_LZMA2, "preset": 7}]) as seven:
             seven.write(JAR, "snowy.jar")
-            seven.write(BOOTSTRAP, "snowy_inject.exe")
+            seven.write(COMMAND, "Rice.cmd")
         with py7zr.SevenZipFile(archive) as seven:
-            if set(seven.getnames()) != {"snowy.jar", "snowy_inject.exe"}:
+            if set(seven.getnames()) != {"snowy.jar", "Rice.cmd"}:
                 raise SystemExit("Unexpected files in the 7-Zip payload")
 
         staged = Path(temp) / output_exe.name
@@ -67,10 +68,17 @@ def main() -> None:
         with staged.open("rb") as source:
             if source.read(2) != b"MZ":
                 raise SystemExit("Rebuilt file has no PE header")
-        os.replace(staged, output_exe)
+        for attempt in range(8):
+            try:
+                os.replace(staged, output_exe)
+                break
+            except PermissionError:
+                if attempt == 7:
+                    raise
+                time.sleep(0.25 * (attempt + 1))
 
     print(f"Built {output_exe} ({output_exe.stat().st_size:,} bytes, SHA-256 {digest(output_exe)})")
-    print("The SFX module and small native launcher are preserved binary components; the Java payload is rebuilt.")
+    print("The SFX module opens the Rice command script, which runs the rebuilt Java payload.")
 
 
 if __name__ == "__main__":
