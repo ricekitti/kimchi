@@ -110,6 +110,9 @@ def patch_jar(variant: str, compiled: Path) -> None:
     target = FLAVORS / ("snowy-" + variant + ".jar")
     with zipfile.ZipFile(compiled) as jar:
         changed = {name: jar.read(name) for name in jar.namelist()}
+    font_root = ROOT / "src" / "assets" / "adjust" / "font"
+    for font_name in ("Tahoma.ttf", "TahomaBD.otf", "AdjustIcons.ttf"):
+        changed["assets/rice/font/" + font_name] = (font_root / font_name).read_bytes()
     temp = target.with_suffix(".ui-build.tmp")
     try:
         with zipfile.ZipFile(target) as original, zipfile.ZipFile(temp, "w") as output:
@@ -122,8 +125,11 @@ def patch_jar(variant: str, compiled: Path) -> None:
         with zipfile.ZipFile(temp) as check:
             if check.testzip() is not None:
                 raise RuntimeError(f"Corrupt rebuilt JAR: {temp}")
-            if b"Press ENTER to search..." not in check.read("com/snowy/gui/DropdownGui.class"):
+            if b" to search..." not in check.read("com/snowy/gui/DropdownGui.class"):
                 raise RuntimeError(f"Search UI missing in {temp}")
+            for font_name in ("Tahoma.ttf", "TahomaBD.otf", "AdjustIcons.ttf"):
+                if check.read("assets/rice/font/" + font_name) != (font_root / font_name).read_bytes():
+                    raise RuntimeError(f"Font asset mismatch in {temp}: {font_name}")
         for attempt in range(8):
             try:
                 os.replace(temp, target)

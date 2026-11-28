@@ -38,6 +38,7 @@ final class DropdownGui extends GuiScreen {
    };
    private static FontRenderer font;
    private static FontRenderer boldFont;
+   private static FontRenderer iconFont;
    private final List<Panel> panels = new ArrayList<>();
    private final List<Hit> hits = new ArrayList<>();
    private final Set<String> expanded = new HashSet<>();
@@ -63,13 +64,23 @@ final class DropdownGui extends GuiScreen {
    private float frameDelta;
    private long lastFrameNanos;
 
+   private static java.awt.Font adjustFont(String name, int style) {
+      try (java.io.InputStream stream = DropdownGui.class.getResourceAsStream("/assets/rice/font/" + name)) {
+         if (stream != null) return java.awt.Font.createFont(java.awt.Font.TRUETYPE_FONT, stream).deriveFont(style, 12.0F);
+      } catch (Exception ignored) { }
+      return new java.awt.Font("Tahoma", style, 12);
+   }
    private static FontRenderer font() {
-      if (font == null) font = new SmoothFont(SmoothFont.sized("Tahoma"));
+      if (font == null) font = new SmoothFont(SmoothFont.sized(adjustFont("Tahoma.ttf", java.awt.Font.PLAIN)));
       return font;
    }
    private static FontRenderer boldFont() {
-      if (boldFont == null) boldFont = new SmoothFont(SmoothFont.sized(new java.awt.Font("Tahoma", java.awt.Font.BOLD, 12)));
+      if (boldFont == null) boldFont = new SmoothFont(SmoothFont.sized(adjustFont("TahomaBD.otf", java.awt.Font.PLAIN)));
       return boldFont;
+   }
+   private static FontRenderer iconFont() {
+      if (iconFont == null) iconFont = new SmoothFont(adjustFont("AdjustIcons.ttf", java.awt.Font.PLAIN).deriveFont(48.0F));
+      return iconFont;
    }
 
    public void func_73866_w_() {
@@ -121,12 +132,12 @@ final class DropdownGui extends GuiScreen {
 
    private int x(int mouse) { return Math.round(mouse / this.scale); }
    private void eye(float cx, float cy, boolean open, int color) {
-      Draw.line(cx - 3, cy, cx, cy - 2, 0.7F, color);
-      Draw.line(cx, cy - 2, cx + 3, cy, 0.7F, color);
-      Draw.line(cx - 3, cy, cx, cy + 2, 0.7F, color);
-      Draw.line(cx, cy + 2, cx + 3, cy, 0.7F, color);
-      if (open) Draw.circle(cx, cy, 1.0F, color);
-      else Draw.line(cx - 3, cy + 2, cx + 3, cy - 2, 0.7F, color);
+      iconLabel(open ? "d" : "e", Math.round(cx - 4), Math.round(cy - 5), color, 0.82F);
+   }
+   private void iconLabel(String value, int x, int y, int color, float size) {
+      GlStateManager.func_179094_E(); GlStateManager.func_179109_b(x, y, 0); GlStateManager.func_179152_a(size, size, 1);
+      iconFont().func_175063_a(value, 0, 0, color);
+      GlStateManager.func_179121_F();
    }
    private void rectangle(int x, int y, int w, int h, int color) { func_73734_a(x, y, x + w, y + h, color); }
    private void label(String value, int x, int y, int color, float size) {
@@ -159,7 +170,7 @@ final class DropdownGui extends GuiScreen {
    public void func_73863_a(int mouseX, int mouseY, float partial) {
       float factor = new ScaledResolution(this.field_146297_k).func_78325_e();
       float pixelScale = Math.max(1.0F, Math.min(2.25F, this.field_146297_k.field_71443_c * 2.25F / 1861.0F))
-         * Snowy.instance.getGuiConfig().scalePercent() / 100.0F;
+         * Snowy.instance.getGuiConfig().scalePercent() / 80.0F;
       this.scale = Math.min(pixelScale / factor, (this.field_146294_l - 12.0F) / GROUP_WIDTH);
       this.screenW = Math.round(this.field_146294_l / this.scale);
       this.screenH = Math.round(this.field_146295_m / this.scale);
@@ -170,7 +181,7 @@ final class DropdownGui extends GuiScreen {
       int[] slots = {0, 3, 2, 4, 1, 5};
       for (int i = 0; i < this.panels.size(); i++) {
          Panel panel = this.panels.get(i);
-         if (!panel.moved) { panel.x = left + slots[i] * STEP; panel.y = Math.max(29, Math.min(84, screenH - HEADER - 4)); }
+         if (!panel.moved) { panel.x = left + slots[i] * STEP; panel.y = Math.max(29, Math.round(screenH / 4.5F)); }
          else { panel.x = Math.max(0, Math.min(screenW - WIDTH, panel.x)); panel.y = Math.max(26, Math.min(screenH - HEADER, panel.y)); }
       }
       int mx = x(mouseX), my = x(mouseY);
@@ -205,10 +216,15 @@ final class DropdownGui extends GuiScreen {
    private void drawSearch(int mx, int my) {
       int sx = (screenW - 158) / 2;
       rectangle(sx, 13, 158, 12, searchFocus ? 0xBB343C77 : 0x7740485C);
-      String value = search.isEmpty() ? "Press ENTER to search..." : search + (searchFocus && System.currentTimeMillis() / 500 % 2 == 0 ? "|" : "");
-      Draw.circle(sx + 5, 17, 1.5F, 0xFF9DA6C2);
-      rectangle(sx + 3, 19, 5, 3, 0xFF9DA6C2);
-      fit(value, sx + 10, 15, 146, search.isEmpty() ? 0xFFB5B5B5 : 0xFFF2F2F2, 0.75F);
+      iconLabel("k", sx + 1, 14, 0xFF9DA6C2, 0.82F);
+      if (search.isEmpty()) {
+         label("Press ", sx + 10, 15, 0xFFB5B5B5, 0.72F);
+         int enterX = sx + 10 + textWidth("Press ", 0.72F);
+         label("ENTER", enterX, 15, 0xFFF2F2F2, 0.72F);
+         label(" to search...", enterX + textWidth("ENTER", 0.72F), 15, 0xFFB5B5B5, 0.72F);
+      } else {
+         fit(search + (searchFocus && System.currentTimeMillis() / 500 % 2 == 0 ? "|" : ""), sx + 10, 15, 146, 0xFFF2F2F2, 0.72F);
+      }
       hits.add(new Hit(sx, 13, 158, 12, null, null, "search"));
    }
 
@@ -234,8 +250,11 @@ final class DropdownGui extends GuiScreen {
    private int settingsHeight(Tab.Module module) {
       if (!expanded.contains(module.name)) return 0;
       int height = 1;
-      for (Tab.Section section : module.sections) for (Setting setting : section.settings)
-         if (setting.shown()) height += setting instanceof Setting.Slider ? 14 : 9;
+      for (Tab.Section section : module.sections) {
+         if (section.title != null) height += 9;
+         if (section.open) for (Setting setting : section.settings)
+            if (setting.shown()) height += setting instanceof Setting.Slider ? 14 : 9;
+      }
       if (module.bind != null) height += 9;
       return height;
    }
@@ -252,16 +271,16 @@ final class DropdownGui extends GuiScreen {
    private void drawPanel(Panel panel, int mx, int my) {
       int x = panel.x, top = panel.y;
       Draw.roundHorizontal(x, top, WIDTH, HEADER, 0, 0xFF2026DD, 0xFF181DA1);
-      rectangle(x, top, WIDTH, 1, 0x554E5FFF);
+      rectangle(x, top, WIDTH, 1, 0x64232323);
       int glow = Math.round(24.0F * ease("header|" + panel.title, inside(mx, my, x, top, WIDTH, HEADER), 9.0F));
       if (glow > 0) rectangle(x, top, WIDTH, HEADER, (glow << 24) | 0xFFFFFF);
       String title = panel.title;
       if (title.equals("Configuration")) {
          fit(title, x + 2, top + 1, WIDTH - 19, 0xFFFFFFFF, 0.70F);
-         eye(x + WIDTH - 12, top + 5, configurationTools, 0xFFE0E3FF);
+         iconLabel("f", x + WIDTH - 17, top + 1, 0xFFE0E3FF, 0.72F);
          label("+", x + WIDTH - 7, top, 0xFFFFFFFF, 0.9F);
       } else {
-         float size = 0.9F;
+         float size = 0.72F;
          boldLabel(title, x + Math.max(1, (WIDTH - textWidth(title, size)) / 2), top + 1, 0xFFFFFFFF, size);
       }
       hits.add(new Hit(x, top, WIDTH, HEADER, panel, null, "header"));
@@ -297,26 +316,41 @@ final class DropdownGui extends GuiScreen {
       rectangle(panel.x, y, WIDTH, ROW, 0xAA131313);
       int hoverAlpha = Math.round(69.0F * ease("module|" + panel.title + "|" + module.name, hovered, 14.0F));
       if (hoverAlpha > 0) rectangle(panel.x, y, WIDTH, ROW, (hoverAlpha << 24) | 0x353535);
-      if (on) rectangle(panel.x, y, 1, ROW, RED);
-      boolean hasSettings = module.bind != null || !module.sections.isEmpty();
+      boolean hasSettings = !module.sections.isEmpty();
       int available = WIDTH - (hasSettings ? 11 : 5) - (module.listed != null && hovered ? 7 : 0);
-      fit(module.name, panel.x + 2, y + 2, available, on ? 0xFFF7F7F7 : 0xFFBEBEBE, 0.82F);
+      fit(module.name, panel.x + 2, y + 2, available, on ? 0xF8FFFFFF : 0xC8BEBEBE, 0.72F);
       if (module.listed != null && hovered) eye(panel.x + WIDTH - 12, y + 5, module.listed.getBoolean(), 0xFFDADADA);
       if (hasSettings) label(expanded.contains(module.name) ? "−" : "+", panel.x + WIDTH - 6, y + 1, hovered ? 0xFFF8F8F8 : 0xFF9A9A9A, 0.84F);
       rowHit(panel, y, ROW, module, "module");
    }
 
    private int drawSettings(Panel panel, Tab.Module module, int y, int mx, int my) {
-      List<Setting> settings = new ArrayList<>();
-      for (Tab.Section section : module.sections) for (Setting setting : section.settings) if (setting.shown()) settings.add(setting);
-      if (module.bind != null) settings.add(module.bind);
-      for (Setting setting : settings) {
-         int height = setting instanceof Setting.Slider ? 14 : 9;
-         if (visibleRow(panel, y, height)) {
-            drawSetting(panel, setting, y, height);
-            rowHit(panel, y, height, setting, "setting");
+      for (Tab.Section section : module.sections) {
+         if (section.title != null) {
+            if (visibleRow(panel, y, 9)) {
+               rectangle(panel.x, y, WIDTH, 9, 0xAA101010);
+               fit(section.title, panel.x + 5, y + 1, WIDTH - 16, 0xFFD0D0D0, 0.62F);
+               label(section.open ? "−" : "+", panel.x + WIDTH - 6, y, 0xFF999999, 0.72F);
+               rowHit(panel, y, 9, section, "section");
+            }
+            y += 9;
          }
-         y += height;
+         if (section.open) for (Setting setting : section.settings) {
+            if (!setting.shown()) continue;
+            int height = setting instanceof Setting.Slider ? 14 : 9;
+            if (visibleRow(panel, y, height)) {
+               drawSetting(panel, setting, y, height);
+               rowHit(panel, y, height, setting, "setting");
+            }
+            y += height;
+         }
+      }
+      if (module.bind != null) {
+         if (visibleRow(panel, y, 9)) {
+            drawSetting(panel, module.bind, y, 9);
+            rowHit(panel, y, 9, module.bind, "setting");
+         }
+         y += 9;
       }
       return y + 1;
    }
@@ -383,7 +417,7 @@ final class DropdownGui extends GuiScreen {
             if (visibleRow(panel, y, ROW)) {
                boolean active = name.equalsIgnoreCase(activeProfile);
                rectangle(panel.x, y, WIDTH, ROW, 0xAA131313);
-               fit(name, panel.x + 2, y + 2, WIDTH - 4, active ? 0xFFF7F7F7 : 0xFFBEBEBE, 0.82F);
+               fit(name, panel.x + 2, y + 2, WIDTH - 4, active ? 0xF8FFFFFF : 0xC8BEBEBE, 0.72F);
                rowHit(panel, y, ROW, name, "profile");
             }
             y += ROW;
@@ -436,8 +470,7 @@ final class DropdownGui extends GuiScreen {
             if (visibleRow(panel, y, ROW)) {
                boolean active = name.equalsIgnoreCase(activeProfile);
                rectangle(panel.x, y, WIDTH, ROW, active ? 0xCC2D2023 : 0xAA131313);
-               if (active) rectangle(panel.x, y, 1, ROW, RED);
-               fit(name, panel.x + 2, y + 2, WIDTH - 4, active ? 0xFFFFFFFF : 0xFFCECECE, 0.82F);
+               fit(name, panel.x + 2, y + 2, WIDTH - 4, active ? 0xF8FFFFFF : 0xC8BEBEBE, 0.72F);
                rowHit(panel, y, ROW, name, "profile");
             }
             y += ROW;
@@ -496,6 +529,12 @@ final class DropdownGui extends GuiScreen {
          else message = Snowy.instance.getProfiles().load(name);
          if (message == null) message = "";
          activeProfile = name;
+         ClickGui.persist();
+         return;
+      }
+      if (hit.kind.equals("section")) {
+         Tab.Section section = (Tab.Section)hit.target;
+         section.open = !section.open;
          ClickGui.persist();
          return;
       }
