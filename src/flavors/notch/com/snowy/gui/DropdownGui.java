@@ -130,7 +130,7 @@ final class DropdownGui extends axu {
 
    private int x(int mouse) { return Math.round(mouse / this.scale); }
    private void eye(float cx, float cy, boolean open, int color) {
-      iconLabel(open ? "d" : "e", Math.round(cx - 4), Math.round(cy - 5), color, 0.82F);
+      iconLabel(open ? "d" : "e", Math.round(cx - 4), Math.round(cy - 5), color, 0.68F);
    }
    private void iconLabel(String value, int x, int y, int color, float size) {
       bfl.E(); bfl.b(x, y, 0); bfl.a(size, size, 1);
@@ -151,6 +151,7 @@ final class DropdownGui extends axu {
       bfl.F();
    }
    private int textWidth(String value, float size) { return Math.round(font().a(value) * size); }
+   private int boldWidth(String value, float size) { return Math.round(boldFont().a(value) * size); }
    private void fit(String value, int x, int y, int available, int color, float size) {
       if (available <= 0) return;
       if (textWidth(value, size) > available) {
@@ -175,7 +176,7 @@ final class DropdownGui extends axu {
       long now = System.nanoTime();
       frameDelta = lastFrameNanos == 0 ? 0.016F : Math.min(0.05F, (now - lastFrameNanos) / 1.0E9F);
       lastFrameNanos = now;
-      int left = Math.max(6, (this.screenW - GROUP_WIDTH) / 2);
+      int left = Math.max(6, Math.min((this.screenW - GROUP_WIDTH) / 2, Math.round(this.screenW * 0.158F)));
       int[] slots = {0, 3, 2, 4, 1, 5};
       for (int i = 0; i < this.panels.size(); i++) {
          Panel panel = this.panels.get(i);
@@ -212,18 +213,19 @@ final class DropdownGui extends axu {
    }
 
    private void drawSearch(int mx, int my) {
-      int sx = (screenW - 158) / 2;
-      rectangle(sx, 13, 158, 12, searchFocus ? 0xBB343C77 : 0x7740485C);
-      iconLabel("k", sx + 1, 14, 0xFF9DA6C2, 0.82F);
+      int sx = (screenW - 170) / 2 + 3;
+      rectangle(sx, 13, 170, 10, searchFocus ? 0xBB343C77 : 0x7740485C);
+      rectangle(sx, 13, 10, 10, 0x77404A65);
+      iconLabel("k", sx + 1, 14, 0xFF9DA6C2, 0.68F);
       if (search.isEmpty()) {
          label("Press ", sx + 13, 15, 0xFFB5B5B5, 0.72F);
          int enterX = sx + 13 + textWidth("Press ", 0.72F);
          label("ENTER", enterX, 15, 0xFFF2F2F2, 0.72F);
          label(" to search...", enterX + textWidth("ENTER", 0.72F), 15, 0xFFB5B5B5, 0.72F);
       } else {
-         fit(search + (searchFocus && System.currentTimeMillis() / 500 % 2 == 0 ? "|" : ""), sx + 13, 15, 143, 0xFFF2F2F2, 0.72F);
+         fit(search + (searchFocus && System.currentTimeMillis() / 500 % 2 == 0 ? "|" : ""), sx + 13, 15, 155, 0xFFF2F2F2, 0.72F);
       }
-      hits.add(new Hit(sx, 13, 158, 12, null, null, "search"));
+      hits.add(new Hit(sx, 13, 170, 10, null, null, "search"));
    }
 
    private void drawTooltip(int mx, int my) {
@@ -268,18 +270,18 @@ final class DropdownGui extends axu {
 
    private void drawPanel(Panel panel, int mx, int my) {
       int x = panel.x, top = panel.y;
-      Draw.roundHorizontal(x, top, WIDTH, HEADER, 0, 0xFF82C9DC, 0xFF3E58BA);
+      Draw.roundHorizontal(x, top, WIDTH, HEADER, 0, 0xFF2026DD, 0xFF181DA1);
       rectangle(x, top, WIDTH, 1, 0x64232323);
       int glow = Math.round(24.0F * ease("header|" + panel.title, inside(mx, my, x, top, WIDTH, HEADER), 9.0F));
       if (glow > 0) rectangle(x, top, WIDTH, HEADER, (glow << 24) | 0xFFFFFF);
       String title = panel.title;
       if (title.equals("Configuration")) {
-         fit(title, x + 2, top + 1, WIDTH - 19, 0xFFFFFFFF, 0.70F);
+         boldLabel(title, x + 2, top + 1, 0xFFFFFFFF, 0.70F);
          iconLabel("f", x + WIDTH - 17, top + 1, 0xFFE0E3FF, 0.72F);
          label("+", x + WIDTH - 7, top, 0xFFFFFFFF, 0.9F);
       } else {
          float size = 0.72F;
-         boldLabel(title, x + Math.max(1, (WIDTH - textWidth(title, size)) / 2), top + 1, 0xFFFFFFFF, size);
+         boldLabel(title, x + Math.max(1, (WIDTH - boldWidth(title, size)) / 2), top + 1, 0xFFFFFFFF, size);
       }
       hits.add(new Hit(x, top, WIDTH, HEADER, panel, null, "header"));
       if (title.equals("Configuration")) hits.add(new Hit(x + WIDTH - 17, top, 9, HEADER, panel, null, "tools"));

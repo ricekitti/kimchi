@@ -11,7 +11,7 @@ Rice is our customized development build based on components extracted from `Sno
 - `build_ui.py`: recompiles the updated dropdown, `/rice` command, development `Licensing.java`, and disabled license `Presence.java` for all four mappings, patches their bundled JARs, then runs `build.py`. It uses a local Minecraft 1.8.9 client, MCP/SRG development JARs, and Minecraft libraries. It downloads pinned ASM and official Ornithe Calamus mapping tools, with SHA-256 checks.
 - `rebrand.py` and `branding-map.json`: apply the Rice display text and `/rice` command to the recovered variant bytecode. `build_ui.py` runs this step automatically.
 - `src/native/rice_launcher.c`: native Windows console launcher. It carries the JAR as raw bytes in the EXE, verifies its SHA-256 hash, caches it locally, and starts Java.
-- `build_exe.py`: compiles the native launcher with MinGW-w64 GCC and builds `dist/Rice-spacing.exe` without 7-Zip.
+- `build_exe.py`: compiles the native launcher with MinGW-w64 GCC and builds `dist/Rice-search.exe` without 7-Zip.
 
 ## Build and smoke check
 
@@ -19,7 +19,7 @@ Rice is our customized development build based on components extracted from `Sno
 python build.py
 java -jar dist/snowy.jar --help
 python build_exe.py
-dist/Rice-spacing.exe --help
+dist/Rice-search.exe --help
 ```
 
 After changing the dropdown UI or development licensing code, run `python build_ui.py`. Pass `--game-jar`, `--mcp-jar`, `--srg-jar`, or `--libraries` if those dependencies are elsewhere. The script searches the local essential-loom cache for MCP and SRG JARs by default.
