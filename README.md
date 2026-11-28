@@ -1,6 +1,6 @@
 # Rice development build
 
-Recovered from `Snowy (2).exe` (SHA-256 `cae6c3761d0e1f17d9157d5ca5290f9aebc74e7e5b23faa0d6950fafd667f47c`). REA classified the supplied file as a native PE without .NET metadata. Its overlay is a 7-Zip self-extracting archive containing `snowy.jar` and `snowy_inject.exe`. The Java manifest identifies `com.snowy.inject.SnowyLoader` as the main class and version `1.13.56`.
+Kimchi is our customized development build based on components extracted from `Snowy (2).exe` (SHA-256 `cae6c3761d0e1f17d9157d5ca5290f9aebc74e7e5b23faa0d6950fafd667f47c`). Our Kimchi branding and dropdown UI changes are layered onto those components. REA classified the supplied file as a native PE without .NET metadata. Its overlay is a 7-Zip self-extracting archive containing `snowy.jar` and `snowy_inject.exe`. The Java manifest identifies `com.snowy.inject.SnowyLoader` as the main class and version `1.13.56`.
 
 ## Contents
 
