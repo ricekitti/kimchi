@@ -112,14 +112,16 @@ final class DropdownGui extends C_85740840 {
    private static void loadLayout() {
       if (!layoutLoaded) {
          layoutLoaded = true;
+         String saved = config().dropdownLayoutProp().getString();
+         if (!saved.startsWith("KIMCHI_LAYOUT_V2|")) return;
 
-         for (String var3 : config().dropdownLayoutProp().getString().split(S.d("f7U=", -1459723946))) {
+         for (String var3 : saved.substring("KIMCHI_LAYOUT_V2|".length()).split(S.d("f7U=", -1459723946))) {
             String[] var4 = var3.split(S.d("KVc=", -251599258));
             if (var4.length == 4 && !var4[0].isEmpty() && !order.contains(var4[0])) {
                try {
                   int var5 = Integer.parseInt(var4[1]);
                   int var6 = Integer.parseInt(var4[2]);
-                  if (var5 >= 0 && var6 >= 0) {
+                  if (var5 != Integer.MIN_VALUE && var6 != Integer.MIN_VALUE) {
                      colX.put(var4[0], var5);
                      colY.put(var4[0], var6);
                   }
@@ -145,15 +147,16 @@ final class DropdownGui extends C_85740840 {
          var0.append(var0.length() == 0 ? "" : S.d("bX4=", 1014573703))
             .append(var2)
             .append(',')
-            .append(var3 == null ? -1 : var3)
+            .append(var3 == null ? Integer.MIN_VALUE : var3)
             .append(',')
-            .append(var4 == null ? -1 : var4)
+            .append(var4 == null ? Integer.MIN_VALUE : var4)
             .append(',')
             .append(collapsed.contains(var2) ? 1 : 0);
       }
 
-      if (!var0.toString().equals(config().dropdownLayoutProp().getString())) {
-         config().dropdownLayoutProp().set(var0.toString());
+      String saved = "KIMCHI_LAYOUT_V2|" + var0;
+      if (!saved.equals(config().dropdownLayoutProp().getString())) {
+         config().dropdownLayoutProp().set(saved);
          ClickGui.markDirty();
       }
    }
@@ -202,7 +205,7 @@ final class DropdownGui extends C_85740840 {
    private void layout() {
       List var1 = tabs();
       float var2 = var1.size() * 134 - 6 + 16;
-      this.uiScale = Math.max(0.4F, Math.min(1.6F, this.f_05230747 * 0.65F / var2 * config().scalePercent() / 100.0F));
+      this.uiScale = Math.max(0.4F, Math.min(1.6F, Math.min(this.f_05230747 * 0.52F / var2 * config().scalePercent() / 100.0F, this.f_05230747 * 0.88F / var2)));
       this.uiW = Math.round(this.f_05230747 / this.uiScale);
       this.uiH = Math.round(this.f_07021018 / this.uiScale);
    }
@@ -237,18 +240,25 @@ final class DropdownGui extends C_85740840 {
       return var1 == null ? 0.0F : var1;
    }
 
-   private int columnX(String var1, int var2) {
-      Integer var3 = colX.get(var1);
+   private int baseColumnX(int index) {
       int total = tabs().size() * 134 - 6;
-      int start = Math.max(8, Math.min(Math.round(this.uiW * 0.16F), this.uiW - total - 8));
-      int var4 = var3 != null ? var3 : start + var2 * 134;
-      return Math.max(0, Math.min(Math.max(0, this.uiW - 128), var4));
+      return Math.max(8, Math.min(Math.round(this.uiW * 0.16F), this.uiW - total - 8)) + index * 134;
    }
 
-   private int columnY(String var1) {
-      Integer var2 = colY.get(var1);
-      int var3 = var2 != null ? var2 : Math.round(this.uiH * 0.22F);
-      return Math.max(0, Math.min(Math.max(0, this.uiH - 16 - 4), var3));
+   private int baseColumnY() {
+      return Math.max(this.searchY() + 26, Math.round(this.uiH * 0.22F));
+   }
+
+   private int columnX(String title, int index) {
+      Integer offset = colX.get(title);
+      int x = this.baseColumnX(index) + (offset == null ? 0 : offset);
+      return Math.max(8, Math.min(Math.max(8, this.uiW - 128 - 8), x));
+   }
+
+   private int columnY(String title) {
+      Integer offset = colY.get(title);
+      int y = this.baseColumnY() + (offset == null ? 0 : offset);
+      return Math.max(this.searchY() + 26, Math.min(Math.max(this.searchY() + 26, this.uiH - 20), y));
    }
 
    public void m_93956703(int var1, int var2, float var3) {
@@ -948,8 +958,15 @@ final class DropdownGui extends C_85740840 {
       if (this.draggingCol != null) {
          int var6 = this.ui(var1) - this.dragGrabX;
          int var7 = this.ui(var2) - this.dragGrabY;
-         colX.put(this.draggingCol, Math.max(0, Math.min(this.uiW - 128, var6)));
-         colY.put(this.draggingCol, Math.max(0, Math.min(this.uiH - 16 - 4, var7)));
+         int index = 0;
+         for (Tab tab : tabs()) {
+            if (tab.title.equals(this.draggingCol)) break;
+            index++;
+         }
+         int x = Math.max(8, Math.min(this.uiW - 128 - 8, var6));
+         int y = Math.max(this.searchY() + 26, Math.min(this.uiH - 20, var7));
+         colX.put(this.draggingCol, x - this.baseColumnX(index));
+         colY.put(this.draggingCol, y - this.baseColumnY());
       } else if (this.active != null) {
          this.active.dragModern(0, SETTING_W, Math.round((this.ui(var1) - this.activeX) / 0.7F));
       }

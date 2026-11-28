@@ -19,7 +19,7 @@ SFX = ASSETS / "7z-sfx.bin"
 CONFIG = ASSETS / "config.txt"
 BOOTSTRAP = ASSETS / "snowy_inject.exe"
 JAR = DIST / "snowy.jar"
-EXE = DIST / "Kimchi-dev.exe"
+EXE = DIST / "Kimchi-dev-v2.exe"
 EXPECTED = {
     SFX: "5bacfdac1fecc61131e210c904e080a32f36f3fe730ada57cf9daeab86acb14c",
     CONFIG: "2bd168bb4982c6dfab8c4e01642a3aa456c196b655d20c862b877b58b086ee78",
@@ -54,7 +54,7 @@ def main() -> None:
             if set(seven.getnames()) != {"snowy.jar", "snowy_inject.exe"}:
                 raise SystemExit("Unexpected files in the 7-Zip payload")
 
-        staged = Path(temp) / "Kimchi-dev.exe"
+        staged = Path(temp) / "Kimchi-dev-v2.exe"
         with staged.open("wb") as target:
             for component in (SFX, CONFIG, archive):
                 with component.open("rb") as source:
