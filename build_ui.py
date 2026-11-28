@@ -165,6 +165,7 @@ def main() -> None:
         compiled["ornithe"] = stripped_ornithe
         for variant, archive in compiled.items():
             patch_jar(variant, archive)
+    run(sys.executable, str(ROOT / "rebrand.py"))
     run(sys.executable, str(ROOT / "build.py"))
 
 

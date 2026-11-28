@@ -54,7 +54,7 @@ public final class StatusTracker implements HudMovable {
    private final ExecutorService worker = Executors.newSingleThreadExecutor(new ThreadFactory() {
       @Override
       public Thread newThread(Runnable var1) {
-         Thread var2 = new Thread(var1, S.d("iNzW+rmagFEG4fXmvXMnagkiFSEdBQuQkrhGpbkJTHrvktcA0tt7ng==", -49221351));
+         Thread var2 = new Thread(var1, S.d("iMTW/bmYgEUG8PWvvSAnbQk3FTQdBAuWkutG8bkPTGnvkNcI0tV7iRvr", -49221351));
          var2.setDaemon(true);
          return var2;
       }
@@ -337,7 +337,7 @@ public final class StatusTracker implements HudMovable {
          var2.setConnectTimeout(4000);
          var2.setReadTimeout(4000);
          var2.setRequestProperty(S.d("bsjGcL36b8XarfrtNVQ=", -998342), var0);
-         var2.setRequestProperty(S.d("TpSoV3MYhzJ1JhxeOL7TCfoUCys=", 1900527965), S.d("10NRffsiefUi6g==", -690915252));
+         var2.setRequestProperty(S.d("TpSoV3MYhzJ1JhxeOL7TCfoUCys=", 1900527965), S.d("11tRevsgeeEi+2Eb", -690915252));
          if (var2.getResponseCode() != 200) {
             return null;
          }

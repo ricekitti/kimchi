@@ -6,11 +6,11 @@ import net.minecraft.unmapped.C_23078083;
 
 public final class CommandSnowy extends C_04091279 {
    public String m_72533879() {
-      return S.d("bV1HGs2o51SaOQ==", 1786615941);
+      return S.d("bUVHHc2q50CaKHJS", 1786615941);
    }
 
    public String m_81771772(C_23078083 var1) {
-      return S.d("U8tBrVIdl8G7QQ1f", 603958752);
+      return S.d("U8tBtVIal8O7VQ1OICo=", 603958752);
    }
 
    public int m_09735553() {

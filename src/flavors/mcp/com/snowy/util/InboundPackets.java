@@ -21,7 +21,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public final class InboundPackets {
-   private static final Logger LOGGER = LogManager.getLogger(S.d("SpkC0mbYwjurPQ==", 1181914924));
+   private static final Logger LOGGER = LogManager.getLogger(S.d("SoEC1Wbawi+rLFPH", 1181914924));
    private static final List<InboundPackets.Hold> HOLDS = new CopyOnWriteArrayList<>();
    private static final List<InboundPackets.Watcher> WATCHERS = new CopyOnWriteArrayList<>();
    private static final List<InboundPackets.Filter> FILTERS = new CopyOnWriteArrayList<>();

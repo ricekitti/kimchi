@@ -103,9 +103,9 @@ import org.apache.logging.log4j.LogManager;
 
 public final class Snowy {
    public static final EventBus EVENTS = new EventBus();
-   public static final String MOD_ID = S.d("IsocGKdTs+1Ahg==", 1160153459);
+   public static final String MOD_ID = S.d("ItIcH6dRs/lAl7LL", 1160153459);
    private static final String OLD_NAME = S.d("HCP6FWKXfLmWrvjn64g=", -1167284853);
-   public static final String NAME = S.d("q1CfH6/Sn27OVQ==", -2123151684);
+   public static final String NAME = S.d("q0ifGK/Qn3rORIfv", -2123151684);
    public static final String VERSION = S.d("PkPgMdkztZV6y4mTyIY=", 1596320489);
    public static Snowy instance;
    private Configuration configuration;
@@ -211,7 +211,7 @@ public final class Snowy {
 
          System.out
             .println(
-               S.d("TL8syTEbv5/XvCcV+oKdOPaSonakbte6jc96A7z/eBdCbdHQitHWRApw", 241051507)
+               S.d("TL8s0TEcv53XqCcE+radRfbRonSkfde6jdR6D7z+eFNCItHJisLWUwoiF08=", 241051507)
                   + var5.size()
                   + S.d("56KkpOT/uvCGAWfXzIggCVs6P1MqgqjZ", 801347613)
                   + var3
@@ -219,7 +219,7 @@ public final class Snowy {
       } catch (Exception var19) {
          System.out
             .println(
-               S.d("MsbemUqvJgCkTN69efc6F+k+c+INjeS4gqGT4yiL9W6zY67sQJj017gOjzYNhuxv7GTvtSnBfoFCL0dLWQ+wUXNDvzzvOieriF2VLVxw2K90V1A7ss9OEg==", -315508060)
+               S.d("MsbegUqoJgKkWN6secM6aul9c+4Nl+ShgqmTpyjF9W+zeK64QNv01bgdjzYNjew27DDvqSnMfsRCYEdIWQewFXMFvzPvPyeiiEuVflw/2LZ0RFAssodOCBeA", -315508060)
                   + var19
             );
       }
@@ -235,7 +235,7 @@ public final class Snowy {
    public void preInit(File var1) {
       StartProgress.step(24, S.d("ilRrSpyHv4G5woss9lepiXgrPSHXtlp3ConlPNzCpA6AYsJk1SLOxceM", 1937202835));
       Licensing.enforce(ave.A().v);
-      LogManager.getLogger(S.d("w1Xcgj1ZFtrP7g==", 541040109)).info(S.d("q4SjFfcyFQr3c7APJGVpthZGUGsNZg==", 1043544079), new Object[]{Licensing.status()});
+      LogManager.getLogger(S.d("w03chT1bFs7P/1Fa", 541040109)).info(S.d("q4SjFfcyFQr3c7APJGVpthZGUGsNZg==", 1043544079), new Object[]{Licensing.status()});
       File var2 = var1.getParentFile() != null ? var1.getParentFile() : ave.A().v;
       carryOver(var1, var2);
       StartProgress.step(27, S.d("WNZidK1/0qmmuT/axmE1upxEEirJzCk6Bhoxkguf9fNmkLgR8slTqKfR", 387845790));
@@ -333,7 +333,7 @@ public final class Snowy {
             } catch (Throwable var2x) {
             }
          }
-      }, S.d("8pi+KVpiKOYGJryYdQ4gNeCxeRRU0PFci0Cejsmxm/bCwA==", -722942106)));
+      }, S.d("8oC+LlpgKPIGN7zcdUAgOeCweRxU3/FSiwqe0Mmjm+HC0/9P", -722942106)));
       this.antiPearlHandler = new Recovered_13(this.antiPearlConfig);
       this.profiles.onLoaded(new Runnable() {
          @Override
@@ -378,7 +378,7 @@ public final class Snowy {
       StartProgress.step(84, S.d("sj7O+h37FdU8o0uxTjTyBqMhU88Y7gzGIODpRora", 1398924922));
       int[] var1 = this.scriptManager.reload();
       StartProgress.step(88, S.d("VG7m/QN6nJ8KszHaSwUrXE55X+SN//HkGnaUi5ShBGKoeKFx", -322391775));
-      LogManager.getLogger(S.d("pi+SnKvHP+HZng==", -61262097))
+      LogManager.getLogger(S.d("pjeSm6vFP/XZj8LP", -61262097))
          .info(S.d("JBl3q/wiGW/Wew074OvbJVjQ8PHRIr4wPJWa118xz4WIUEXnyX7Bjl3DYmQW9BvhUlCmqUXO5OTqvA==", 248925470), new Object[]{var1[0], var1[1]});
       EVENTS.register(this.timerWaterBeacon);
       EVENTS.register(this.blockCheck);

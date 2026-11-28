@@ -39,7 +39,7 @@ public final class Recovered_45 implements HudElement {
    private static final int MAX_FEATHER = 2;
    private static final int BOOTS = 1;
    private static final int LEGGINGS = 2;
-   private static final Logger LOGGER = LogManager.getLogger(S.d("9IAyrEHgssehew==", -1657324690));
+   private static final Logger LOGGER = LogManager.getLogger(S.d("9Jgyq0HistOhajUJ", -1657324690));
    private static Recovered_45 instance;
    private final Property enabled;
    private final Property chatAlerts;

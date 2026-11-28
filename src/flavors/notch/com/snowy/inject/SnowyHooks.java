@@ -1384,7 +1384,7 @@ public final class SnowyHooks {
    }
 
    private static void fail(String var0, Throwable var1) {
-      System.err.println(S.d("ORPEVHDfxMeeSXeWyhqeW3mLAozCiYPs0PE=", -463867363) + var0 + S.d("X/DWXniTMYwvNd1HgSkRyw==", 1675721400) + var1);
+      System.err.println(S.d("ORPETHDYxMWeXXeHyi6eJnnDAovCiYPo0Lrv9w==", -463867363) + var0 + S.d("X/DWXniTMYwvNd1HgSkRyw==", 1675721400) + var1);
    }
 
    private static final class MatrixGuard {

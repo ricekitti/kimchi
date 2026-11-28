@@ -77,7 +77,7 @@ public final class ChatCommands {
             var7.getChatStyle().setColor(EnumChatFormatting.RED);
             var4.thePlayer.addChatMessage(var7);
          } catch (Throwable var9) {
-            Conditions.message(S.d("WGP2PVN+HN8xtw==", 1606641083), S.d("3Ehu8lnVuSMiic1xpDMNiS9qdO0WyMzAJbH+Q+dQvFqHjeBwK0s6fQ==", 683163233) + var9);
+            Conditions.message(S.d("WHv2OlN8HMsxpsEe", 1606641083), S.d("3Ehu8lnVuSMiic1xpDMNiS9qdO0WyMzAJbH+Q+dQvFqHjeBwK0s6fQ==", 683163233) + var9);
          }
 
          return true;

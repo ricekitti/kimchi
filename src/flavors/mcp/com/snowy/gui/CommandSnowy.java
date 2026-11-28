@@ -6,11 +6,11 @@ import net.minecraft.command.ICommandSender;
 
 public final class CommandSnowy extends CommandBase {
    public String getCommandName() {
-      return S.d("Cbv6/1Tjx3868Q==", 741615784);
+      return S.d("CaP6+FThx2s64C1o", 741615784);
    }
 
    public String getCommandUsage(ICommandSender var1) {
-      return S.d("9m+MoDkHwG3Q1kAM", -971569479);
+      return S.d("9m+MuDkAwG/QwkAdJqE=", -971569479);
    }
 
    public int getRequiredPermissionLevel() {

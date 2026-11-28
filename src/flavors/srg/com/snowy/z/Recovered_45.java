@@ -50,7 +50,7 @@ public final class Recovered_45 implements HudElement {
    private static final Pattern COUNTDOWN = Pattern.compile(
       S.d("phvc8Hdyu/6QOweConRZYc77x/ODFK1fWTvH6aeph54rhP2SrVfRuEYj/izE+UJS/LbtusOSlYCyKrbFfLk=", -1952426136)
    );
-   private static final Logger LOGGER = LogManager.getLogger(S.d("g+Mnr+5nFQpg8A==", 1893348478));
+   private static final Logger LOGGER = LogManager.getLogger(S.d("g/snqO5lFR5g4alT", 1893348478));
    private boolean reportedNoCountdown;
    private static final int REFRESH_TICKS = 5;
    private static Recovered_45 instance;

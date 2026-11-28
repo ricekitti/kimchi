@@ -15,7 +15,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public final class s {
-   private static final Logger LOGGER = LogManager.getLogger(S.d("vpO5k+if+lCZaA==", 957532969));
+   private static final Logger LOGGER = LogManager.getLogger(S.d("vou5lOid+kSZeYDT", 957532969));
    private static final String NAME = S.d("b5Qsg3lqM7hktk2Z4QLZtZAgxv+0cpIbbExrdFbZdTpV5hSZFjM=", -1694312895);
    private static boolean pendingForce;
    private static float forceYaw;

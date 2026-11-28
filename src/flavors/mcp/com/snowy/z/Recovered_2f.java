@@ -68,7 +68,7 @@ public final class Recovered_2f {
                   }
                }
             }
-         }, S.d("iZe1ZEHVao4o0DLGW/NVozHgK0AHSiT3CbC6Qldj", 2024626649));
+         }, S.d("iY+1Y0HXapoowTKCW51VjzH8K14HQiTmCa26SFdzg0k=", 2024626649));
          this.poller.setDaemon(true);
          this.poller.start();
       }
@@ -148,7 +148,7 @@ public final class Recovered_2f {
          var1.setRequestMethod(S.d("GZnIKCky", 2017509625));
          var1.setConnectTimeout(8000);
          var1.setReadTimeout(8000);
-         var1.setRequestProperty(S.d("QBdBX+WRdjGlrcQwUDr7VEZYGFc=", 2089514976), S.d("pT/2YnGdTUWcvg==", -1789790502));
+         var1.setRequestProperty(S.d("QBdBX+WRdjGlrcQwUDr7VEZYGFc=", 2089514976), S.d("pSf2ZXGfTVGcrzCU", -1789790502));
          return read(var1);
       } catch (Exception var2) {
          return null;
@@ -163,7 +163,7 @@ public final class Recovered_2f {
          var2.setReadTimeout(8000);
          var2.setDoOutput(true);
          var2.setRequestProperty(S.d("vL3NZUJPdVbmEcQGntcJGiUCbnVH74Rx", -737047153), S.d("Y+/x8bs4DSPH/QuDJaGwqAfvdOyT/wzMmsfU5VjFF6I=", 234843218));
-         var2.setRequestProperty(S.d("y7kWyvatKx/6n7Q4IgUhf4/U2/A=", -522136005), S.d("ZbI4BCPgIRqgFA==", 469283862));
+         var2.setRequestProperty(S.d("y7kWyvatKx/6n7Q4IgUhf4/U2/A=", -522136005), S.d("Zao4AyPiIQ6gBbsM", 469283862));
          OutputStream var3 = var2.getOutputStream();
 
          try {

@@ -50,7 +50,7 @@ public final class SnowyName {
          var4.setReadTimeout(8000);
          var4.setDoOutput(true);
          var4.setRequestProperty(S.d("Eg1jXoVk4TW5Zwsiqij6YQ6b6IBfAXs0", 1705542880), S.d("zSr8s0stVfAqjl2y4N8MCdZl3ST5/lZ7F4funefpXg0=", -1646331367));
-         var4.setRequestProperty(S.d("qhI2lhyS9ObOxARQ4f1Zbk3L3FU=", -939044717), S.d("uzx2yeWn7M4R/g==", 1594672899));
+         var4.setRequestProperty(S.d("qhI2lhyS9ObOxARQ4f1Zbk3L3FU=", -939044717), S.d("uyR2zuWl7NoR721P", 1594672899));
          OutputStream var5 = var4.getOutputStream();
 
          try {

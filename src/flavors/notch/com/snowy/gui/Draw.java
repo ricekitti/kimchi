@@ -1455,7 +1455,7 @@ public final class Draw {
          {S.d("wOkdRQSJQTCmM8XmX1IJpLEf", 1805255785), S.d("9ysJKAJH15Q=", -1361884008)},
          {S.d("yvfDtgIy3x8aQWAyp2M0COFoi6nvhtl99td/mPxv", -1907112193), S.d("VcZqPXWlbl3TGQ==", 1079495664)},
          {S.d("tsqvgMkHPK+4qvLQ+CY=", -814312755), S.d("NbHk323/Bb9bmQ==", -2031572973)},
-         {S.d("3VbKs3MkdnmLVwzWc8BYxns96Vo=", -922753065), S.d("SN0dPytCSXc=", 880825077)},
+         {S.d("3U7KtHMmdm2LRgyfc6NY7Xs06U/16g==", -922753065), S.d("SN0dPytCSXc=", 880825077)},
          {S.d("a1N/zEXCiX2je3cjMZeoPw==", 1720345371), S.d("UVK5oa8Z+qMvuA==", 1819367376)}
       };
       PICTURES = new HashMap<>();

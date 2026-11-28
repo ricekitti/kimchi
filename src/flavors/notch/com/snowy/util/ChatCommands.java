@@ -72,7 +72,7 @@ public final class ChatCommands {
             var7.b().a(a.m);
             var4.h.a(var7);
          } catch (Throwable var9) {
-            Conditions.message(S.d("SY7uWy6na2BH0g==", 512765676), S.d("7nTXY4Gs1E/ImwGL4nQS5byEYuPNuIz2wRsPTV1evMdsC5IsQrWMYg==", -335654426) + var9);
+            Conditions.message(S.d("SZbuXC6la3RHw1Nd", 512765676), S.d("7nTXY4Gs1E/ImwGL4nQS5byEYuPNuIz2wRsPTV1evMdsC5IsQrWMYg==", -335654426) + var9);
          }
 
          return true;

@@ -28,36 +28,36 @@ public final class SnowyInjectAgent {
       InjectLog.session(args);
       if (started) {
          if (!injectAgain(inst, args)) {
-            InjectLog.out("[Snowy] already injected; ignoring a second attach.");
+            InjectLog.out("[Kimchi] already injected; ignoring a second attach.");
             InjectLog.done("Already injected");
          }
       } else {
          started = true;
 
          try {
-            InjectLog.out("[Snowy] agent entered; writing status to " + InjectLog.path());
-            InjectLog.progress(4, "Snowy is in the game");
+            InjectLog.out("[Kimchi] agent entered; writing status to " + InjectLog.path());
+            InjectLog.progress(4, "Kimchi is in the game");
             ClassLoader gameLoader = findGameLoader(inst);
             if (gameLoader == null) {
-               InjectLog.err("[Snowy] could not find the game's class loader; is this Minecraft 1.8.9, and has it reached the title screen?");
+               InjectLog.err("[Kimchi] could not find the game's class loader; is this Minecraft 1.8.9, and has it reached the title screen?");
                InjectLog.failed("Could not find the game - is it 1.8.9, at the title screen?");
                started = false;
                return;
             }
 
             String flavor = detectFlavor(inst);
-            InjectLog.out("[Snowy] detected client name set: " + flavor);
+            InjectLog.out("[Kimchi] detected client name set: " + flavor);
             InjectLog.progress(6, "Reading the game");
             File jar = unpackFlavor(flavor);
             addToLoader(gameLoader, jar, inst);
-            InjectLog.progress(9, "Loading Snowy");
+            InjectLog.progress(9, "Loading Kimchi");
             Class<?> bootstrap = Class.forName("com.snowy.inject.InjectBootstrap", true, gameLoader);
             Method startMethod = bootstrap.getMethod("start", Instrumentation.class, String.class);
             startMethod.invoke(null, inst, args == null ? "" : args);
          } catch (Throwable t) {
             started = false;
             Throwable cause = t.getCause() == null ? t : t.getCause();
-            InjectLog.err("[Snowy] injection failed: " + t, cause);
+            InjectLog.err("[Kimchi] injection failed: " + t, cause);
             InjectLog.failed("Injection failed: " + cause);
          }
       }
@@ -74,7 +74,7 @@ public final class SnowyInjectAgent {
          Object again = bootstrap.getMethod("reinject", Instrumentation.class, String.class).invoke(null, inst, args == null ? "" : args);
          return Boolean.TRUE.equals(again);
       } catch (Throwable t) {
-         InjectLog.err("[Snowy] could not inject again: " + t, t.getCause() == null ? t : t.getCause());
+         InjectLog.err("[Kimchi] could not inject again: " + t, t.getCause() == null ? t : t.getCause());
          return false;
       }
    }
@@ -158,7 +158,7 @@ public final class SnowyInjectAgent {
             inst.appendToSystemClassLoaderSearch(new JarFile(jar));
          } else {
             throw new IllegalStateException(
-               "The game's class loader (" + loader.getClass().getName() + ") has no addURL and is not the system loader; cannot make Snowy visible to it."
+               "The game's class loader (" + loader.getClass().getName() + ") has no addURL and is not the system loader; cannot make Kimchi visible to it."
             );
          }
       }
@@ -183,10 +183,10 @@ public final class SnowyInjectAgent {
                Method add = launcher.getClass().getMethod("addToClassPath", Path.class, String[].class);
                add.setAccessible(true);
                add.invoke(launcher, jar.toPath(), new String[0]);
-               InjectLog.out("[Snowy] added the flavor to the game's Knot class loader (" + baseName + ").");
+               InjectLog.out("[Kimchi] added the flavor to the game's Knot class loader (" + baseName + ").");
                return true;
             } catch (Throwable t) {
-               InjectLog.err("[Snowy] addToClassPath via " + baseName + " failed: " + t, t.getCause() == null ? t : t.getCause());
+               InjectLog.err("[Kimchi] addToClassPath via " + baseName + " failed: " + t, t.getCause() == null ? t : t.getCause());
                return false;
             }
          }

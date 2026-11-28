@@ -124,7 +124,7 @@ public final class ChatScreen extends GuiScreen {
    private void drawSide(int var1, int var2) {
       int var3 = this.px + 8;
       int var4 = this.py + 8;
-      this.fontRendererObj.drawStringWithShadow(S.d("kjMYfWou/U/omOnBESOzHrhaRf4=", 751581426), var3 + 2, var4 + 2, Theme.accent());
+      this.fontRendererObj.drawStringWithShadow(S.d("kisYemos/VvoiemIEUCzNbhTRetmOA==", 751581426), var3 + 2, var4 + 2, Theme.accent());
       String var5 = this.chat.signedIn() ? S.d("RuQxQaf9", -1797895950) + this.chat.myName() : S.d("hOel2jorRIzNOmesFn2p1ECXgpZaVeH8bJ8=", 55130860);
       this.fontRendererObj.drawStringWithShadow(var5, var3 + 2, var4 + 13, HudStyle.textDim());
       int var6 = var4 + 28;
@@ -315,7 +315,7 @@ public final class ChatScreen extends GuiScreen {
       int var3 = this.mx + 4;
       int var4 = this.py + 10;
       this.fontRendererObj
-         .drawStringWithShadow(S.d("RogZMoVLIsNwuLjRjiMOyRrdUgzlMK0k46e3BiDlc+YmlKHFsjY=", -1808070982) + this.chat.myName(), var3, var4 + 4, -1);
+         .drawStringWithShadow(S.d("RogZMoVLIsNwuLjJjiQOyxrJUh3lea1q46i3CiDtc7kmjqFCsvP0tw==", -1808070982) + this.chat.myName(), var3, var4 + 4, -1);
       var4 += 46;
       this.fontRendererObj
          .drawStringWithShadow(S.d("x5Xp1Nv/s/DrW/5dT8FbxkOIEPJsI+QX4f3tDVNuIr4XMVF2He3I/E1fD7AqxO62Qc8=", 304853248), var3, var4 + 4, HudStyle.textDim());
@@ -430,7 +430,7 @@ public final class ChatScreen extends GuiScreen {
    private void drawNamePrompt(int var1, int var2) {
       int var3 = this.mx + 4;
       int var4 = this.py + 40;
-      this.fontRendererObj.drawStringWithShadow(S.d("pC1dL88mO7IqbCsjSx/wntnelHDV14wRmyh6nzK226t7lb/HzmIJfTDQJa8=", 2049562304), var3, var4, -1);
+      this.fontRendererObj.drawStringWithShadow(S.d("pC1dL88mO7IqbCsjSx/wntnelHDV14wRmzB6mDK02797hL+OziwJcjDcJafAWw==", 2049562304), var3, var4, -1);
       this.fontRendererObj
          .drawStringWithShadow(
             S.d(

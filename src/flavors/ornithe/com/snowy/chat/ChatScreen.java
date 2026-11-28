@@ -121,7 +121,7 @@ public final class ChatScreen extends C_85740840 {
    private void drawSide(int var1, int var2) {
       int var3 = this.px + 8;
       int var4 = this.py + 8;
-      this.f_11884601.m_27673420(S.d("gbyf090BG7VydNXEhCPya9Dprqg=", -120221316), var3 + 2, var4 + 2, Theme.accent());
+      this.f_11884601.m_27673420(S.d("gaSf1N0DG6FyZdWNhEDyQNDgrr1mzQ==", -120221316), var3 + 2, var4 + 2, Theme.accent());
       String var5 = this.chat.signedIn() ? S.d("cCaMNCXR", 2098706210) + this.chat.myName() : S.d("k1sa+LoNI145ugSiDV3/XDg0Re8gj3S489I=", 1995308807);
       this.f_11884601.m_27673420(var5, var3 + 2, var4 + 13, HudStyle.textDim());
       int var6 = var4 + 28;
@@ -309,7 +309,7 @@ public final class ChatScreen extends C_85740840 {
    private void drawFriends(int var1, int var2) {
       int var3 = this.mx + 4;
       int var4 = this.py + 10;
-      this.f_11884601.m_27673420(S.d("H3F9bbdP1V9sF1YC/xcL9pfsoxDvbBDMxqzkNonhfiuoThtNPps=", 1863426444) + this.chat.myName(), var3, var4 + 4, -1);
+      this.f_11884601.m_27673420(S.d("H3F9bbdP1V9sF1Ya/xAL9Jf4owHvJRCCxqPkOonpfnSoVBvKPl677A==", 1863426444) + this.chat.myName(), var3, var4 + 4, -1);
       var4 += 46;
       this.f_11884601.m_27673420(S.d("zA5CbH5VHJoiV7Ovm1eMveABz49E9AvtRlRJyGkSY/98U4sTVjkYKFll8vOke2zZtds=", -683563903), var3, var4 + 4, HudStyle.textDim());
       var4 += 18;
@@ -421,7 +421,7 @@ public final class ChatScreen extends C_85740840 {
    private void drawNamePrompt(int var1, int var2) {
       int var3 = this.mx + 4;
       int var4 = this.py + 40;
-      this.f_11884601.m_27673420(S.d("dDoVJvcJuTS6Tz/uJ2Bz+MbPRQB7AjStckhBaDujAWqd2jIoWuoRekntVhs=", 87960891), var3, var4, -1);
+      this.f_11884601.m_27673420(S.d("dDoVJvcJuTS6Tz/uJ2Bz+MbPRQB7AjStclBBbzuhAX6dyzJhWqQRdUnhVhP/KA==", 87960891), var3, var4, -1);
       this.f_11884601
          .m_27673420(
             S.d(

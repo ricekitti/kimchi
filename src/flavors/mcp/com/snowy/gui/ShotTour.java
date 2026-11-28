@@ -1158,7 +1158,7 @@ public final class ShotTour {
          );
          setOpt(S.d("ICkY1n/i4OT17UXNNnV+aukO", -1716278721), S.d("yY+4cN+invA0R9sRTgzqcUhz", -1905672549), S.d("+yJ5ctCWN+4qKFqdPYA=", -1498549543));
          setOpt(S.d("JzlqqvVVEntzWQNJtl6wTH9g", -2081939288), S.d("G21t8BFn0eY=", -962349621), S.d("wMuChHRhpxpUxqNIS/4=", 1059323617));
-         setOpt(S.d("/sz7SGWvMMMkeWJ3Pgf9l+2tPcE=", 1519552917), S.d("3/znP7+eYIgO9A==", -629724713), S.d("q7J7huIFrvCiBQ==", -1805819850));
+         setOpt(S.d("/sz7SGWvMMMkeWJ3Pgf9l+2tPcE=", 1519552917), S.d("3/znP7+eYIgO9A==", -629724713), S.d("q6p7geIHruSiFCR7", -1805819850));
          setOpt(S.d("8wLYwxqLdXvu4iaRDP9MsRnGi7s=", -2052764464), S.d("MDnBytisUP7V9pkzjQ6gUrMrKxv8jU2hdpttSEp8BzL3A8PQ", 286798516), 40);
          setOpt(S.d("omV/bPhQHj1U1wW2SGoo6Q==", -1496497322), S.d("sVqeJk/njPk=", -1703904995), false);
 
@@ -1175,7 +1175,7 @@ public final class ShotTour {
          ScreenShotHelper.saveScreenshot(
             var1.mcDataDir, S.d("eTObRQQyH7yX/fmoLyJoIZDDH00SdFEnohhQAC9nKTaKXqOF", 1220720416), var1.displayWidth, var1.displayHeight, var1.getFramebuffer()
          );
-         setOpt(S.d("2SNYNyt2+Bf4TGCV+6IiMGNDc00=", 147974638), S.d("ozhBWm7Cl2Vwog==", -405079945), S.d("KOQk1LQFzbKtXw==", 1072865332));
+         setOpt(S.d("2SNYNyt2+Bf4TGCV+6IiMGNDc00=", 147974638), S.d("ozhBWm7Cl2Vwog==", -405079945), S.d("KPwk07QHzaatTjRR", 1072865332));
          setOpt(S.d("nbO4jZdv5Vhd9vAvJX6jnAFDBjk=", 353369518), S.d("7bhnWQBwvA8eMDKGMFVhdpyf4GAHgMaCaYG55JGLHKppiGHG", -637173782), 100);
          setOpt(S.d("wAuUjXH9SttjOw==", 1968464141), S.d("YzDpTWLbrWg=", -1398080973), S.d("P7ocA/0dqhJxO/Mv/q6o9A==", 1824257204));
          setOpt(S.d("LE1AF7wW", -1330202336), S.d("zbx5j8BtQH8=", -1916250584), S.d("5PWTiIEy", 421635065));

@@ -752,7 +752,7 @@ public final class k extends Mod {
       boolean var2 = this.shadowTrace.getBoolean();
       if (var2 && !CombatTrace.on() && !this.traceFailed) {
          String var3 = S.d(
-               "1XU3BvwfOQlpS+v4hGjNH/q5oRfoKoi9KyUbljYT6a/0Z4D/cKMp26gLS36J0sKa1AfBwUKIP1aN9YDVc5QnvufYEdFB8vLQsWKlobalmbU9gRED3ftmCcM9", 933836513
+               "1W03AfwdOR1pWuuxhHnNAPqmoRXoN4imKyYbgDZ76Y70eoCrcNAp7agCS3eJ1MKN1FPBskKzP1+N8IDec4wn6eeMEddB4fLSsWSl5Lb5mek9zBEB3fBmCMNlOEs=", 933836513
             )
             + this.mode.getString()
             + S.d("bF29zoAr9Dz1RgKPTGY=", 228463607)

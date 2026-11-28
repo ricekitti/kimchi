@@ -21,13 +21,13 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public final class Recovered_3 {
-   private static final Logger LOGGER = LogManager.getLogger(S.d("rblXs87Ap/auvQ==", -2135102432));
+   private static final Logger LOGGER = LogManager.getLogger(S.d("raFXtM7Cp+KurHM8", -2135102432));
    private static final Queue<Recovered_3.Entry> INBOUND = new ConcurrentLinkedQueue<>();
    private static final Queue<Recovered_3.Entry> OUTBOUND = new ConcurrentLinkedQueue<>();
    private static final ScheduledExecutorService TIMER = Executors.newSingleThreadScheduledExecutor(new ThreadFactory() {
       @Override
       public Thread newThread(Runnable var1) {
-         Thread var2 = new Thread(var1, S.d("ehXye7PPdx4me9r+xm0p3/FOcswP6NEXPC45XPa5pnY=", -92677681));
+         Thread var2 = new Thread(var1, S.d("eg3yfLPNdwomatq3xj0pxvFJcsUPr9FVPCM5XPalpnGdVw==", -92677681));
          var2.setDaemon(true);
          return var2;
       }

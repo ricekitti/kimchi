@@ -87,7 +87,7 @@ public final class SnowyLoader {
 
             try {
                Attach.loadAgent(pid, agent, nonce);
-               log.accept("The game accepted Snowy. Open the ClickGUI or type /snowy to confirm it is in.");
+               log.accept("The game accepted Kimchi. Open the ClickGUI or type /kimchi to confirm it is in.");
             } catch (RuntimeException e) {
                if (!attachUnsupported(e)) {
                   throw e;
@@ -173,7 +173,7 @@ public final class SnowyLoader {
    static File resolveSelfJar() throws Exception {
       File location = new File(SnowyLoader.class.getProtectionDomain().getCodeSource().getLocation().toURI());
       if (!location.isFile()) {
-         throw new IllegalStateException("Run Snowy from the built snowy-injector.jar, not from a class folder: " + location);
+         throw new IllegalStateException("Run Kimchi from the built injector JAR, not from a class folder: " + location);
       } else {
          return location.getCanonicalFile();
       }

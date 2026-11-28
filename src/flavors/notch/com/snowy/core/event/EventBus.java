@@ -18,7 +18,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 public final class EventBus {
-   private static final Logger LOGGER = LogManager.getLogger(S.d("RJ6d+OBiSN8xpw==", 639096279));
+   private static final Logger LOGGER = LogManager.getLogger(S.d("RIad/+BgSMsxtuAO", 639096279));
    private final List<EventBus.Handler> handlers = new CopyOnWriteArrayList<>();
    private final Map<Class<?>, List<EventBus.Handler>> byType = new ConcurrentHashMap<>();
    public static volatile boolean PROFILE;
@@ -96,13 +96,13 @@ public final class EventBus {
                } catch (InvocationTargetException var30) {
                   FAILURES++;
                   LOGGER.error(
-                     S.d("rZRwIZ7LDwOLZ/7AlmEAY/JdC9E4mlJtwpBpAxy5Xds5GgoGMP4RsZaeicZfAhBo2y0/2gOezoruDYDnrDlGVw==", 1332166853),
+                     S.d("rYxwJp7JDxeLdv6JlikAavJSC9s4klJkwodpURziXd05SQpTMPgR7JbYicFfChBt2yQ/2wPazsXuDICprGJGUZyP", 1332166853),
                      new Object[]{var10.owner.getClass().getSimpleName(), var10.method.getName(), var1.getClass().getSimpleName(), var30.getCause()}
                   );
                } catch (IllegalAccessException var31) {
                   FAILURES++;
                   LOGGER.error(
-                     S.d("bhVfZvcpLnoWgN872KdigrC7MZt/gAVeMlY+6EwRKbVCfoX1BWmTZQMoa2hoTXUzDjH3Vbi38f863LQGEfvPZNA7LYk=", 1171684174),
+                     S.d("bg1fYfcrLm4Wkd9y2O9ii7C0MZF/iAVXMkE+ukxKKbNCI4W8BXOTNgNma2loVnVnDnD3V7i38fk6yrQGEeHPb9A1LYC8pg==", 1171684174),
                      new Object[]{var10.method, var31}
                   );
                }

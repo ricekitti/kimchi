@@ -66,7 +66,7 @@ public final class ScriptManager {
    }
 
    public File folder() {
-      return new File(Minecraft.func_71410_x().field_71412_D, S.d("rxuCD5LNfsq53A==", 1400970865) + File.separator + S.d("SBTUZO+999Uqk38yBmE=", 2012082437));
+      return new File(Minecraft.func_71410_x().field_71412_D, S.d("rwOCCJLPft65zbTw", 1400970865) + File.separator + S.d("SBTUZO+999Uqk38yBmE=", 2012082437));
    }
 
    public List<Script> scripts() {
@@ -327,7 +327,7 @@ public final class ScriptManager {
             + S.d("RE+8NC0isck=", -1098217765)
             + describe(var3, var1, var1.headerLines)
       );
-      LogManager.getLogger(S.d("sdhL5YqhkMFxBe3NXRpkmCC9+JTZnGZo", 2088930637))
+      LogManager.getLogger(S.d("scBL4oqjkNVxFO2EXUlkiCCs+I/ZhWZsJEo=", 2088930637))
          .error(S.d("DFK3YIObO4M+BygEChk=", 430642796) + var1.name + S.d("dW8YUXwCOAG3aoG3fVphlR/M0Kw8lw==", 1106332327) + var2, var3);
    }
 
@@ -515,6 +515,6 @@ public final class ScriptManager {
          Conditions.message(S.d("Pcu08lG0KvX2BRZmdJQ=", 598908536), ScriptDefaults.util.color(var0));
       }
 
-      LogManager.getLogger(S.d("NKNZ6jnms5Fkd+9cHrCFM9wQ/BYoTV6/", 687013604)).info(ScriptDefaults.util.strip(ScriptDefaults.util.color(var0)));
+      LogManager.getLogger(S.d("NLtZ7Tnks4VkZu8VHuOFI9wB/A0oVF67nns=", 687013604)).info(ScriptDefaults.util.strip(ScriptDefaults.util.color(var0)));
    }
 }

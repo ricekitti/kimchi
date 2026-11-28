@@ -22,7 +22,7 @@ JAR = DIST / "snowy.jar"
 EXE = DIST / "Kimchi-dev.exe"
 EXPECTED = {
     SFX: "5bacfdac1fecc61131e210c904e080a32f36f3fe730ada57cf9daeab86acb14c",
-    CONFIG: "a09ea4eef66cca8f2cae5ecf544a9e579a08f17645f2ee28f6122e65ba297948",
+    CONFIG: "2bd168bb4982c6dfab8c4e01642a3aa456c196b655d20c862b877b58b086ee78",
     BOOTSTRAP: "9639fc7c66ba054dc35e0b5b243059826cc44467c28fa831c4b6dd82cf914b85",
 }
 

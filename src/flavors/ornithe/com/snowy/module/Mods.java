@@ -154,7 +154,7 @@ public final class Mods {
                   return true;
                }
             } catch (RuntimeException var4) {
-               LogManager.getLogger(S.d("XfT18SpeB2pKcg==", -1447004614))
+               LogManager.getLogger(S.d("Xez19ipcB35KYwhX", -1447004614))
                   .error(S.d("/vSgCvtaiy+z3olEIXo7sHBreJYE2XJKjp2bG5cgosM94EH1VOFokw==", -75227256), new Object[]{var2.name, var4});
             }
          }
@@ -176,7 +176,7 @@ public final class Mods {
                   return true;
                }
             } catch (RuntimeException var4) {
-               LogManager.getLogger(S.d("OrxM3m7FiD49Sg==", 396393026))
+               LogManager.getLogger(S.d("OqRM2W7HiCo9W49q", 396393026))
                   .error(S.d("o0uz8vW7gnO/eYipaNC4uG9zKEvWUHAYVC2xCuqKT5dDJJKP214T6F6sqxTFzM5cUj7NHw==", 1674946630), new Object[]{var2.name, var4});
             }
          }
@@ -191,7 +191,7 @@ public final class Mods {
             try {
                var2.onInput(var0);
             } catch (RuntimeException var4) {
-               LogManager.getLogger(S.d("GbF0Xb6LmxfKkw==", 1637984651))
+               LogManager.getLogger(S.d("Gal0Wr6JmwPKgghE", 1637984651))
                   .error(S.d("OwHdO0RdpGjnB60mxybqqHDhBPQn2ia4W8lBMYfxoY8g/O1E", -233769008), new Object[]{var2.name, var4});
             }
          }
@@ -205,7 +205,7 @@ public final class Mods {
                try {
                   var2.beforeRenderLiving((C_74425583)var0);
                } catch (RuntimeException var4) {
-                  LogManager.getLogger(S.d("GUSE2hnBn0YHkg==", -1786782819))
+                  LogManager.getLogger(S.d("GVyE3RnDn1IHg5vP", -1786782819))
                      .error(S.d("+8z7sdJXz0m3RDlVq1qd3cd5oKKIaSdiFKQHDLvHirQqeQ==", 1236580127), new Object[]{var2.name, var4});
                }
             }
@@ -219,7 +219,7 @@ public final class Mods {
             try {
                var2.afterRenderLiving((C_74425583)var0);
             } catch (RuntimeException var4) {
-               LogManager.getLogger(S.d("vGlCtx/ziQhBmQ==", -128779392))
+               LogManager.getLogger(S.d("vHFCsB/xiRxBiEh7", -128779392))
                   .error(S.d("3tQx+5Dwln9fOcoKaFQo9hzKLMLSzLhnZElIYEFnP38w2vOLc+WDDTiqPMeMIA==", 504319654), new Object[]{var2.name, var4});
             }
          }
@@ -252,7 +252,7 @@ public final class Mods {
                try {
                   var3.onPreMove(var1.f_28396371);
                } catch (RuntimeException var5) {
-                  LogManager.getLogger(S.d("uki4NYhtOUzDag==", -1978307062))
+                  LogManager.getLogger(S.d("ulC4MohvOVjDe+uu", -1978307062))
                      .error(S.d("9WobhnV178FDN3zmFzGG1pAQmzWNQ6LbG8bEyNmcS9mdxEg9xGlJTaFd4ZPlkQ==", -2129326906), new Object[]{var3.name, var5});
                }
             }
@@ -267,7 +267,7 @@ public final class Mods {
             try {
                var3.onPostMove(var1.f_28396371);
             } catch (RuntimeException var5) {
-               LogManager.getLogger(S.d("OteVUwOgB9MtTQ==", 938418069))
+               LogManager.getLogger(S.d("Os+VVAOiB8ctXDML", 938418069))
                   .error(S.d("blvCnduZtRzE/s8AaAXQw5qUzCtmubFrC2Q8FZYQGD76UOv6m0ip5E/vxpo=", 829575231), new Object[]{var3.name, var5});
             }
          }

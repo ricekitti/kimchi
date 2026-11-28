@@ -21,7 +21,7 @@ import org.apache.logging.log4j.Logger;
 
 public final class Recovered_2p {
    public static final String CAT = S.d("CtYpmS+4nIJn95w4MY8xZbiiCxvY71Fj", -1370250900);
-   static final Logger LOG = LogManager.getLogger(S.d("DPq5hdN8mOPBodz4+MKMwYNk/E8slCtAgKO8+1hq/mHnrfqQ", -1317578230));
+   static final Logger LOG = LogManager.getLogger(S.d("DOK5gtN+mPfBsNy++KGM+IN//EAshythgIC85Fhq/mjnrvqHklg=", -1317578230));
    private static final String NAME = S.d("xJoov9T4dR08JhAM7MZt7qIC8zQxZwvKllQ=", -442922994);
    private static final long MIN_BACKOFF = 2000L;
    private static final long MAX_BACKOFF = 300000L;
@@ -76,7 +76,7 @@ public final class Recovered_2p {
             public void run() {
                Recovered_2p.this.connectLoop();
             }
-         }, S.d("BnF14ed7bXWl9CtirpH1zucmNuTth90tL4Z30oe3/1zFYzfXDU8=", 452781216));
+         }, S.d("Bml15ud5bWGl5Ssrrv319+c9NuvtlN1/L/V38Yeo/1zFajfUDVj1Xw==", 452781216));
          this.worker.setDaemon(true);
          this.worker.start();
       }

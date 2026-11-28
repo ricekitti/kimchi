@@ -25,7 +25,7 @@ import net.minecraft.network.play.client.C02PacketUseEntity;
 import net.minecraft.network.play.client.C02PacketUseEntity.Action;
 
 public final class Recovered_23 extends Mod implements HudMovable {
-   public static final String SNOWY = S.d("Eeb0KlbQPKbEmA==", -943364255);
+   public static final String SNOWY = S.d("Ef70LVbSPLLEiVWr", -943364255);
    public static final String CLASSIC = S.d("71JXvN1hD96QB73Tfkc=", -1610883207);
    public static final String MINIMAL = S.d("PdIibUSSRAKq6QzTNcs=", -725643376);
    public static final String HEARTS = S.d("LAl/HD57Zk5SRWT9VIKi26BzVWLteg==", 465134911);
@@ -65,10 +65,10 @@ public final class Recovered_23 extends Mod implements HudMovable {
       this.style = this.mode(
          S.d("NpH9cGlRwc8=", 573261450),
          S.d("r/ad4Y8TJ7j1qA==", 512747596),
-         S.d("tDdc1B2tHHZEWQ==", 641458747),
-         new String[]{S.d("cAQJrBfzJEEJuQ==", -1648563554), S.d("60Xg/JuBd2brrJEh6A0=", 82376888), S.d("5NO/ux31OAC7lXkBoBM=", -2068144334)},
+         S.d("tC9c0x2vHGJESC7m", 641458747),
+         new String[]{S.d("cBwJqxfxJFUJqKea", -1648563554), S.d("60Xg/JuBd2brrJEh6A0=", 82376888), S.d("5NO/ux31OAC7lXkBoBM=", -2068144334)},
          S.d(
-            "khVwSOoathHLgfIgiuiPykqYgtiR5VqrEJI1AkcOctVZJuWyxGilC8FBJTZbZiPS5BLtGE8VGrRF7ol9WIjp3JeXjP8QA15lVCmv409sY1klNNY6OQTCtbk7fZ2duaLFmTb//4OLcL2PAEcVxAwKI1Znkz8Mw5SgaqV+4uW/GQZ7pnEga0QHVj4O/vLWvtR0OT8t94rEFKxPeTrxFR3XdigWNUgQeYXQSfk=",
+            "khVwSOoathHLgfIgiuiPykqYgtiR5VqzEJU1AEcacsRZdeWoxDylF8FMJXNbMiPO5B/tEE8dGvZFuokuWM/p15eajO0QA142VGqv4U9/Y08lftY0OWfCmrk2fY+duaLfmTz/poORcPyPQUdFxBAKLlZvkzgMjZTkaqB+8eWmGU175HEta1MHAD4A/p/WmtRzOTgt84rIFKFPLzrrFVPXdyhZNQoQdIXHSa+BKg==",
             -549299433
          )
       );
@@ -103,7 +103,7 @@ public final class Recovered_23 extends Mod implements HudMovable {
          S.d("+5Q=", 209853408),
          S.d("KS8dh2PiVXLPXWf3sigq/KsL+BOyN71Ot7R8akq5NlQjEIP5YsJiiSCNmWDJtJ/9rxd1suaELWI4L8TS1Qx568OVcL4pHg==", 1554904091)
       );
-      this.shownWhen(this.opacity, this.whenMode(this.style, S.d("WFlPbsUibxSqrQ==", -818781091), S.d("2U+K6BUXFi87p3fsW80=", -1178317784)));
+      this.shownWhen(this.opacity, this.whenMode(this.style, S.d("WEFPacUgbwCqvLSY", -818781091), S.d("2U+K6BUXFi87p3fsW80=", -1178317784)));
       this.head = this.bool(
          S.d("REubTDXEdNY=", 672109547), S.d("UUOp9MfVKzA=", -1529147103), true, S.d("tfdnxOo5PzDQojIcg7wjlTrD5G5ppyLthiYriiCFMrVuRQ==", -1345290090)
       );

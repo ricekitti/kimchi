@@ -473,13 +473,13 @@ public final class c {
    }
 
    private static void log(String var0) {
-      System.out.println(S.d("JVSpeY0W3R18MLY8w9QdSUVvudAb7HOP/8v+OQ==", 1300244640) + var0);
+      System.out.println(S.d("JVSpYY0R3R98JLYtw/4dZkV2udEb+3OE//7+RBif", 1300244640) + var0);
    }
 
    private static void chat(String var0) {
       c var1 = instance;
       if (var1 != null && var1.debug.getBoolean()) {
-         System.out.println(S.d("amEf42mQWOTlUC2/3Jjh59mCiYiQRPGOJLM4qQ==", 915793400) + var0);
+         System.out.println(S.d("amEf+2mXWOblRC2u3LLhyNmbiYmQU/GFJIY41NEq", 915793400) + var0);
          ave var2 = ave.A();
          if (var2.h != null) {
             var2.h.a(new fa(S.d("SNGTKT2krQSkaR/X+N44Kaw0Jg1+Ko/7ZC4=", -1843942933) + var0));

@@ -11,7 +11,7 @@ import java.util.Date;
 final class InjectLog {
    private static final File FILE = new File(
       System.getProperty(S.d("Mpt1b4PiRe3GqH3aD6O+7eJ01127V2+TqV/l+Q==", 780046292), S.d("LUs=", -2006500925)),
-      S.d("v0uSVQtzSphcX9k7sgYICaa2d0+JYAOToFtHIaolLU0=", -1482226170)
+      S.d("v1OSUgtxSoxcTtl/skIIDqayd0CJZgOEoAFHY6omLUUzGg==", -1482226170)
    );
    private static final SimpleDateFormat STAMP = new SimpleDateFormat(S.d("sh2GdQf68BfvA5/wb/2rjpzdXJEr6Bny", -1168022532));
    private static volatile String session;

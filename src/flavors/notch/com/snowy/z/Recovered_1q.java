@@ -725,7 +725,7 @@ public final class Recovered_1q extends Mod {
       boolean var2 = this.shadowTrace.getBoolean();
       if (var2 && !CombatTrace.on() && !this.traceFailed) {
          String var3 = S.d(
-               "rhuonAzSyB/GUSV3W9LkKlrswbjhDv4cMz19JlYGyx76YmZX6bkvLli3TH6IK9oFNz1S7BOkmxbv/LJqkfBl86dBX1zZJXBh5Y1UU9GlWDYKSmKmY6vn157k", 1085834812
+               "rgOomwzQyAvGQCU+W8PkNVrzwbrhE/4HMz59MFZuyz/6f2YD6covGFi+THeILdoSN2lSnxOfmx/v+bJhkehlpKcVX1rZNnBj5YtUFtH5WGoKB2KkY6Dn1p68y6M=", 1085834812
             )
             + this.mode.getString()
             + S.d("Ag2iQs57OyG6vGvlHt0=", -505186503)

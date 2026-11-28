@@ -33,7 +33,7 @@ public final class ChatClient {
    private final ExecutorService worker = Executors.newSingleThreadExecutor(new ThreadFactory() {
       @Override
       public Thread newThread(Runnable var1) {
-         Thread var2 = new Thread(var1, S.d("JY+w8g2s9ygYNbJXugRfrlHahYs=", -1119025553));
+         Thread var2 = new Thread(var1, S.d("JZew9Q2u9zwYJLITumpfhVHThZ7/JA==", -1119025553));
          var2.setDaemon(true);
          return var2;
       }
@@ -278,7 +278,7 @@ public final class ChatClient {
                   }
                }
             }
-         }, S.d("6D9Rblhnn0Eu2I0mXx6AM/QoLVUHICMS2FAZOzA4", 1920492841));
+         }, S.d("6CdRaVhln1UuyY1iX3CAGPQhLUAHeSNv2G8ZODA4kBo=", 1920492841));
          this.poller.setDaemon(true);
          this.poller.start();
       }
@@ -462,7 +462,7 @@ public final class ChatClient {
          var3.setReadTimeout(8000);
          var3.setDoOutput(true);
          var3.setRequestProperty(S.d("wO90kZg32rSYOM6SBWvANMpYC6C7Jznp", 1768830705), S.d("nfzrFf2SDXSO7CJ3NpmnKweGLMgKRcopomUqu6ZGMZU=", 716494520));
-         var3.setRequestProperty(S.d("1eDGgc7zd3ErttK6NEg1ftlOeUY=", -780624133), S.d("S5zZEWBxqGdrdrf5/ahvumm/", 1515687151));
+         var3.setRequestProperty(S.d("1eDGgc7zd3ErttK6NEg1ftlOeUY=", -780624133), S.d("S4TZFmBzqHNrZ7fT/YNvs2mqX5U=", 1515687151));
          if (var2 != null) {
             var3.setRequestProperty(S.d("8hakNZUkWdLuMW9gYWV0dd3FdAG1taHU", 1497409391), var2);
          }

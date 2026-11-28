@@ -171,7 +171,7 @@ final class LoaderWindow {
       private void showLog() {
          JTextArea area = new JTextArea();
          area.setEditable(false);
-         synchronized (log) { area.setText(String.join("\n", log)); }
+         synchronized (log) { area.setText(String.join("\n", log).replace("[Snowy]", "[Kimchi]")); }
          JScrollPane pane = new JScrollPane(area);
          pane.setPreferredSize(new Dimension(600, 300));
          JOptionPane.showMessageDialog(frame, pane, "Kimchi injection log", JOptionPane.PLAIN_MESSAGE);

@@ -562,7 +562,7 @@ final class ModernGui extends C_85740840 {
       float var13 = var12 + 3.5F * var10;
       float var14 = 16.0F;
       Draw.icon(S.d("dANjn3GrZy8lOA==", -1023934108), this.wx + 12, var13 - var14 / 2.0F, var14, -1, var9);
-      String var15 = S.d("wyNZAnHYVsk/VQ==", 953513804);
+      String var15 = S.d("wztZBXHaVt0/RCHz", 953513804);
       C_37925375.m_55305366();
       C_37925375.m_36201038(var11, var12, 0.0F);
       C_37925375.m_77345436(var10, var10, 1.0F);
@@ -575,7 +575,7 @@ final class ModernGui extends C_85740840 {
       }
 
       C_37925375.m_23590488();
-      int var29 = Math.round(var2.m_09235706(S.d("zYaySg/vRq4Rxg==", 181237396)) * var10);
+      int var29 = Math.round(var2.m_09235706(S.d("zZ6yTQ/tRroR1+t5", 181237396)) * var10);
       var1.m_27673420(S.d("9vw9Ps4zRpIIkkW8WzjDUw==", -331782976), var11 + var29 + 7.0F, var5 + 7, Theme.TEXT_DIM);
       int var30 = this.searchBox[0];
       int var31 = this.searchBox[1];

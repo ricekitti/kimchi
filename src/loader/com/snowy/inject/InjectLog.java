@@ -8,7 +8,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 final class InjectLog {
-   private static final File FILE = new File(System.getProperty("java.io.tmpdir", "."), "snowy-inject.log");
+   private static final File FILE = new File(System.getProperty("java.io.tmpdir", "."), "kimchi-inject.log");
    private static final SimpleDateFormat STAMP = new SimpleDateFormat("HH:mm:ss.SSS");
    private static volatile String session;
    private static int lastPercent = -1;

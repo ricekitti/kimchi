@@ -57,7 +57,7 @@ public final class Activation {
          var4.setReadTimeout(8000);
          var4.setDoOutput(true);
          var4.setRequestProperty(S.d("SSPa336jim6DzuGKiJsmwcRHmHsKu3qi", 1754429309), S.d("L5ypHHJAqR/6pcuKzLZ2G9iQMgY7lrVofTDTm837WQw=", -192659672));
-         var4.setRequestProperty(S.d("prQabwCEml+n8PvoR4zDPJ1sqjg=", -672826431), S.d("lf8ZYsEXFgEs5A==", -334758977));
+         var4.setRequestProperty(S.d("prQabwCEml+n8PvoR4zDPJ1sqjg=", -672826431), S.d("lecZZcEVFhUs9R1M", -334758977));
 
          try (OutputStream var5 = var4.getOutputStream()) {
             var5.write(var3);
