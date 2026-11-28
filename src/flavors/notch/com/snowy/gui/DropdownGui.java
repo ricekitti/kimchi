@@ -141,7 +141,7 @@ final class DropdownGui extends axu {
    }
 
    public void a(int mouseX, int mouseY, float partial) {
-      this.scale = Math.min(0.72F, Math.min(this.l / (float)(GROUP_WIDTH + 24), this.m / 820.0F));
+      this.scale = Math.min(0.55F * Snowy.instance.getGuiConfig().scalePercent() / 80.0F, Math.min(this.l / (float)(GROUP_WIDTH + 24), this.m / 720.0F));
       this.screenW = Math.round(this.l / this.scale);
       this.screenH = Math.round(this.m / this.scale);
       int left = Math.max(12, (this.screenW - GROUP_WIDTH) / 2);
@@ -262,6 +262,15 @@ final class DropdownGui extends axu {
 
    private void drawProfiles(Panel panel, int mx, int my) {
       int y = 75;
+      rectangle(panel.x, y, WIDTH, ROW, 0xD0202020);
+      label("GUI scale", panel.x + 7, y + 6, 0xFFE5E5E5, 1.25F);
+      int percent = Snowy.instance.getGuiConfig().scalePercent();
+      label(Integer.toString(percent) + "%", panel.x + 112, y + 6, VALUE, 1.25F);
+      label("−", panel.x + 96, y + 5, 0xFFFFFFFF, 1.5F);
+      label("+", panel.x + WIDTH - 17, y + 5, 0xFFFFFFFF, 1.5F);
+      hits.add(new Hit(panel.x + 90, y, 20, ROW, panel, null, "scaleDown"));
+      hits.add(new Hit(panel.x + WIDTH - 23, y, 23, ROW, panel, null, "scaleUp"));
+      y += ROW;
       rectangle(panel.x, y, WIDTH, ROW, 0xB8262626);
       fit(showingBinds ? "← Configurations" : "⌨ View active binds", panel.x + 7, y + 6, WIDTH - 14, VALUE, 1.35F);
       hits.add(new Hit(panel.x, y, WIDTH, ROW, panel, null, "bindList"));
@@ -318,6 +327,12 @@ final class DropdownGui extends axu {
       if (hit == null) { searchFocus = false; naming = false; return; }
       if (hit.kind.equals("search")) { searchFocus = true; naming = false; return; }
       searchFocus = false;
+      if (hit.kind.equals("scaleDown") || hit.kind.equals("scaleUp")) {
+         Property value = Snowy.instance.getGuiConfig().scaleProp();
+         value.set(Math.max(50, Math.min(200, value.getInt() + (hit.kind.equals("scaleUp") ? 10 : -10))));
+         ClickGui.persist();
+         return;
+      }
       if (hit.kind.equals("bindList")) { showingBinds = !showingBinds; bindScroll = 0; return; }
       if (hit.kind.equals("add")) { naming = !naming; newName = ""; return; }
       if (hit.kind.equals("header")) { if (!closed.remove(hit.panel.title)) closed.add(hit.panel.title); return; }
