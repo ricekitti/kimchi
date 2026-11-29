@@ -206,7 +206,7 @@ public final class ClickGui extends axu {
          Conditions.message(S.d("lLqL8nSJgbE=", -734197685), S.d("Dm/XcW5mFn02k0GeMWNqLUHMTunJsg==", -122355437) + Licensing.status());
          return null;
       } else {
-         return (axu)(S.d("G6K/HBOKXbigj1PLZ0RJgQ==", 1964846814).equals(Snowy.instance.getGuiConfig().style()) ? new DropdownGui() : new ModernGui());
+         return new DropdownGui();
       }
    }
 
@@ -299,7 +299,6 @@ public final class ClickGui extends axu {
       final GuiConfig var6 = var0.getGuiConfig();
       Tab.Section var7 = var5.section(null, true);
       var7.settings.add(new Setting.Slider(var6.scaleProp(), null));
-      var7.settings.add(new Setting.Mode(var6.styleProp(), null));
       var7.settings.add(new Setting.Mode(var6.themeProp(), null));
       var7.settings.add(new Setting.Slider(var6.hueProp(), null).shownWhen(new Setting.BoolGetter() {
          @Override
@@ -1028,21 +1027,6 @@ public final class ClickGui extends axu {
       Tab.Section var80 = var79.section(null, true);
       var80.settings.add(new Setting.Slider(var78.highLatencyProp(), null));
       var80.settings.add(Setting.Toggle.of(var78.ignoreLimboProp(), null));
-      var80.settings
-         .add(
-            new Setting.Button(
-               S.d("BJxWKIUzSuU803YAoxzogxQGQkAnpvQx", 1691654922),
-               S.d("3F1FVa6SqalN77Mr7+POGP8HwPxLFpB6R57ej3DdAgL/6ulXuCBMEHhYUG2yzuxxjY2p/y+LO9fviPsy7o6l5g==", -525753542),
-               S.d("/QqrsgWnEqo=", 1890508727),
-               new Runnable() {
-                  @Override
-                  public void run() {
-                     ave var1 = ave.A();
-                     var1.a(new HudEditor(var1.m, var78, S.d("LKrbIwULaWJY+tqU3Fb4EldD05oH/B0YhGnX5TH8cR9EM47a", -2102823597)));
-                  }
-               }
-            )
-         );
       final Recovered_33 var81 = var0.getBuildLimit();
       Tab.Module var82 = var72.module(
          S.d("mLpF/eyOW1DQ7daxg7cbfQAR2ymMqg==", -120322129),
@@ -1067,27 +1051,6 @@ public final class ClickGui extends axu {
       Tab.Section var83 = var82.section(null, true);
       var83.settings.add(Setting.Toggle.of(var81.effectProp(), null));
       var83.settings.add(Setting.Toggle.of(var81.hudProp(), null));
-      var83.settings
-         .add(
-            new Setting.Button(
-                  S.d("eTDkYfrbwhKtPB7NDUQ/gnB5FWJA4sFh", -1498836040),
-                  S.d("0gxI+n6p0DPUc8lqWxBa4paeC4dBatO84zJLmnb/DWV8ZCq2mm+1GdF4N+kkWZxdpQ/OAwXygMVQJ+KHrpA+/bIGnZh3iAq3", -1026467333),
-                  S.d("fZL1/vwS76E=", -1360036949),
-                  new Runnable() {
-                     @Override
-                     public void run() {
-                        ave var1 = ave.A();
-                        var1.a(new HudEditor(var1.m, var81, S.d("hcC3oa3qrnwuh9Ay4t3oefv/iCWa9A==", 226107131)));
-                     }
-                  }
-               )
-               .shownWhen(new Setting.BoolGetter() {
-                  @Override
-                  public boolean get() {
-                     return var81.hudProp().getBoolean();
-                  }
-               })
-         );
       final o var84 = var0.getTrajectories();
       Tab.Module var85 = var72.module(
          S.d("WRcH27DGnPvEOxVlF0nksNs+RUut4Xj0", -382282336),
@@ -1429,21 +1392,6 @@ public final class ClickGui extends axu {
       var112.settings.add(Setting.Toggle.of(S.d("eL1wxAApzGHDXHamrYub1zSSRrg=", 787839140), var110.backgroundProp(), null));
       var112.settings.add(Setting.Toggle.of(S.d("J1XDieuFOqfl8s4HekEWcPfZJmMc1A==", 1606785925), var110.nameInColourProp(), null));
       var112.settings.add(new Setting.Slider(S.d("WCxfOLMa2LU8zg==", 464972681), var110.scaleProp(), null));
-      var112.settings
-         .add(
-            new Setting.Button(
-               S.d("X62jGgjkl15284jiA8QHgA==", 1985917806),
-               S.d("hfSnLNFaZ5DPJT+9F5GW4a8SiJpGECeUQwusFs2MnSvKEBAjnb0cak8Cec8Bmd7E+I88K7qIyCjA+8X9LUxHWA==", -1680477885),
-               S.d("Dah2w7VEg+g=", 524740708),
-               new Runnable() {
-                  @Override
-                  public void run() {
-                     ave var1 = ave.A();
-                     var1.a(new HudEditor(var1.m, var110, S.d("BF9i4/HKyh5NOJz2daXGcsMca7c=", -437207391)));
-                  }
-               }
-            )
-         );
       var112.settings.add(Setting.Toggle.of(S.d("UgSSCbzMQ/qM8g==", -296081229), var110.listSpeedProp(), null));
       var112.settings.add(Setting.Toggle.of(S.d("A4EbMZxokM8=", -1818384518), var110.listJumpProp(), null));
       var112.settings.add(Setting.Toggle.of(S.d("oqm7qrpHi0gW8Q==", -1954333402), var110.listRegenProp(), null));
@@ -1647,23 +1595,8 @@ public final class ClickGui extends axu {
       var131.settings.add(Setting.Toggle.of(var129.shouldPingProp(), null));
       var131.settings.add(Setting.Toggle.of(var129.tabIconProp(), null));
       var131.settings.add(new Setting.Slider(var129.thresholdProp(), null));
-      var131.settings.add(Setting.Toggle.of(var129.popupProp(), null));
+      var131.settings.add(Setting.Toggle.of("Notification alert", var129.popupProp(), null));
       var131.settings.add(Setting.Toggle.of(var129.nametagMarkProp(), null));
-      var131.settings
-         .add(
-            new Setting.Button(
-               S.d("oxZ4tcaNW1UCsPRx8Ap06ZcT8S9PbtSH4krO7g==", -1224695129),
-               S.d("ZTZ0aKSQqtU/lGPRzKXjWEMU84oDNQ/9pQ8Rs/6KeNinQ9JlEhk4niBwDfYZt28SzTD9MD+ns5H0ayXOb0Xn6CPG/sE=", 303457939),
-               S.d("X+x7b+/NUfY=", -240099594),
-               new Runnable() {
-                  @Override
-                  public void run() {
-                     ave var1 = ave.A();
-                     var1.a(new HudEditor(var1.m, var129, S.d("sYc99D775tksbLL383UIx2u5QKygBIj+3qGZmniF", 2045905560)));
-                  }
-               }
-            )
-         );
       Tab.Section var132 = var130.section(S.d("1o/GtUTTSpDqH2jm", -542664835), true);
       var132.settings.add(Setting.Toggle.of(var129.autoblockProp(), null));
       var132.settings.add(Setting.Toggle.of(var129.scaffoldProp(), null));
@@ -2233,27 +2166,6 @@ public final class ClickGui extends axu {
       var219.settings.add(new Setting.Mode(var218.displayProp(), null));
       var219.settings.add(Setting.Toggle.of(var218.showGameTimeProp(), null));
       var219.settings.add(Setting.Toggle.of(var218.showByItemsProp(), null));
-      var219.settings
-         .add(
-            new Setting.Button(
-                  S.d("5tTrrPtXfaAc0Y7YQAcFSlLl3u8i1yp/", 886884161),
-                  S.d("me+t8QCoSIy/tpmXBPD8BtEvWDP717/CNrmZZnhVMuCXrPzkjUa2eap4/nrWBh0s", -1703434231),
-                  S.d("zbnOJko2sWs=", -267137281),
-                  new Runnable() {
-                     @Override
-                     public void run() {
-                        ave var1 = ave.A();
-                        var1.a(new HudEditor(var1.m, var218, S.d("NPbzWIskyu0uOM/Tf2nooMn2dqZ2Mw1OWJE+34NcSjk=", 1401911837)));
-                     }
-                  }
-               )
-               .shownWhen(new Setting.BoolGetter() {
-                  @Override
-                  public boolean get() {
-                     return S.d("87sg8ur5", -469283685).equals(var218.displayProp().getString());
-                  }
-               })
-         );
       final Recovered_2p var185 = var0.getResourceTracker();
       Tab.Section var186 = var182.section(S.d("ng8PULy6Ck+pPmV5jsu8BYOiABEAbPSwXT39oeGints=", -1473325337), false);
       var186.settings.add(Setting.Toggle.of(S.d("AePQPW47C222h73bvmw=", -1530086856), var185.enabledProp(), null));
@@ -2323,21 +2235,6 @@ public final class ClickGui extends axu {
                      return var187.inNametagsProp().getBoolean() && S.d("uBlE6WS8fcLt3A==", -2105408660).equals(var187.nametagPosProp().getString());
                   }
                })
-         );
-      var188.settings
-         .add(
-            new Setting.Button(
-               S.d("muZBluuqXuC6aakwjQHG0wNUqMejlwEQ", 663470349),
-               S.d("wlSBlvEn8EW9vvVaHO5Ws4oXt0qertNUqn5loXRP6JxGZG3UByg3gVOkKtkGO6ne", -965194196),
-               S.d("1EKWuW69iNs=", 224551296),
-               new Runnable() {
-                  @Override
-                  public void run() {
-                     ave var1 = ave.A();
-                     var1.a(new HudEditor(var1.m, var187, S.d("KWcTliOIzL8C6DEqic7Cnd/Xk6pvX5lD230=", -1315621589)));
-                  }
-               }
-            )
          );
       final v var189 = var0.getLunarSpoofer();
       Tab.Module var190 = var116.module(
@@ -2540,6 +2437,22 @@ public final class ClickGui extends axu {
       }
 
       regroup(var1, var6);
+      for (Tab bedTab : (List<Tab>)var1) for (Tab.Module bed : bedTab.modules) {
+         if (!"Bed Wars".equalsIgnoreCase(bed.name)) continue;
+         ArrayList<String> items = new ArrayList<>();
+         for (Tab.Section section : bed.sections)
+            if (section.title != null && section.title.startsWith("Quick Buy -")) items.add(section.title);
+         bed.bedGroup = cfg().get("GUI", "Bed Wars Category", "Overview", "Choose which Bed Wars settings to show.",
+            new String[]{"Overview", "Alerts", "HUD", "Quick Buy", "Other"});
+         if (!items.isEmpty()) bed.bedItem = cfg().get("GUI", "Bed Wars Item", items.get(0),
+            "Choose a Quick Buy item.", items.toArray(new String[0]));
+         bed.bedBrowse = new Tab.Section(null, true);
+         bed.bedBrowse.settings.add(new Setting.Mode(bed.bedGroup, null));
+         if (bed.bedItem != null) bed.bedBrowse.settings.add(new Setting.Mode(bed.bedItem, null).shownWhen(new Setting.BoolGetter() {
+            @Override public boolean get() { return "Quick Buy".equals(bed.bedGroup.getString()); }
+         }));
+         bed.sections.add(0, bed.bedBrowse);
+      }
       favoritesTab = new Tab(S.d("/1m27pJXsM/nPs57NxQFS3gC", -1524119610));
       favoritesTab.aggregate = true;
       byte var221 = -1;
@@ -2652,7 +2565,7 @@ public final class ClickGui extends axu {
                var10.settings.add(modSetting(var9));
             }
 
-            if (var3 instanceof HudMovable) {
+            if (var3 instanceof HudMovable && !var3.name.equals("Final Kills HUD") && !var3.name.equals("Fall View")) {
                final HudMovable var12 = (HudMovable)var3;
                var11.section(S.d("I5tHwnKl2Hw3IMUb7g0SOg==", 1175174239), true)
                   .settings
@@ -2723,7 +2636,7 @@ public final class ClickGui extends axu {
          var6.settings.add(modSetting(var5));
       }
 
-      if (var1 instanceof HudMovable) {
+      if (var1 instanceof HudMovable && !var1.name.equals("Final Kills HUD") && !var1.name.equals("Fall View")) {
          final HudMovable var7 = (HudMovable)var1;
          var3.settings
             .add(
@@ -3489,6 +3402,36 @@ public final class ClickGui extends axu {
       return switchable;
    }
 
+   public static List<String> boundModuleNames() {
+      List<String> names = new ArrayList<>();
+      for (Tab.Module module : switchableModules())
+         if (module.setter != null && !names.contains(module.name)) names.add(module.name);
+      return names;
+   }
+
+   public static void boundSet(String name, boolean on) {
+      for (Tab.Module module : switchableModules()) {
+         if (module.name.equals(name) && module.setter != null && module.getter != null) {
+            if (module.getter.get() != on) module.setter.set(on);
+            markDirty();
+            return;
+         }
+      }
+   }
+
+   public static void boundToggle(String name) {
+      for (Tab.Module module : switchableModules()) {
+         if (module.name.equals(name) && module.setter != null && module.getter != null) {
+            boolean enabled = !module.getter.get();
+            module.setter.set(enabled);
+            markDirty();
+            persist();
+            Conditions.toggled(name, enabled);
+            return;
+         }
+      }
+   }
+
    private static Configuration cfg() {
       return Snowy.instance.getConfiguration();
    }
@@ -3999,6 +3942,27 @@ public final class ClickGui extends axu {
          this.keyProp = var1.keyProp(var2);
       }
 
+      private void loadConfig() {
+         final axu parent = ave.A().m;
+         final Runnable action = new Runnable() {
+            @Override public void run() {
+               ClickGui.configResult("Loaded " + config, profiles.load(config), false);
+            }
+         };
+         String active = this.profiles.lastLoaded();
+         if (active != null && active.equalsIgnoreCase(this.config)) action.run();
+         else ave.A().a(new ConfirmConfigChange(parent, this.config, false, action));
+      }
+
+      private void saveConfig() {
+         final axu parent = ave.A().m;
+         ave.A().a(new ConfirmConfigChange(parent, this.config, true, new Runnable() {
+            @Override public void run() {
+               ClickGui.configResult("Saved " + config, profiles.save(config), false);
+            }
+         }));
+      }
+
       @Override
       int modernHeight() {
          return 24;
@@ -4128,18 +4092,28 @@ public final class ClickGui extends axu {
             return true;
          } else if (var6 != 0) {
             return false;
+         } else if (inside(var4, var5, var1 + 22, var2, Math.max(24, var7[1] - (var1 + 22)), var8)) {
+            this.loadConfig();
+            return true;
          } else if (inside(var4, var5, var10, var11, 17, 17)) {
-            ClickGui.configResult(S.d("d68Q/ZvNfESL3jRZiZQ=", -443050860) + this.config + S.d("MtI=", -998563898), this.profiles.load(this.config), false);
+            this.loadConfig();
             return true;
          } else if (inside(var4, var5, var10 + 23, var11, 17, 17)) {
-            ClickGui.configResult(S.d("kgWTDcskpQfKG83i", -476864470) + this.config + S.d("smQ=", -487559614), this.profiles.save(this.config), false);
+            this.saveConfig();
             return true;
          } else if (inside(var4, var5, var10 + 46, var11, 17, 17)) {
             this.renaming = true;
             this.buffer = this.config;
             return true;
          } else if (inside(var4, var5, var10 + 69, var11, 17, 17)) {
-            ClickGui.configResult(S.d("c3xsHnfR4VlicougCj0lpw==", 1520091854) + this.config + S.d("D5w=", -639272069), this.profiles.delete(this.config), true);
+            final String configName = this.config;
+            final Profiles profiles = this.profiles;
+            ave client = ave.A();
+            client.a(new ConfirmConfigDelete(client.m, configName, new Runnable() {
+               @Override public void run() {
+                  ClickGui.configResult(S.d("c3xsHnfR4VlicougCj0lpw==", 1520091854) + configName + S.d("D5w=", -639272069), profiles.delete(configName), true);
+               }
+            }));
             return true;
          } else {
             return false;

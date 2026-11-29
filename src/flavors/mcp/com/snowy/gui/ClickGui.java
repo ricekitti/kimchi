@@ -211,7 +211,7 @@ public final class ClickGui extends GuiScreen {
          Conditions.message(S.d("05++sljeaPM=", -1297378864), S.d("j7SHjsGioF5oYzAd8l4qGwr+X4lbbQ==", 2012890699) + Licensing.status());
          return null;
       } else {
-         return (GuiScreen)(S.d("1MgNY7UbzE2NHqsAKmSh4w==", -150884727).equals(Snowy.instance.getGuiConfig().style()) ? new DropdownGui() : new ModernGui());
+         return new DropdownGui();
       }
    }
 
@@ -304,7 +304,6 @@ public final class ClickGui extends GuiScreen {
       final GuiConfig var6 = var0.getGuiConfig();
       Tab.Section var7 = var5.section(null, true);
       var7.settings.add(new Setting.Slider(var6.scaleProp(), null));
-      var7.settings.add(new Setting.Mode(var6.styleProp(), null));
       var7.settings.add(new Setting.Mode(var6.themeProp(), null));
       var7.settings.add(new Setting.Slider(var6.hueProp(), null).shownWhen(new Setting.BoolGetter() {
          @Override
@@ -1033,21 +1032,6 @@ public final class ClickGui extends GuiScreen {
       Tab.Section var80 = var79.section(null, true);
       var80.settings.add(new Setting.Slider(var78.highLatencyProp(), null));
       var80.settings.add(Setting.Toggle.of(var78.ignoreLimboProp(), null));
-      var80.settings
-         .add(
-            new Setting.Button(
-               S.d("6+Zl4+u19tcp26nx0ZTJOUEAZPrhMdE5", 1177474860),
-               S.d("rxflLUVeHhgkvWoPaBdmQoqslkrvQI8rUGv9kQKoiHwtIh9Yy4hi0LILjbdNRD/F8MAAYRUcHdcWwHurs0+D1g==", 1621877302),
-               S.d("XaeiHuOXmaw=", -1841977105),
-               new Runnable() {
-                  @Override
-                  public void run() {
-                     Minecraft var1 = Minecraft.getMinecraft();
-                     var1.displayGuiScreen(new HudEditor(var1.currentScreen, var78, S.d("d9RcIywu7fYhZMUqNN2eR0jYT6hlqg6pOir+uC9rK4FM81mi", -1619249561)));
-                  }
-               }
-            )
-         );
       final Recovered_1m var81 = var0.getBuildLimit();
       Tab.Module var82 = var72.module(
          S.d("bGilSd7d2gqry/ZlHh5boS6yr4+q5Q==", -2012407508),
@@ -1072,27 +1056,6 @@ public final class ClickGui extends GuiScreen {
       Tab.Section var83 = var82.section(null, true);
       var83.settings.add(Setting.Toggle.of(var81.effectProp(), null));
       var83.settings.add(Setting.Toggle.of(var81.hudProp(), null));
-      var83.settings
-         .add(
-            new Setting.Button(
-                  S.d("nHE09jSGZnQ/bnLbv1gYxkp7m/ncaCSJ", 621974362),
-                  S.d("8HT6EFZi/B3rcjvTKBEItt262oX20UQgRi3oqzmGU0MXvdW/KrBkYresIM1dYYjBcJwWj1mBA+2sYbej/gfwz3UASHpZQ1Uf", 215856720),
-                  S.d("3Vjf7f/rEuo=", -745016120),
-                  new Runnable() {
-                     @Override
-                     public void run() {
-                        Minecraft var1 = Minecraft.getMinecraft();
-                        var1.displayGuiScreen(new HudEditor(var1.currentScreen, var81, S.d("2ZZcAzTrW3UhSHuJZ3ohlZ7yt/rAQw==", -557752911)));
-                     }
-                  }
-               )
-               .shownWhen(new Setting.BoolGetter() {
-                  @Override
-                  public boolean get() {
-                     return var81.hudProp().getBoolean();
-                  }
-               })
-         );
       final Recovered_24 var84 = var0.getTrajectories();
       Tab.Module var85 = var72.module(
          S.d("GppsnKoy3JWmYXgiBbZUrjyEg6f0+ocP", -2068102627),
@@ -1434,21 +1397,6 @@ public final class ClickGui extends GuiScreen {
       var112.settings.add(Setting.Toggle.of(S.d("DrzLjEzP2bMLW3KDFY4TObnaGnM=", -1818703981), var110.backgroundProp(), null));
       var112.settings.add(Setting.Toggle.of(S.d("b1RPzschAAk6iaGP3waYXRTIVqywTQ==", 118934558), var110.nameInColourProp(), null));
       var112.settings.add(new Setting.Slider(S.d("KcwRveVvPD35iA==", -1551913136), var110.scaleProp(), null));
-      var112.settings
-         .add(
-            new Setting.Button(
-               S.d("VNJPw7SHIhtfT00P8i5hug==", 286912419),
-               S.d("faXYdDQXaaAul2vf59ZBHoofnaQTntakcZ2FUuhQIP9w5g4jJWmF3Zik1/YiuLuic2tDZB+3gjhuQhRFH4fdjQ==", 197631963),
-               S.d("OV2fdfzJ4f0=", -748382113),
-               new Runnable() {
-                  @Override
-                  public void run() {
-                     Minecraft var1 = Minecraft.getMinecraft();
-                     var1.displayGuiScreen(new HudEditor(var1.currentScreen, var110, S.d("40turC2F5pa7oXpXkEKMES+zjck=", -455068471)));
-                  }
-               }
-            )
-         );
       var112.settings.add(Setting.Toggle.of(S.d("UVfdk0Ae/excmQ==", -1687315100), var110.listSpeedProp(), null));
       var112.settings.add(Setting.Toggle.of(S.d("ZltSfm1RQ3U=", 21853439), var110.listJumpProp(), null));
       var112.settings.add(Setting.Toggle.of(S.d("beWNxJpj5oYLzA==", 2008001443), var110.listRegenProp(), null));
@@ -1652,23 +1600,8 @@ public final class ClickGui extends GuiScreen {
       var131.settings.add(Setting.Toggle.of(var129.shouldPingProp(), null));
       var131.settings.add(Setting.Toggle.of(var129.tabIconProp(), null));
       var131.settings.add(new Setting.Slider(var129.thresholdProp(), null));
-      var131.settings.add(Setting.Toggle.of(var129.popupProp(), null));
+      var131.settings.add(Setting.Toggle.of("Notification alert", var129.popupProp(), null));
       var131.settings.add(Setting.Toggle.of(var129.nametagMarkProp(), null));
-      var131.settings
-         .add(
-            new Setting.Button(
-               S.d("q6zYe+Cbyl1MyVmcBKNiwjxrw/q8jOUYKWlEVA==", -550262804),
-               S.d("E2+iCvzh9iCqTVdw0RIe49Yz8osDEeYeEoU6AY4SfeOKtYF8udjoMAktPqeOhEWujDtWYM6Aq31MB4XuncNaDMtD5kM=", -1101064332),
-               S.d("neRNbfDQGEY=", 1813937186),
-               new Runnable() {
-                  @Override
-                  public void run() {
-                     Minecraft var1 = Minecraft.getMinecraft();
-                     var1.displayGuiScreen(new HudEditor(var1.currentScreen, var129, S.d("cz95EQExHYSWN0LUzOmzCXF7w7z6ua/KbGbZpxm4", -1443207865)));
-                  }
-               }
-            )
-         );
       Tab.Section var132 = var130.section(S.d("tRZnwWimuqmWYpUn", -827409779), true);
       var132.settings.add(Setting.Toggle.of(var129.autoblockProp(), null));
       var132.settings.add(Setting.Toggle.of(var129.scaffoldProp(), null));
@@ -2238,27 +2171,6 @@ public final class ClickGui extends GuiScreen {
       var219.settings.add(new Setting.Mode(var218.displayProp(), null));
       var219.settings.add(Setting.Toggle.of(var218.showGameTimeProp(), null));
       var219.settings.add(Setting.Toggle.of(var218.showByItemsProp(), null));
-      var219.settings
-         .add(
-            new Setting.Button(
-                  S.d("4kMBy2q3MzvX5pIUB1X6ogN3c4KeDkH6", 1136562986),
-                  S.d("8aXdXWxeBuTKQh2O/bd8CYgQQARQvuM2hwMnQ/zc+Lh8GoQQMUkv2aYVddePI8Sz", -250081590),
-                  S.d("QTPSsOwUx8U=", -698177260),
-                  new Runnable() {
-                     @Override
-                     public void run() {
-                        Minecraft var1 = Minecraft.getMinecraft();
-                        var1.displayGuiScreen(new HudEditor(var1.currentScreen, var218, S.d("QU22+IEzE+Cj5TMIAIo41qe4a3sN3qIc4LxWQEa/tyo=", -625806247)));
-                     }
-                  }
-               )
-               .shownWhen(new Setting.BoolGetter() {
-                  @Override
-                  public boolean get() {
-                     return S.d("tFz5Pt5Q", 1984703050).equals(var218.displayProp().getString());
-                  }
-               })
-         );
       final Recovered_43 var185 = var0.getResourceTracker();
       Tab.Section var186 = var182.section(S.d("J7FH7QozZAj4RsAFp3ctwAAcOo4rHe84SAP8cJ6Tu30=", 1991427354), false);
       var186.settings.add(Setting.Toggle.of(S.d("s6b3ae5Zgk8KsIwtsec=", -1062063817), var185.enabledProp(), null));
@@ -2328,21 +2240,6 @@ public final class ClickGui extends GuiScreen {
                      return var187.inNametagsProp().getBoolean() && S.d("1hybV4HTNSqfHw==", -1024721643).equals(var187.nametagPosProp().getString());
                   }
                })
-         );
-      var188.settings
-         .add(
-            new Setting.Button(
-               S.d("rp585bfncymhDgP8Y+8cV2uJhcedbfb6", 1604477255),
-               S.d("2n6NS74gcThlByeEGVPFGvgQEy8W9SmpKABT4I3vN5cE3i0WNu+UsdHrAc1l2n9s", 1440868085),
-               S.d("TQVjVlLi3Ag=", 1716291166),
-               new Runnable() {
-                  @Override
-                  public void run() {
-                     Minecraft var1 = Minecraft.getMinecraft();
-                     var1.displayGuiScreen(new HudEditor(var1.currentScreen, var187, S.d("gcNq/0ir3u4uL3/tDmmXU1W6Q0h8lFvKThE=", 705088716)));
-                  }
-               }
-            )
          );
       final Recovered_2p var189 = var0.getLunarSpoofer();
       Tab.Module var190 = var116.module(
@@ -2545,6 +2442,22 @@ public final class ClickGui extends GuiScreen {
       }
 
       regroup(var1, var6);
+      for (Tab bedTab : (List<Tab>)var1) for (Tab.Module bed : bedTab.modules) {
+         if (!"Bed Wars".equalsIgnoreCase(bed.name)) continue;
+         ArrayList<String> items = new ArrayList<>();
+         for (Tab.Section section : bed.sections)
+            if (section.title != null && section.title.startsWith("Quick Buy -")) items.add(section.title);
+         bed.bedGroup = cfg().get("GUI", "Bed Wars Category", "Overview", "Choose which Bed Wars settings to show.",
+            new String[]{"Overview", "Alerts", "HUD", "Quick Buy", "Other"});
+         if (!items.isEmpty()) bed.bedItem = cfg().get("GUI", "Bed Wars Item", items.get(0),
+            "Choose a Quick Buy item.", items.toArray(new String[0]));
+         bed.bedBrowse = new Tab.Section(null, true);
+         bed.bedBrowse.settings.add(new Setting.Mode(bed.bedGroup, null));
+         if (bed.bedItem != null) bed.bedBrowse.settings.add(new Setting.Mode(bed.bedItem, null).shownWhen(new Setting.BoolGetter() {
+            @Override public boolean get() { return "Quick Buy".equals(bed.bedGroup.getString()); }
+         }));
+         bed.sections.add(0, bed.bedBrowse);
+      }
       favoritesTab = new Tab(S.d("LrNkabUInLiD/wWtPVRjBfHF", 265422103));
       favoritesTab.aggregate = true;
       byte var221 = -1;
@@ -2657,7 +2570,7 @@ public final class ClickGui extends GuiScreen {
                var10.settings.add(modSetting(var9));
             }
 
-            if (var3 instanceof HudMovable) {
+            if (var3 instanceof HudMovable && !var3.name.equals("Final Kills HUD") && !var3.name.equals("Fall View")) {
                final HudMovable var12 = (HudMovable)var3;
                var11.section(S.d("mlLP8iC0GHhoYp2NSJhP4w==", -820781084), true)
                   .settings
@@ -2728,7 +2641,7 @@ public final class ClickGui extends GuiScreen {
          var6.settings.add(modSetting(var5));
       }
 
-      if (var1 instanceof HudMovable) {
+      if (var1 instanceof HudMovable && !var1.name.equals("Final Kills HUD") && !var1.name.equals("Fall View")) {
          final HudMovable var7 = (HudMovable)var1;
          var3.settings
             .add(
@@ -3494,6 +3407,36 @@ public final class ClickGui extends GuiScreen {
       return switchable;
    }
 
+   public static List<String> boundModuleNames() {
+      List<String> names = new ArrayList<>();
+      for (Tab.Module module : switchableModules())
+         if (module.setter != null && !names.contains(module.name)) names.add(module.name);
+      return names;
+   }
+
+   public static void boundSet(String name, boolean on) {
+      for (Tab.Module module : switchableModules()) {
+         if (module.name.equals(name) && module.setter != null && module.getter != null) {
+            if (module.getter.get() != on) module.setter.set(on);
+            markDirty();
+            return;
+         }
+      }
+   }
+
+   public static void boundToggle(String name) {
+      for (Tab.Module module : switchableModules()) {
+         if (module.name.equals(name) && module.setter != null && module.getter != null) {
+            boolean enabled = !module.getter.get();
+            module.setter.set(enabled);
+            markDirty();
+            persist();
+            Conditions.toggled(name, enabled);
+            return;
+         }
+      }
+   }
+
    private static Configuration cfg() {
       return Snowy.instance.getConfiguration();
    }
@@ -4010,6 +3953,27 @@ public final class ClickGui extends GuiScreen {
          this.keyProp = var1.keyProp(var2);
       }
 
+      private void loadConfig() {
+         final GuiScreen parent = Minecraft.getMinecraft().currentScreen;
+         final Runnable action = new Runnable() {
+            @Override public void run() {
+               ClickGui.configResult("Loaded " + config, profiles.load(config), false);
+            }
+         };
+         String active = this.profiles.lastLoaded();
+         if (active != null && active.equalsIgnoreCase(this.config)) action.run();
+         else Minecraft.getMinecraft().displayGuiScreen(new ConfirmConfigChange(parent, this.config, false, action));
+      }
+
+      private void saveConfig() {
+         final GuiScreen parent = Minecraft.getMinecraft().currentScreen;
+         Minecraft.getMinecraft().displayGuiScreen(new ConfirmConfigChange(parent, this.config, true, new Runnable() {
+            @Override public void run() {
+               ClickGui.configResult("Saved " + config, profiles.save(config), false);
+            }
+         }));
+      }
+
       @Override
       int modernHeight() {
          return 24;
@@ -4139,18 +4103,28 @@ public final class ClickGui extends GuiScreen {
             return true;
          } else if (var6 != 0) {
             return false;
+         } else if (inside(var4, var5, var1 + 22, var2, Math.max(24, var7[1] - (var1 + 22)), var8)) {
+            this.loadConfig();
+            return true;
          } else if (inside(var4, var5, var10, var11, 17, 17)) {
-            ClickGui.configResult(S.d("e1cm6oSFSJQ17+CVgfY=", 1750602828) + this.config + S.d("5to=", -635205389), this.profiles.load(this.config), false);
+            this.loadConfig();
             return true;
          } else if (inside(var4, var5, var10 + 23, var11, 17, 17)) {
-            ClickGui.configResult(S.d("Bjhygi/P36YZ3Y1S", 418221687) + this.config + S.d("ggw=", -946023867), this.profiles.save(this.config), false);
+            this.saveConfig();
             return true;
          } else if (inside(var4, var5, var10 + 46, var11, 17, 17)) {
             this.renaming = true;
             this.buffer = this.config;
             return true;
          } else if (inside(var4, var5, var10 + 69, var11, 17, 17)) {
-            ClickGui.configResult(S.d("cWOdLapkdonIsOm19w/Cxg==", 621321222) + this.config + S.d("8ik=", -1733763750), this.profiles.delete(this.config), true);
+            final String configName = this.config;
+            final Profiles profiles = this.profiles;
+            Minecraft client = Minecraft.getMinecraft();
+            client.displayGuiScreen(new ConfirmConfigDelete(client.currentScreen, configName, new Runnable() {
+               @Override public void run() {
+                  ClickGui.configResult(S.d("cWOdLapkdonIsOm19w/Cxg==", 621321222) + configName + S.d("8ik=", -1733763750), profiles.delete(configName), true);
+               }
+            }));
             return true;
          } else {
             return false;

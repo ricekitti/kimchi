@@ -327,7 +327,8 @@ final class ModernGui extends GuiScreen {
 
       String var2 = chosen.get(this.choiceKey());
 
-      for (Tab.Module var4 : var1) {
+      for (Object item : var1) {
+         Tab.Module var4 = (Tab.Module)item;
          if (var4.name.equals(var2)) {
             return var4;
          }
@@ -782,7 +783,8 @@ final class ModernGui extends GuiScreen {
       String var32 = this.query();
       float var33 = this.sideY + 5 - var9;
 
-      for (Tab.Module var17 : var5) {
+      for (Object item : var5) {
+         Tab.Module var17 = (Tab.Module)item;
          boolean var18 = var17 == var6;
          boolean var19 = Setting.inside(var2, var3, (int)var11, (int)var33, (int)var12, var10)
             && Setting.inside(var2, var3, this.sideX, this.sideY, 172, this.sideH);
@@ -896,7 +898,8 @@ final class ModernGui extends GuiScreen {
       int var15 = var14 ? (this.contentW - 8) / 2 : this.contentW;
       float var16 = 1.0F;
 
-      for (ModernGui.Card var20 : var3) {
+      for (Object item : var3) {
+         ModernGui.Card var20 = (ModernGui.Card)item;
          var20.wide = !var14;
          var20.w = var15;
          var16 = Math.min(var16, this.scaleFor(var20.shown, var20.w - 26));
@@ -910,7 +913,8 @@ final class ModernGui extends GuiScreen {
       this.pageScale = var16;
       int[] var19 = new int[]{var2, var2};
 
-      for (ModernGui.Card var9 : var3) {
+      for (Object item : var3) {
+         ModernGui.Card var9 = (ModernGui.Card)item;
          int var10 = 28;
          int var11 = Math.round((var9.w - 26) / var16);
 
@@ -967,7 +971,8 @@ final class ModernGui extends GuiScreen {
       int var22 = (this.contentW - 28 - 16) / 2;
       float var23 = 1.0F;
 
-      for (ModernGui.Card var27 : var3) {
+      for (Object item : var3) {
+         ModernGui.Card var27 = (ModernGui.Card)item;
          var23 = Math.min(var23, this.scaleFor(var27.shown, var22));
       }
 
@@ -983,7 +988,8 @@ final class ModernGui extends GuiScreen {
          var11.subs.clear();
          int var13 = var28 + 28 + 4;
 
-         for (Object[] var15 : var12) {
+         for (Object item : var12) {
+            Object[] var15 = (Object[])item;
             List var16 = (List)var15[1];
             if (!var16.isEmpty()) {
                if (var15[0] != null) {
@@ -1333,7 +1339,7 @@ final class ModernGui extends GuiScreen {
          }
 
          float var25 = Math.min(1.0F, 0.55F + 0.45F * (float)var23 / 140.0F);
-         Object[] var26 = var7[var8.get(var22)];
+         Object[] var26 = var7[(Integer)var8.get(var22)];
          int var27 = (Integer)var26[1];
          int var28 = (Integer)var26[2];
          int var29 = (Integer)var26[3];
@@ -1344,7 +1350,8 @@ final class ModernGui extends GuiScreen {
          }
       }
 
-      for (int[] var35 : var21) {
+      for (Object item : var21) {
+         int[] var35 = (int[])item;
          var30.block(previewState(S.d("pc2mp5FZlXHOTb7fWggq0SpJrnw28q+X7VU=", -1696651316)), var35[0], var35[1], var35[2], var35[3] / 1000.0F);
       }
 
@@ -1404,7 +1411,8 @@ final class ModernGui extends GuiScreen {
       float var12 = this.pageScale;
       int[] var13 = Theme.guiStops();
 
-      for (ModernGui.Card var15 : var11) {
+      for (Object item : var11) {
+         ModernGui.Card var15 = (ModernGui.Card)item;
          if (var15.stack) {
             Setting var29 = this.drawStackedCard(var1, var2, var15, var9, var4, var5, var12, var10);
             var8 = var29 != null ? var29 : var8;
@@ -1521,7 +1529,7 @@ final class ModernGui extends GuiScreen {
          this.switchBox = null;
       }
 
-      if (var3.bind != null) {
+      if (false && var3.bind != null) {
          String var26 = var3.bind.chipText();
          int var30 = Math.max(40, var1.func_78256_a(var26) + 16);
          var14 -= var30;
@@ -1829,7 +1837,7 @@ final class ModernGui extends GuiScreen {
       }
 
       if (!var6.isEmpty() && var6.size() != var4.length) {
-         ArrayList var16 = new ArrayList();
+         ArrayList<String> var16 = new ArrayList<>();
 
          for (String var23 : var4) {
             if (var6.contains(var23)) {
@@ -1875,7 +1883,8 @@ final class ModernGui extends GuiScreen {
          List var11 = var1.func_78271_c(var7, 220);
          int var12 = 0;
 
-         for (String var14 : var11) {
+         for (Object item : var11) {
+            String var14 = (String)item;
             var12 = Math.max(var12, var1.func_78256_a(var14));
          }
 
@@ -1956,6 +1965,7 @@ final class ModernGui extends GuiScreen {
                   List var29 = this.listed();
                   if (var26 >= 0 && var26 < var29.size()) {
                      Tab.Module var31 = (Tab.Module)var29.get(var26);
+                     if (var3 == 2 && var31.setter != null) { GuiOpener.INSTANCE.open(new ModuleBindMenu(this, var31.name, var31.bind == null ? null : var31.bind.property())); return; }
                      boolean var32 = var14 >= this.sideX + 172 - 24;
                      if (var31.getter != null && (var3 == 1 || var3 == 0 && var32)) {
                         var31.setter.set(!var31.getter.get());
@@ -1968,6 +1978,7 @@ final class ModernGui extends GuiScreen {
                } else {
                   Tab.Module var21 = this.module();
                   if (var21 != null && Setting.inside(var14, var15, this.contentX, this.contentY, this.contentW, this.contentH)) {
+                     if (var3 == 2 && var21.setter != null) { GuiOpener.INSTANCE.open(new ModuleBindMenu(this, var21.name, var21.bind == null ? null : var21.bind.property())); return; }
                      if (this.modelBox != null
                         && (wornOnModel(var21) || S.d("6u4lgihHYISUONQ0UNisupnoBtc=", 1507048241).equals(var21.name))
                         && var3 == 0

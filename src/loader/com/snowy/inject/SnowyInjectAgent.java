@@ -30,7 +30,7 @@ public final class SnowyInjectAgent {
       if (started) {
          if (!injectAgain(inst, args)) {
             InjectLog.out("[Rice] already injected; ignoring a second attach.");
-            InjectLog.done("Already injected");
+            InjectLog.failed("Rice is already injected into this Minecraft process.");
          }
       } else {
          started = true;

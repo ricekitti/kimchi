@@ -24,6 +24,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -95,6 +97,8 @@ public final class Binds {
    private final List<Binds.Extra> extras = new ArrayList<>();
    private final Map<String, Property> extraKeys = new HashMap<>();
    private final Map<Mod, Property> modKeys = new HashMap<>();
+   private final Map<String, Property> multiKeys = new HashMap<>();
+   private final Set<String> heldMulti = new HashSet<>();
    private final Map<Property, Property> cycleKeys = new LinkedHashMap<>();
    private final Map<Property, Property> cycleOpts = new HashMap<>();
    private boolean cyclesLoaded;
@@ -682,6 +686,75 @@ public final class Binds {
       return var2;
    }
 
+   private Property multiKeyOf(String module) {
+      Property result = this.multiKeys.get(module);
+      if (result == null) {
+         result = this.configuration.get("Multi Binds", module, new String[0], "Additional regular and hold binds for " + module);
+         this.multiKeys.put(module, result);
+      }
+      return result;
+   }
+
+   public String[] multiBindings(String module) {
+      return this.multiKeyOf(module).getStringList();
+   }
+
+   public void migrateBinding(String module, Property old) {
+      if (old == null || old.getInt() == 0) return;
+      int code = old.getInt();
+      Property hold = this.holdOf(old);
+      String entry = code + ":" + (hold != null && hold.getBoolean() ? "H" : "T");
+      List<String> entries = new ArrayList<>(Arrays.asList(this.multiBindings(module)));
+      boolean exists = false;
+      for (String value : entries) if (value.startsWith(code + ":")) exists = true;
+      if (!exists) entries.add(entry);
+      this.multiKeyOf(module).set(entries.toArray(new String[0]));
+      old.set(0);
+      this.configuration.save();
+   }
+
+   public boolean toggleMultiBinding(String module, int code, boolean hold, Property old) {
+      this.migrateBinding(module, old);
+      List<String> entries = new ArrayList<>(Arrays.asList(this.multiBindings(module)));
+      boolean removed = entries.removeIf(value -> value.startsWith(code + ":"));
+      if (!removed) entries.add(code + ":" + (hold ? "H" : "T"));
+      this.multiKeyOf(module).set(entries.toArray(new String[0]));
+      this.configuration.save();
+      return !removed;
+   }
+
+   public void clearMultiBindings(String module, Property old) {
+      if (old != null) old.set(0);
+      this.multiKeyOf(module).set(new String[0]);
+      this.configuration.save();
+   }
+
+   private void pressMulti(int code) {
+      for (String module : ClickGui.boundModuleNames()) {
+         for (String entry : this.multiBindings(module)) {
+            String[] parts = entry.split(":", 2);
+            if (parts.length != 2) continue;
+            try {
+               if (Integer.parseInt(parts[0]) != code) continue;
+            } catch (NumberFormatException ignored) { continue; }
+            if (parts[1].equals("H")) {
+               this.heldMulti.add(module + ":" + code);
+               ClickGui.boundSet(module, true);
+            } else ClickGui.boundToggle(module);
+         }
+      }
+   }
+
+   private void releaseMulti(int code) {
+      for (String module : ClickGui.boundModuleNames()) {
+         if (this.heldMulti.remove(module + ":" + code)) {
+            boolean anotherHeld = false;
+            for (String held : this.heldMulti) if (held.startsWith(module + ":")) anotherHeld = true;
+            if (!anotherHeld) ClickGui.boundSet(module, false);
+         }
+      }
+   }
+
    private static Mod ownerOfMode(Property var0) {
       for (Mod var2 : Mods.all()) {
          for (Mod.Option var4 : var2.options()) {
@@ -910,6 +983,7 @@ public final class Binds {
    }
 
    private void released(int var1) {
+      this.releaseMulti(var1);
       for (Binds.Toggle var3 : this.toggles()) {
          if (var3.heldOn && var1 != 0 && var1 == var3.key.getInt()) {
             this.release(var3);
@@ -920,6 +994,7 @@ public final class Binds {
    private void pressed(int var1) {
       boolean[] var2 = this.states();
       this.pressedKey(var1);
+      if (var1 != this.clickGui.getInt()) this.pressMulti(var1);
       this.sounds(var2);
    }
 

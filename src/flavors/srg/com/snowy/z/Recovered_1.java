@@ -441,9 +441,7 @@ public final class Recovered_1 implements HudMovable {
                         + S.d("cZ0=", 900052045)
                   );
                   if (this.popup.getBoolean()) {
-                     this.popupName = var2.func_70005_c_();
-                     this.popupFlags = var3.describe();
-                     this.popupAt = System.currentTimeMillis();
+                     Snowy.instance.getModuleHud().pushCard("Anticheat", var2.func_70005_c_() + " - " + var3.describe(), false);
                   }
                }
             }
@@ -461,7 +459,7 @@ public final class Recovered_1 implements HudMovable {
             this.attributePlacements(var2);
             HashSet var4 = new HashSet();
 
-            for (EntityPlayer var6 : new ArrayList(var2.field_71441_e.field_73010_i)) {
+            for (EntityPlayer var6 : new ArrayList<EntityPlayer>(var2.field_71441_e.field_73010_i)) {
                if (var6 != null && var6 != var2.field_71439_g && !ignored(var2, var6)) {
                   UUID var7 = var6.func_110124_au();
                   var4.add(var7);
@@ -921,10 +919,8 @@ public final class Recovered_1 implements HudMovable {
             + S.d("0HM=", 1119773767)
       );
       if (this.popup.getBoolean()) {
-         this.popupName = var2.func_70005_c_();
-         this.popupFlags = var4.describe();
-         this.popupAt = System.currentTimeMillis();
-      }
+                     Snowy.instance.getModuleHud().pushCard("Anticheat", var2.func_70005_c_() + " - " + var4.describe(), false);
+                  }
 
       var1.field_71439_g.func_85030_a(S.d("GF6fnAwxv7Syc6RO3rZylz/KXXY=", 585415884), 1.0F, 0.5F);
    }
@@ -1117,9 +1113,7 @@ public final class Recovered_1 implements HudMovable {
    }
 
    public void samplePopup() {
-      this.popupName = S.d("I/M4XkIwRZN1DQ==", -596445711);
-      this.popupFlags = S.d("cn+L7zMCKhJ+QQLdNrKOh2E11jQBQt9BVSKyOPyVD+sUXO+9azpM2uSTOAyN7/FJ0EQ=", 1150378871);
-      this.popupAt = System.currentTimeMillis();
+      Snowy.instance.getModuleHud().pushCard("Anticheat", S.d("I/M4XkIwRZN1DQ==", -596445711) + " - " + S.d("cn+L7zMCKhJ+QQLdNrKOh2E11jQBQt9BVSKyOPyVD+sUXO+9azpM2uSTOAyN7/FJ0EQ=", 1150378871), false);
    }
 
    @Override

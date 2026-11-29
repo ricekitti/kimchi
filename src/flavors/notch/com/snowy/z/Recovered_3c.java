@@ -1,5 +1,7 @@
 package com.snowy.z;
 
+import net.minecraft.obf.*;
+
 import com.snowy.auth.S;
 import com.snowy.config.Configuration;
 import com.snowy.config.Property;
@@ -20,6 +22,13 @@ public final class Recovered_3c extends Mod {
    private final Property damaged;
    private final Property balance;
    private final Property payBack;
+   private final Property resetOnInput;
+   private final boolean[] keysDown = new boolean[256];
+   private final boolean[] buttonsDown = new boolean[5];
+   private boolean inputReady;
+   private int previousSlot = -1;
+   private long resetUntil;
+   private long resetRearmAt;
    private double ahead;
    private long lastFrame;
    private long lastTick = System.nanoTime();
@@ -76,6 +85,7 @@ public final class Recovered_3c extends Mod {
          S.d("oo0=", 1995600126),
          S.d("EsP6qb+TvxFCG3plpfoZVJ9PI979BnV76nRJHwhxWDUdJJ31nnKOnLyw9MGDZYcpcuUD7+rNcRMpuPWd", 27406797)
       );
+      this.resetOnInput = this.bool("Reset on Input", "reset_on_input", false, "Set Timer to 1x for one second after a new key press, mouse click, or hotbar switch.");
       this.shownWhen(this.payBack, this.whenOn(this.balance));
    }
 
@@ -99,6 +109,7 @@ public final class Recovered_3c extends Mod {
          long var4 = System.nanoTime();
          double var6 = this.lastFrame == 0L ? 0.0 : Math.min(250.0, (var4 - this.lastFrame) / 1000000.0);
          this.lastFrame = var4;
+         this.pollResetInput(var4, var2.h == null ? -1 : var2.h.bi.c);
          if (var3 != null) {
             if (var3.d < 1.0F && var4 - this.lastTick > 50000000L) {
                input(var2);
@@ -115,8 +126,30 @@ public final class Recovered_3c extends Mod {
                this.ahead = 0.0;
             }
 
+            if (this.resetOnInput.getBoolean() && var4 < this.resetUntil) var8 = 1.0F;
             var3.d = var8;
          }
+      }
+   }
+
+   private void pollResetInput(long now, int slot) {
+      boolean active = this.resetOnInput.getBoolean();
+      boolean changed = this.inputReady && this.previousSlot >= 0 && slot != this.previousSlot;
+      this.previousSlot = slot;
+      for (int key = 0; key < this.keysDown.length; key++) {
+         boolean down = Keyboard.isKeyDown(key);
+         if (this.inputReady && down && !this.keysDown[key]) changed = true;
+         this.keysDown[key] = down;
+      }
+      for (int button = 0; button < this.buttonsDown.length; button++) {
+         boolean down = Mouse.isButtonDown(button);
+         if (this.inputReady && down && !this.buttonsDown[button]) changed = true;
+         this.buttonsDown[button] = down;
+      }
+      this.inputReady = true;
+      if (active && changed && now >= this.resetRearmAt) {
+         this.resetUntil = now + 1000000000L;
+         this.resetRearmAt = this.resetUntil + 1000000000L;
       }
    }
 
@@ -137,7 +170,7 @@ public final class Recovered_3c extends Mod {
       if (var0.m != null) {
          try {
             var0.m.p();
-         } catch (IOException var3) {
+         } catch (RuntimeException var3) {
          }
       } else if (var0.h != null) {
          while (var0.m == null && Mouse.next()) {
@@ -194,5 +227,9 @@ public final class Recovered_3c extends Mod {
 
       this.ahead = 0.0;
       this.lastFrame = 0L;
+      this.resetUntil = 0L;
+      this.resetRearmAt = 0L;
+      this.inputReady = false;
+      this.previousSlot = -1;
    }
 }

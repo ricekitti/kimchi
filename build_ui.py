@@ -6,9 +6,11 @@ can be supplied explicitly or found in the local essential-loom Gradle cache.
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -80,9 +82,20 @@ def compile_ui(variant: str, game: Path, libraries: list[Path], workspace: Path,
     source = SOURCES / variant / "com" / "snowy" / "gui" / "DropdownGui.java"
     hud = SOURCES / variant / "com" / "snowy" / "gui" / "ModuleHud.java"
     click_gui = SOURCES / variant / "com" / "snowy" / "gui" / "ClickGui.java"
+    modern_gui = SOURCES / variant / "com" / "snowy" / "gui" / "ModernGui.java"
+    tab = SOURCES / variant / "com" / "snowy" / "gui" / "Tab.java"
+    bind_menu = SOURCES / variant / "com" / "snowy" / "gui" / "ModuleBindMenu.java"
+    confirm_delete = SOURCES / variant / "com" / "snowy" / "gui" / "ConfirmConfigDelete.java"
+    confirm_change = SOURCES / variant / "com" / "snowy" / "gui" / "ConfirmConfigChange.java"
+    config_prompts = SOURCES / variant / "com" / "snowy" / "gui" / "ConfigPrompts.java"
+    profiles = SOURCES / variant / "com" / "snowy" / "config" / "Profiles.java"
     command = SOURCES / variant / "com" / "snowy" / "gui" / "CommandSnowy.java"
     bed_name = {"notch": "t", "mcp": "Recovered_1l", "srg": "s", "ornithe": "s"}[variant]
     bed = SOURCES / variant / "com" / "snowy" / "z" / (bed_name + ".java")
+    anticheat_name = {"notch": "Recovered_0", "mcp": "Recovered_27", "srg": "Recovered_1", "ornithe": "Recovered_1"}[variant]
+    anticheat = SOURCES / variant / "com" / "snowy" / "z" / (anticheat_name + ".java")
+    timer_name = {"mcp": "z", "srg": "Recovered_3b", "ornithe": "Recovered_3c", "notch": "Recovered_3c"}[variant]
+    timer = SOURCES / variant / "com" / "snowy" / "z" / (timer_name + ".java")
     binds = SOURCES / variant / "com" / "snowy" / "Binds.java"
     licensing = SOURCES / variant / "com" / "snowy" / "auth" / "Licensing.java"
     presence = SOURCES / variant / "com" / "snowy" / "auth" / "Presence.java"
@@ -91,7 +104,12 @@ def compile_ui(variant: str, game: Path, libraries: list[Path], workspace: Path,
         "--release\n8\n-Xlint:-options\n-encoding\nUTF-8\n-sourcepath\n\"\"\n-cp\n\""
         + classpath.replace("\\", "/") + "\"\n-d\n\"" + output.as_posix()
         + "\"\n\"" + source.as_posix() + "\"\n\"" + hud.as_posix()
-        + "\"\n\"" + click_gui.as_posix() + "\"\n\"" + command.as_posix() + "\"\n\"" + bed.as_posix()
+        + "\"\n\"" + click_gui.as_posix() + "\"\n\"" + modern_gui.as_posix() + "\"\n\"" + tab.as_posix()
+        + "\"\n\"" + bind_menu.as_posix() + "\"\n\"" + confirm_delete.as_posix() + "\"\n\"" + confirm_change.as_posix()
+        + "\"\n\"" + profiles.as_posix() + "\"\n\"" + config_prompts.as_posix()
+        + "\"\n\"" + command.as_posix() + "\"\n\"" + bed.as_posix()
+        + "\"\n\"" + anticheat.as_posix()
+        + "\"\n\"" + timer.as_posix()
         + "\"\n\"" + binds.as_posix()
         + "\"\n\"" + licensing.as_posix()
         + "\"\n\"" + presence.as_posix() + "\"\n", encoding="utf-8"
@@ -107,6 +125,72 @@ def compile_ui(variant: str, game: Path, libraries: list[Path], workspace: Path,
     return archive
 
 
+def rice_chat_prefix(data: bytes, variant: str) -> bytes:
+    source = (SOURCES / variant / "com/snowy/util/Conditions.java").read_text(encoding="utf-8")
+    replacements: dict[bytes, bytes] = {}
+    targets: set[bytes] = set()
+    for encrypted, raw_seed in re.findall(r'S\.d\("([^"]+)",\s*(-?\d+)\)', source):
+        seed = int(raw_seed)
+        raw = base64.b64decode(encrypted)
+        chars = []
+        for index in range(len(raw) // 2):
+            mixed = (seed - index * 1640531527) & 0xFFFFFFFF
+            mixed ^= mixed >> 15
+            mixed = (mixed * 739982445) & 0xFFFFFFFF
+            mixed ^= mixed >> 13
+            chars.append(chr(((raw[2 * index] << 8) | raw[2 * index + 1]) ^ (mixed & 65535)))
+        decoded = "".join(chars)
+        if "\u2744" not in decoded:
+            continue
+        def encode(value: str) -> bytes:
+            encoded_bytes = bytearray()
+            for index, character in enumerate(value):
+                mixed = (seed - index * 1640531527) & 0xFFFFFFFF
+                mixed ^= mixed >> 15
+                mixed = (mixed * 739982445) & 0xFFFFFFFF
+                mixed ^= mixed >> 13
+                encoded_bytes.extend((ord(character) ^ (mixed & 65535)).to_bytes(2, "big"))
+            return base64.b64encode(encoded_bytes)
+
+        target = encode(decoded.replace("\u00a7b\u2744", "\u00a76\u00a7lR\u00a7e\u00a7li\u00a7f\u00a7lc\u00a7e\u00a7le"))
+        replacements[encrypted.encode("ascii")] = target
+        replacements[encode(decoded.replace("\u2744", "\u2668"))] = target
+        targets.add(target)
+    if len(targets) < 2:
+        raise RuntimeError(f"Rice chat prefix source constants missing in {variant}")
+
+    found: set[bytes] = set()
+    count = int.from_bytes(data[8:10], "big")
+    offset, index = 10, 1
+    output = bytearray(data[:10])
+    sizes = {3: 4, 4: 4, 5: 8, 6: 8, 7: 2, 8: 2, 9: 4, 10: 4,
+             11: 4, 12: 4, 15: 3, 16: 2, 17: 4, 18: 4, 19: 2, 20: 2}
+    while index < count:
+        tag = data[offset]
+        output.append(tag)
+        offset += 1
+        if tag == 1:
+            length = int.from_bytes(data[offset:offset + 2], "big")
+            value = data[offset + 2:offset + 2 + length]
+            replaced = replacements.get(value, value)
+            if replaced in targets:
+                found.add(replaced)
+            output.extend(len(replaced).to_bytes(2, "big"))
+            output.extend(replaced)
+            offset += 2 + length
+        else:
+            size = sizes[tag]
+            output.extend(data[offset:offset + size])
+            offset += size
+            if tag in (5, 6):
+                index += 1
+        index += 1
+    output.extend(data[offset:])
+    if len(found) < 2:
+        raise RuntimeError(f"Rice chat prefix constants missing in {variant} Conditions class")
+    return bytes(output)
+
+
 def patch_jar(variant: str, compiled: Path) -> None:
     target = FLAVORS / ("snowy-" + variant + ".jar")
     with zipfile.ZipFile(compiled) as jar:
@@ -114,13 +198,21 @@ def patch_jar(variant: str, compiled: Path) -> None:
     font_root = ROOT / "src" / "assets" / "adjust" / "font"
     for font_name in ("Tahoma.ttf", "TahomaBD.otf", "AdjustIcons.ttf"):
         changed["assets/rice/font/" + font_name] = (font_root / font_name).read_bytes()
+    config_root = ROOT / "src" / "assets" / "rice" / "configs"
+    for config_name in ("hvh", "closet"):
+        changed["assets/rice/configs/" + config_name + ".cfg"] = (config_root / (config_name + ".cfg")).read_bytes()
     temp = target.with_suffix(".ui-build.tmp")
     try:
         with zipfile.ZipFile(target) as original, zipfile.ZipFile(temp, "w") as output:
             for entry in original.infolist():
                 if entry.filename.startswith("com/snowy/gui/DropdownGui$") and entry.filename not in changed:
                     continue
-                output.writestr(entry, changed.pop(entry.filename, original.read(entry.filename)))
+                if entry.filename.startswith("com/snowy/gui/AllHudEditor"):
+                    continue
+                data = changed.pop(entry.filename, original.read(entry.filename))
+                if entry.filename == "com/snowy/util/Conditions.class":
+                    data = rice_chat_prefix(data, variant)
+                output.writestr(entry, data)
             for name, data in changed.items():
                 output.writestr(name, data)
         with zipfile.ZipFile(temp) as check:

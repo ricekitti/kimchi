@@ -1,5 +1,7 @@
 package com.snowy.gui;
 
+import net.minecraft.obf.*;
+
 import com.snowy.Binds;
 import com.snowy.Snowy;
 import com.snowy.auth.S;
@@ -178,7 +180,9 @@ final class ModernGui extends axu {
       boolean var2 = var1 && !this.glass;
       if (var2 && !this.blurred && bqs.O && this.j.o.f() == null) {
          try {
-            this.j.o.a(new jy(S.d("x256fmttzm8z7aK2jGUqRCkZ7re6KhW7I96SJy5nhlTskVL2CYrwxwcACpg=", 282078353)));
+            java.lang.reflect.Method effect = this.j.o.getClass().getDeclaredMethod("a", jy.class);
+            effect.setAccessible(true);
+            effect.invoke(this.j.o, new jy(S.d("x256fmttzm8z7aK2jGUqRCkZ7re6KhW7I96SJy5nhlTskVL2CYrwxwcACpg=", 282078353)));
             this.blurred = this.j.o.f() != null;
          } catch (Throwable var4) {
             this.blurred = false;
@@ -309,7 +313,8 @@ final class ModernGui extends axu {
 
       String var2 = chosen.get(this.choiceKey());
 
-      for (Tab.Module var4 : var1) {
+      for (Object item : var1) {
+         Tab.Module var4 = (Tab.Module)item;
          if (var4.name.equals(var2)) {
             return var4;
          }
@@ -490,7 +495,7 @@ final class ModernGui extends axu {
 
       bfl.F();
       if (var17 != null && var17 == ClickGui.overlay()) {
-         j.renderPreview(Snowy.instance.getOverlayManager().getConfig());
+         com.snowy.z.j.renderPreview(Snowy.instance.getOverlayManager().getConfig());
       }
 
       super.a(var1, var2, var3);
@@ -759,7 +764,8 @@ final class ModernGui extends axu {
       String var32 = this.query();
       float var33 = this.sideY + 5 - var9;
 
-      for (Tab.Module var17 : var5) {
+      for (Object item : var5) {
+         Tab.Module var17 = (Tab.Module)item;
          boolean var18 = var17 == var6;
          boolean var19 = Setting.inside(var2, var3, (int)var11, (int)var33, (int)var12, var10)
             && Setting.inside(var2, var3, this.sideX, this.sideY, 172, this.sideH);
@@ -873,7 +879,8 @@ final class ModernGui extends axu {
       int var15 = var14 ? (this.contentW - 8) / 2 : this.contentW;
       float var16 = 1.0F;
 
-      for (ModernGui.Card var20 : var3) {
+      for (Object item : var3) {
+         ModernGui.Card var20 = (ModernGui.Card)item;
          var20.wide = !var14;
          var20.w = var15;
          var16 = Math.min(var16, this.scaleFor(var20.shown, var20.w - 26));
@@ -887,7 +894,8 @@ final class ModernGui extends axu {
       this.pageScale = var16;
       int[] var19 = new int[]{var2, var2};
 
-      for (ModernGui.Card var9 : var3) {
+      for (Object item : var3) {
+         ModernGui.Card var9 = (ModernGui.Card)item;
          int var10 = 28;
          int var11 = Math.round((var9.w - 26) / var16);
 
@@ -944,7 +952,8 @@ final class ModernGui extends axu {
       int var22 = (this.contentW - 28 - 16) / 2;
       float var23 = 1.0F;
 
-      for (ModernGui.Card var27 : var3) {
+      for (Object item : var3) {
+         ModernGui.Card var27 = (ModernGui.Card)item;
          var23 = Math.min(var23, this.scaleFor(var27.shown, var22));
       }
 
@@ -960,7 +969,8 @@ final class ModernGui extends axu {
          var11.subs.clear();
          int var13 = var28 + 28 + 4;
 
-         for (Object[] var15 : var12) {
+         for (Object item : var12) {
+            Object[] var15 = (Object[])item;
             List var16 = (List)var15[1];
             if (!var16.isEmpty()) {
                if (var15[0] != null) {
@@ -1310,7 +1320,7 @@ final class ModernGui extends axu {
          }
 
          float var25 = Math.min(1.0F, 0.55F + 0.45F * (float)var23 / 140.0F);
-         Object[] var26 = var7[var8.get(var22)];
+         Object[] var26 = var7[(Integer)var8.get(var22)];
          int var27 = (Integer)var26[1];
          int var28 = (Integer)var26[2];
          int var29 = (Integer)var26[3];
@@ -1321,7 +1331,8 @@ final class ModernGui extends axu {
          }
       }
 
-      for (int[] var35 : var21) {
+      for (Object item : var21) {
+         int[] var35 = (int[])item;
          var30.block(previewState(S.d("k0TvaNs/m04ePl4O6s4/O1xlrhvBe4nyuCc=", 863176677)), var35[0], var35[1], var35[2], var35[3] / 1000.0F);
       }
 
@@ -1379,7 +1390,8 @@ final class ModernGui extends axu {
       float var12 = this.pageScale;
       int[] var13 = Theme.guiStops();
 
-      for (ModernGui.Card var15 : var11) {
+      for (Object item : var11) {
+         ModernGui.Card var15 = (ModernGui.Card)item;
          if (var15.stack) {
             Setting var29 = this.drawStackedCard(var1, var2, var15, var9, var4, var5, var12, var10);
             var8 = var29 != null ? var29 : var8;
@@ -1496,7 +1508,7 @@ final class ModernGui extends axu {
          this.switchBox = null;
       }
 
-      if (var3.bind != null) {
+      if (false && var3.bind != null) {
          String var26 = var3.bind.chipText();
          int var30 = Math.max(40, var1.a(var26) + 16);
          var14 -= var30;
@@ -1804,7 +1816,7 @@ final class ModernGui extends axu {
       }
 
       if (!var6.isEmpty() && var6.size() != var4.length) {
-         ArrayList var16 = new ArrayList();
+         ArrayList<String> var16 = new ArrayList<>();
 
          for (String var23 : var4) {
             if (var6.contains(var23)) {
@@ -1850,7 +1862,8 @@ final class ModernGui extends axu {
          List var11 = var1.c(var7, 220);
          int var12 = 0;
 
-         for (String var14 : var11) {
+         for (Object item : var11) {
+            String var14 = (String)item;
             var12 = Math.max(var12, var1.a(var14));
          }
 
@@ -1877,7 +1890,7 @@ final class ModernGui extends axu {
       }
    }
 
-   protected void a(int var1, int var2, int var3) throws IOException {
+   protected void a(int var1, int var2, int var3) {
       for (Tab var5 : this.tabs()) {
          for (Setting var7 : var5.allSettings()) {
             if (var7 instanceof Setting.Bind && ((Setting.Bind)var7).mousePressed(var3)) {
@@ -1887,7 +1900,7 @@ final class ModernGui extends axu {
       }
 
       if (var3 >= 2 && Snowy.instance.getBinds().clickGui().getInt() == var3 - 100) {
-         this.j.a(null);
+         this.j.a((axu)null);
       } else {
          this.layout();
          int var14 = this.ui(var1);
@@ -1912,7 +1925,7 @@ final class ModernGui extends axu {
                   this.search = "";
                }
             } else if (Setting.inside(var14, var15, this.closeBox[0], this.closeBox[1], this.closeBox[2], this.closeBox[3])) {
-               this.j.a(null);
+               this.j.a((axu)null);
             } else {
                int[][] var17 = this.categoryBoxes();
 
@@ -1931,6 +1944,7 @@ final class ModernGui extends axu {
                   List var29 = this.listed();
                   if (var26 >= 0 && var26 < var29.size()) {
                      Tab.Module var31 = (Tab.Module)var29.get(var26);
+                     if (var3 == 2 && var31.setter != null) { GuiOpener.INSTANCE.open(new ModuleBindMenu(this, var31.name, var31.bind == null ? null : var31.bind.property())); return; }
                      boolean var32 = var14 >= this.sideX + 172 - 24;
                      if (var31.getter != null && (var3 == 1 || var3 == 0 && var32)) {
                         var31.setter.set(!var31.getter.get());
@@ -1943,6 +1957,7 @@ final class ModernGui extends axu {
                } else {
                   Tab.Module var21 = this.module();
                   if (var21 != null && Setting.inside(var14, var15, this.contentX, this.contentY, this.contentW, this.contentH)) {
+                     if (var3 == 2 && var21.setter != null) { GuiOpener.INSTANCE.open(new ModuleBindMenu(this, var21.name, var21.bind == null ? null : var21.bind.property())); return; }
                      if (this.modelBox != null
                         && (wornOnModel(var21) || S.d("SibSoNUQl1NX50wSMmW3QODnSHM=", 497930083).equals(var21.name))
                         && var3 == 0
@@ -2078,7 +2093,7 @@ final class ModernGui extends axu {
       }
    }
 
-   public void k() throws IOException {
+   public void k() {
       super.k();
       int var1 = Mouse.getEventDWheel();
       if (var1 != 0) {
@@ -2127,7 +2142,7 @@ final class ModernGui extends axu {
       }
    }
 
-   protected void a(char var1, int var2) throws IOException {
+   protected void a(char var1, int var2) {
       if (ColorPicker.active() != null) {
          if (ColorPicker.active().keyTyped(var1, var2)) {
             return;
@@ -2217,7 +2232,7 @@ final class ModernGui extends axu {
          int var7 = Snowy.instance.getBinds().clickGui().getInt();
          if (var2 != 0 && var2 == var7) {
             Binds.swallowNextGuiKey();
-            this.j.a(null);
+            this.j.a((axu)null);
          } else if (var2 == 200 || var2 == 208) {
             this.moveChoice(var2 == 200 ? -1 : 1);
          } else if ((var2 == 203 || var2 == 205) && this.query().isEmpty()) {

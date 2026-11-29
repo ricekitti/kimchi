@@ -1,7 +1,10 @@
 package com.snowy.config;
 
 import com.snowy.auth.S;
+import com.snowy.gui.ConfigPrompts;
 import java.io.File;
+import java.io.InputStream;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -34,6 +37,8 @@ public final class Profiles {
    public Profiles(Configuration var1, File var2) {
       this.configuration = var1;
       this.dir = var2;
+      this.installBundled("hvh");
+      this.installBundled("closet");
       var1.getCategory(S.d("X9rTGItBVzN68fBFpl8=", -139912762)).remove(S.d("EJ0acRCkDelnB4a1UErHYEUDTqrfXytAjA8=", 1532578148));
       this.name = var1.get(
          S.d("AFkAhyaUX8agmBADijE=", -1352095700),
@@ -55,6 +60,18 @@ public final class Profiles {
 
    public Property nameProp() {
       return this.name;
+   }
+
+   private void installBundled(String name) {
+      File target = new File(this.dir, name + ".cfg");
+      if (target.exists()) return;
+      try (InputStream source = Profiles.class.getResourceAsStream("/assets/rice/configs/" + name + ".cfg")) {
+         if (source != null && (this.dir.isDirectory() || this.dir.mkdirs())) {
+            Files.copy(source, target.toPath());
+            this.listed = null;
+         }
+      } catch (Exception ignored) {
+      }
    }
 
    public File dir() {
@@ -136,6 +153,7 @@ public final class Profiles {
 
    public String create(String var1) {
       var1 = var1 == null ? null : var1.trim();
+      if ("Default".equalsIgnoreCase(var1)) return "Default is built in and cannot be overwritten.";
       if (!usable(var1)) {
          return S.d(
             "AGDH+rszUXfM08u0vvD4jq051QTuKi4kc3INCyvSEOA7HxKF0wdGxEHGtX/PS4iRvzpNjr/Gue4ve1IHCG2ULF2yaQAXIwdUJKJLh9a7anMuVtw+9ydFfQDGu/lkNC+xteuxbgWdHWBo5gel9lg=",
@@ -160,6 +178,7 @@ public final class Profiles {
    }
 
    public String save(String var1) {
+      if ("Default".equalsIgnoreCase(var1)) return "Default is built in and cannot be overwritten.";
       if (!usable(var1)) {
          return S.d("n3v4FBYbgME6710J5to0iNnOfcfwSaagAS50upL23scak1LX", 898827977);
       }
@@ -191,6 +210,10 @@ public final class Profiles {
    }
 
    public String load(String var1) {
+      if ("Default".equalsIgnoreCase(var1)) {
+         this.resetToDefaults();
+         return null;
+      }
       File var2 = this.file(var1);
       if (usable(var1) && var2.isFile()) {
          Configuration var3 = new Configuration(var2);
@@ -265,6 +288,8 @@ public final class Profiles {
             this.defaultConfig.set(var2);
          }
 
+         if (var1.equals(this.lastLoaded)) this.lastLoaded = var2;
+
          this.renames.remove(var1);
          this.configuration.save();
          return null;
@@ -281,6 +306,8 @@ public final class Profiles {
             this.defaultConfig.set("");
          }
 
+         if (var1.equals(this.lastLoaded)) this.lastLoaded = null;
+
          this.renames.remove(var1);
          this.configuration.save();
          return null;
@@ -293,7 +320,28 @@ public final class Profiles {
       String var1 = this.defaultConfig.getString();
       if (var1 != null && !var1.isEmpty() && this.file(var1).isFile()) {
          this.load(var1);
+      } else {
+         this.resetToDefaults();
       }
+   }
+
+   public void resetToDefaults() {
+      for (String category : new ArrayList<>(this.configuration.getCategoryNames())) {
+         if (SKIPPED.contains(category)) continue;
+         for (Property property : this.configuration.getCategory(category).getOrderedValues()) {
+            if (property.global) continue;
+            if ("Enabled".equalsIgnoreCase(property.getName()) && property.isBooleanValue()) {
+               property.set(false);
+            } else if (property.isList()) {
+               property.set(property.getDefaults());
+            } else if (property.getDefault() != null) {
+               property.set(property.getDefault());
+            }
+         }
+      }
+      this.configuration.save();
+      this.lastLoaded = "Default";
+      for (Runnable callback : this.loaded) callback.run();
    }
 
    public String onKey(int var1) {
@@ -304,7 +352,8 @@ public final class Profiles {
       for (String var3 : this.list()) {
          Property var4 = this.configuration.hasKey(S.d("A5C05G/HPurfpjZfIpAYeB3sAXM=", 2050381201), var3) ? this.keyProp(var3) : null;
          if (var4 != null && var4.getInt(0) == var1) {
-            return this.load(var3) == null ? var3 : null;
+            ConfigPrompts.load(var3);
+            return null;
          }
       }
 

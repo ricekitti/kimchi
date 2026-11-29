@@ -1,5 +1,7 @@
 package com.snowy.z;
 
+import net.minecraft.obf.*;
+
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -416,9 +418,7 @@ public final class Recovered_0 implements HudMovable {
                         + S.d("YBc=", -1612701987)
                   );
                   if (this.popup.getBoolean()) {
-                     this.popupName = var2.e_();
-                     this.popupFlags = var3.describe();
-                     this.popupAt = System.currentTimeMillis();
+                     Snowy.instance.getModuleHud().pushCard("Anticheat", var2.e_() + " - " + var3.describe(), false);
                   }
                }
             }
@@ -436,7 +436,7 @@ public final class Recovered_0 implements HudMovable {
             this.attributePlacements(var2);
             HashSet var4 = new HashSet();
 
-            for (wn var6 : new ArrayList(var2.f.j)) {
+            for (wn var6 : new ArrayList<wn>(var2.f.j)) {
                if (var6 != null && var6 != var2.h && !ignored(var2, var6)) {
                   UUID var7 = var6.aK();
                   var4.add(var7);
@@ -884,10 +884,8 @@ public final class Recovered_0 implements HudMovable {
             + S.d("K68=", 1946838551)
       );
       if (this.popup.getBoolean()) {
-         this.popupName = var2.e_();
-         this.popupFlags = var4.describe();
-         this.popupAt = System.currentTimeMillis();
-      }
+                     Snowy.instance.getModuleHud().pushCard("Anticheat", var2.e_() + " - " + var4.describe(), false);
+                  }
 
       var1.h.a(S.d("ebkujhHknY+8YbJ/eSfiPslBIiI=", -2083954968), 1.0F, 0.5F);
    }
@@ -1076,9 +1074,7 @@ public final class Recovered_0 implements HudMovable {
    }
 
    public void samplePopup() {
-      this.popupName = S.d("EhzzVpuU7BY31g==", -391464697);
-      this.popupFlags = S.d("aDfd0W9T7/TDpJrBJoYgkre8PShslCSD31KJySuyEqT9SAAp7HHsMTndEeTDeq2AD5U=", 1174770853);
-      this.popupAt = System.currentTimeMillis();
+      Snowy.instance.getModuleHud().pushCard("Anticheat", S.d("EhzzVpuU7BY31g==", -391464697) + " - " + S.d("aDfd0W9T7/TDpJrBJoYgkre8PShslCSD31KJySuyEqT9SAAp7HHsMTndEeTDeq2AD5U=", 1174770853), false);
    }
 
    @Override

@@ -10,12 +10,29 @@
 #define FOOTER_SIZE 48
 static const unsigned char MAGIC[8] = {'R', 'I', 'C', 'E', 'J', 'A', 'R', '1'};
 
+static void prepare_console(void) {
+    SetConsoleTitleW(L"Rice Injector | Minecraft 1.8.9");
+    HANDLE output = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD mode;
+    if (output != INVALID_HANDLE_VALUE && GetConsoleMode(output, &mode)
+        && SetConsoleMode(output, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING)) {
+        SetConsoleOutputCP(CP_UTF8);
+        SetEnvironmentVariableW(L"RICE_COLOR", L"1");
+        CONSOLE_SCREEN_BUFFER_INFO info;
+        if (GetConsoleScreenBufferInfo(output, &info)) {
+            wchar_t width[16], height[16];
+            swprintf(width, 16, L"%d", info.srWindow.Right - info.srWindow.Left + 1);
+            swprintf(height, 16, L"%d", info.srWindow.Bottom - info.srWindow.Top + 1);
+            SetEnvironmentVariableW(L"RICE_CONSOLE_WIDTH", width);
+            SetEnvironmentVariableW(L"RICE_CONSOLE_HEIGHT", height);
+        }
+    }
+}
+
 static void pause_if_new_console(void) {
     DWORD processes[4];
     if (GetConsoleProcessList(processes, 4) <= 1) {
-        fputs("\nPress Enter to close this window.", stdout);
-        fflush(stdout);
-        getchar();
+        Sleep(5000);
     }
 }
 
@@ -134,6 +151,7 @@ static const wchar_t *argument_tail(void) {
 }
 
 int wmain(void) {
+    prepare_console();
     wchar_t self[32768], jar[MAX_PATH], java[MAX_PATH];
     DWORD length = GetModuleFileNameW(NULL, self, 32768);
     if (!length || length >= 32768 || !unpack_jar(self, jar, MAX_PATH)) {
@@ -147,10 +165,10 @@ int wmain(void) {
         return 1;
     }
     const wchar_t *tail = argument_tail();
-    size_t needed = wcslen(java) + wcslen(jar) + wcslen(tail) + 32;
+    size_t needed = wcslen(java) + wcslen(jar) + wcslen(tail) + 64;
     wchar_t *command = (wchar_t *)calloc(needed, sizeof(wchar_t));
     if (!command) return 1;
-    swprintf(command, needed, L"\"%ls\" -jar \"%ls\" %ls", java, jar, tail);
+    swprintf(command, needed, L"\"%ls\" -Dfile.encoding=UTF-8 -jar \"%ls\" %ls", java, jar, tail);
     STARTUPINFOW startup;
     PROCESS_INFORMATION process;
     ZeroMemory(&startup, sizeof(startup));
@@ -168,6 +186,5 @@ int wmain(void) {
     DWORD exit_code = 1;
     GetExitCodeProcess(process.hProcess, &exit_code);
     CloseHandle(process.hProcess);
-    pause_if_new_console();
     return (int)exit_code;
 }

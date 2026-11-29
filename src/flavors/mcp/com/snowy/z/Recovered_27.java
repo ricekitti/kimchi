@@ -437,9 +437,7 @@ public final class Recovered_27 implements HudMovable {
                         + S.d("4pw=", 1841753798)
                   );
                   if (this.popup.getBoolean()) {
-                     this.popupName = var2.getName();
-                     this.popupFlags = var3.describe();
-                     this.popupAt = System.currentTimeMillis();
+                     Snowy.instance.getModuleHud().pushCard("Anticheat", var2.getName() + " - " + var3.describe(), false);
                   }
                }
             }
@@ -457,7 +455,7 @@ public final class Recovered_27 implements HudMovable {
             this.attributePlacements(var2);
             HashSet var4 = new HashSet();
 
-            for (EntityPlayer var6 : new ArrayList(var2.theWorld.playerEntities)) {
+            for (EntityPlayer var6 : new ArrayList<EntityPlayer>(var2.theWorld.playerEntities)) {
                if (var6 != null && var6 != var2.thePlayer && !ignored(var2, var6)) {
                   UUID var7 = var6.getUniqueID();
                   var4.add(var7);
@@ -908,10 +906,8 @@ public final class Recovered_27 implements HudMovable {
             + S.d("iqY=", 711860735)
       );
       if (this.popup.getBoolean()) {
-         this.popupName = var2.getName();
-         this.popupFlags = var4.describe();
-         this.popupAt = System.currentTimeMillis();
-      }
+                     Snowy.instance.getModuleHud().pushCard("Anticheat", var2.getName() + " - " + var4.describe(), false);
+                  }
 
       var1.thePlayer.playSound(S.d("TCAX0nIuSavMvXvZBJulnLKuOjU=", 2032778467), 1.0F, 0.5F);
    }
@@ -1104,9 +1100,7 @@ public final class Recovered_27 implements HudMovable {
    }
 
    public void samplePopup() {
-      this.popupName = S.d("qDI9Ck327gPKaA==", -1627993606);
-      this.popupFlags = S.d("RlAVY/h6HLKdr0CYaQPdrqGSWJYF27njwXTMLe4z5F1kZr1frNHKbt9F91/31j2ccJw=", -896578856);
-      this.popupAt = System.currentTimeMillis();
+      Snowy.instance.getModuleHud().pushCard("Anticheat", S.d("qDI9Ck327gPKaA==", -1627993606) + " - " + S.d("RlAVY/h6HLKdr0CYaQPdrqGSWJYF27njwXTMLe4z5F1kZr1frNHKbt9F91/31j2ccJw=", -896578856), false);
    }
 
    @Override

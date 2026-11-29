@@ -68,7 +68,7 @@ final class Tab {
    }
 
    private static int eyeX(C_23014920 var0, Tab.Module var1, int var2, int var3) {
-      int var4 = var1.bind != null ? bindBox(var0, var1, var2, var3)[0] - 6 : switchX(var1, var2, var3) - 6;
+      int var4 = switchX(var1, var2, var3) - 6;
       return var4 - 9;
    }
 
@@ -80,7 +80,7 @@ final class Tab {
             Tab.Hit var20 = new Tab.Hit();
             var20.module = var9;
             var20.onSwitch = var9.getter != null && var2 >= switchX(var9, var4, var6);
-            if (var9.bind != null) {
+            if (false && var9.bind != null) {
                int[] var21 = bindBox(var1, var9, var4, var6);
                var20.onBind = var2 >= var21[0] - 3 && var2 < var21[0] + var21[1] + 3;
             }
@@ -161,7 +161,7 @@ final class Tab {
          }
 
          var1.m_27673420(var11.name, var2 + 16, var26 + 5, -1);
-         if (var11.bind != null) {
+         if (false && var11.bind != null) {
             int[] var15 = bindBox(var1, var11, var2, var4);
             boolean var16 = var7 && Setting.inside(var5, var6, var15[0] - 3, var26, var15[1] + 6, 18);
             int var17 = var11.bind.isFocused() ? Theme.ACCENT : (!var11.bind.clashes().isEmpty() ? -10166 : (var16 ? Theme.TEXT : Theme.ACCENT_TEXT));
@@ -293,6 +293,9 @@ final class Tab {
       final List<Tab.Section> sections = new ArrayList<>();
       boolean config;
       boolean stacked;
+      Property bedGroup;
+      Property bedItem;
+      Tab.Section bedBrowse;
       Setting.Bind bind;
       Property listed;
       boolean expanded = false;
@@ -430,8 +433,30 @@ final class Tab {
          return var1 + 3;
       }
 
+      private boolean showBedSection(Tab.Section section) {
+         if (this.bedGroup == null || section == this.bedBrowse) return true;
+         String name = section.title == null ? "" : section.title;
+         String group = this.bedGroup.getString();
+         if (group.equals("Quick Buy"))
+            return name.startsWith("Quick Buy -") && this.bedItem != null && name.equals(this.bedItem.getString());
+         if (name.startsWith("Quick Buy -")) return false;
+         if (group.equals("Alerts")) return name.contains("Alert");
+         if (group.equals("HUD")) return name.contains("HUD");
+         if (group.equals("Overview")) return name.isEmpty() || name.equals("Quick Buy") || name.equals("Quick Shop");
+         return !name.isEmpty() && !name.contains("Alert") && !name.contains("HUD")
+            && !name.equals("Quick Buy") && !name.equals("Quick Shop");
+      }
+
       List<Tab.Placed> layout(int var1, int var2, int var3) {
          ArrayList var4 = new ArrayList();
+         if (this.bedGroup != null) {
+            int y = var2;
+            for (Tab.Section section : this.sections) if (showBedSection(section)) {
+               var4.add(new Tab.Placed(section, var1, y, var3));
+               y += Tab.sectionHeight(section);
+            }
+            return var4;
+         }
          if (this.sections.size() > 2) {
             int var11 = (var3 - 6) / 2;
             int[] var12 = new int[]{var1, var1 + var11 + 6};

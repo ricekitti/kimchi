@@ -437,9 +437,7 @@ public final class Recovered_1 implements HudMovable {
                         + S.d("6hQ=", 1300045231)
                   );
                   if (this.popup.getBoolean()) {
-                     this.popupName = var2.m_98997855();
-                     this.popupFlags = var3.describe();
-                     this.popupAt = System.currentTimeMillis();
+                     Snowy.instance.getModuleHud().pushCard("Anticheat", var2.m_98997855() + " - " + var3.describe(), false);
                   }
                }
             }
@@ -457,7 +455,7 @@ public final class Recovered_1 implements HudMovable {
             this.attributePlacements(var2);
             HashSet var4 = new HashSet();
 
-            for (C_40996800 var6 : new ArrayList(var2.f_26407825.f_51003174)) {
+            for (C_40996800 var6 : new ArrayList<C_40996800>(var2.f_26407825.f_51003174)) {
                if (var6 != null && var6 != var2.f_28396371 && !ignored(var2, var6)) {
                   UUID var7 = var6.m_90846921();
                   var4.add(var7);
@@ -633,7 +631,7 @@ public final class Recovered_1 implements HudMovable {
    private static boolean standsOn(C_88708284 var0, double var1, int var3, double var4) {
       Minecraft var6 = Minecraft.m_20213497();
       if (var6.f_26407825 != null && var0 != null && var0.m_23235460() instanceof C_71827890) {
-         C_81592558 var7 = var6.f_26407825.m_77852500(new C_32594356(C_45510667.m_80489169(var1), var3, C_45510667.m_80489169(var4))).m_41958956();
+         C_81592558 var7 = var6.f_26407825.p(new C_32594356(C_45510667.m_80489169(var1), var3, C_45510667.m_80489169(var4))).m_41958956();
          return var7 == ((C_71827890)var0.m_23235460()).m_96251309();
       } else {
          return false;
@@ -642,7 +640,7 @@ public final class Recovered_1 implements HudMovable {
 
    private static boolean air(double var0, int var2, double var3) {
       Minecraft var5 = Minecraft.m_20213497();
-      return var5.f_26407825 != null && var5.f_26407825.m_64558657(new C_32594356(C_45510667.m_80489169(var0), var2, C_45510667.m_80489169(var3)));
+      return var5.f_26407825 != null && var5.f_26407825.d(new C_32594356(C_45510667.m_80489169(var0), var2, C_45510667.m_80489169(var3)));
    }
 
    private static double distance(double[] var0, double[] var1) {
@@ -755,7 +753,7 @@ public final class Recovered_1 implements HudMovable {
 
       for (int var8 = var4; var8 <= var5; var8++) {
          for (int var9 = var6; var9 <= var7; var9++) {
-            if (!var1.f_26407825.m_64558657(new C_32594356(var8, var3, var9))) {
+            if (!var1.f_26407825.d(new C_32594356(var8, var3, var9))) {
                return true;
             }
          }
@@ -917,10 +915,8 @@ public final class Recovered_1 implements HudMovable {
             + S.d("yEM=", -684274085)
       );
       if (this.popup.getBoolean()) {
-         this.popupName = var2.m_98997855();
-         this.popupFlags = var4.describe();
-         this.popupAt = System.currentTimeMillis();
-      }
+                     Snowy.instance.getModuleHud().pushCard("Anticheat", var2.m_98997855() + " - " + var4.describe(), false);
+                  }
 
       var1.f_28396371.m_78335131(S.d("+GOHYN14cT0DUJKNzC6pQDJtg38=", 1141587476), 1.0F, 0.5F);
    }
@@ -1113,9 +1109,7 @@ public final class Recovered_1 implements HudMovable {
    }
 
    public void samplePopup() {
-      this.popupName = S.d("VZqvntUARFgeTQ==", 2065455493);
-      this.popupFlags = S.d("SetvoDh1Ra5T7HMvzdkThkPsagARXHhTyxLWB0tyNwcbYh8NtimvSoFD9LJ5fYVlTV8=", 1301122083);
-      this.popupAt = System.currentTimeMillis();
+      Snowy.instance.getModuleHud().pushCard("Anticheat", S.d("VZqvntUARFgeTQ==", 2065455493) + " - " + S.d("SetvoDh1Ra5T7HMvzdkThkPsagARXHhTyxLWB0tyNwcbYh8NtimvSoFD9LJ5fYVlTV8=", 1301122083), false);
    }
 
    @Override
